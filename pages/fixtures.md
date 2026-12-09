@@ -113,6 +113,43 @@ repeater relaying fifty-six adverts in that window reached 37% duty, far above
 anything a real network shows where adverts are hours apart. Asserting on that
 would be asserting on the harness.
 
+## Measured links
+
+A fixture can replace the terrain model on a pair of nodes with a loss somebody
+measured. `links` names the two nodes and the path loss between them:
+
+```json
+"links": [
+  {"a": "Pole", "b": "West Lomond", "loss_db": 145,
+   "note": "West Lomond status last_snr, median of 20, 2026-12-09"}
+]
+```
+
+That pair runs on the figure. Every other pair is still priced from the ground.
+The flat excess loss is not added to a pinned pair, because a measurement
+already contains the clutter and feeder losses the excess stands in for. Each
+end's transmit power and antenna gain still apply, so a link that is weaker in
+one direction stays weaker in that direction.
+
+To turn a reported SNR into `loss_db`, add the receiver's noise floor to get
+the received power, then subtract that from the sender's transmit power and
+gains. A repeater's status reply gives `last_snr` and `noise_floor` for the
+packet it just received. With 22 dBm in, an SNR of −6.75 dB and a floor of
+−116 dBm, the received power is −122.75 dBm, so with no antenna gain configured
+the loss is 144.75 dB.
+
+`note` is optional and is not read by the simulation. Use it to say where the
+number came from: a figure in a fixture with no source is a fudge factor.
+
+`serve`, `test`, the workbench, experiments and sweeps all honour the pins, and
+saving a project writes them back. A pin that names a node the fixture does not
+have, joins a node to itself, gives a loss that is not a positive number, or
+pins the same pair twice is refused when the file is opened, with the file
+named.
+
+Fixtures carrying `links` are format 2. A build that reads only format 1
+refuses them rather than run the modelled losses without saying so.
+
 ## Provenance
 
 Built 12 August 2026 from live CoreScope, 37,870 packets over 168 hours of
