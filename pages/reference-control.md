@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 263 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 265 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -90,7 +90,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Events, packets and capture** - [`capture.file`](#capture-file) · [`capture.stop`](#capture-stop) · [`capture.wireshark`](#capture-wireshark) · [`events.dump`](#events-dump) · [`events.recent`](#events-recent) · [`packet.close`](#packet-close) · [`packet.open`](#packet-open) · [`waterfall.capture`](#waterfall-capture)
 
-**Links, budgets and profiles** - [`budget.for_selection`](#budget-for-selection) · [`link.pair`](#link-pair) · [`link.pair_set`](#link-pair-set) · [`link.profile`](#link-profile) · [`link.profile_set`](#link-profile-set) · [`link.result`](#link-result) · [`links.recompute`](#links-recompute) · [`links.set`](#links-set) · [`study.margin`](#study-margin)
+**Links, budgets and profiles** - [`budget.for_selection`](#budget-for-selection) · [`link.pair`](#link-pair) · [`link.pair_set`](#link-pair-set) · [`link.pin`](#link-pin) · [`link.profile`](#link-profile) · [`link.profile_set`](#link-profile-set) · [`link.result`](#link-result) · [`link.unpin`](#link-unpin) · [`links.recompute`](#links-recompute) · [`links.set`](#links-set) · [`study.margin`](#study-margin)
 
 **Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`energy.for_selection`](#energy-for-selection) · [`plan.failed`](#plan-failed) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set)
 
@@ -2984,6 +2984,33 @@ Take the finished cut-through and its two budgets into the snapshot in one go, s
 
 **Client** none: the pair worker publishing its answer
 
+### `link.pin`
+
+Run the link between two nodes on a path loss somebody measured instead of the model's, until it is unpinned; the engine is rebuilt and the links measured again.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `a` | string | optional | one end, a node name in the open network |
+| `b` | string | optional | the other end |
+| `loss_db` | number | optional, primary | the whole path loss in both directions, excess loss included; each end's power and antenna are still added, so asymmetric power stays asymmetric |
+| `note` | string | optional | where the figure came from, saved beside it so the number keeps its provenance |
+
+**Answers** `pinned`. `pinned` is how many links the network now runs on measured losses. A pair pinned already takes the new figure. The links are empty until the rebuilt engine has measured them again.
+
+**Example** - pin the weak first hop at what the repeater reported hearing
+
+```json
+{"id":1,"method":"link.pin","params":{"a":"Pole","b":"West Lomond","loss_db":141.5,"note":"status last_snr -6.75 dB median of 15, 2026-12-09"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.links.pin(a, b, loss_db, note)`
+
+Planned, not written: no client defines `wb.links` yet - the link matrix, one pair, and a terrain profile through it. Call the verb itself in the meantime.
+
 ### `link.profile`
 
 Cut the terrain through whatever two nodes are selected, for a script or a capture that has no panel to press, where the interface reaches the same worker through budget.for_selection.
@@ -3033,6 +3060,31 @@ Read back the link the last link.pair or link.profile analysed: the cut-through'
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `wb.links.result()`
+
+Planned, not written: no client defines `wb.links` yet - the link matrix, one pair, and a terrain profile through it. Call the verb itself in the meantime.
+
+### `link.unpin`
+
+Put the link between two nodes back on the model's path loss.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `a` | string | optional | one end |
+| `b` | string | optional | the other end |
+
+**Answers** `pinned`. `pinned` is how many measured links are left. A pair that is not pinned is refused rather than ignored.
+
+**Example** - price the hop from terrain again
+
+```json
+{"id":1,"method":"link.unpin","params":{"a":"Pole","b":"West Lomond"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.links.unpin(a, b)`
 
 Planned, not written: no client defines `wb.links` yet - the link matrix, one pair, and a terrain profile through it. Call the verb itself in the meantime.
 
