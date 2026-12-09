@@ -134,7 +134,7 @@ one direction stays weaker in that direction.
 To turn a reported SNR into `loss_db`, add the receiver's noise floor to get
 the received power, then subtract that from the sender's transmit power and
 gains. A repeater's status reply gives `last_snr` and `noise_floor` for the
-packet it just received. With 22 dBm in, an SNR of −6.75 dB and a floor of
+packet it just received. With the sender at 22 dBm, an SNR of −6.75 dB and a floor of
 −116 dBm, the received power is −122.75 dBm, so with no antenna gain configured
 the loss is 144.75 dB.
 
@@ -147,7 +147,7 @@ have, joins a node to itself, gives a loss that is not a positive number, or
 pins the same pair twice is refused when the file is opened, with the file
 named.
 
-Fixtures carrying `links` are format 2. A build that reads only format 1
+Fixtures are format 2 from this release. A build that reads only format 1
 refuses them rather than run the modelled losses without saying so.
 
 ## Provenance
