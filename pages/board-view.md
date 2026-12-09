@@ -190,6 +190,16 @@ and keeping them apart is what the window is for.
 | `not modelled` | there is no model for this part, so there is nothing to observe. About MeshBench, not about the board |
 | blank | nothing observable is claimed for it yet |
 
+### External flash
+
+A board that carries QSPI flash has a row for it under `Storage`. The row shows
+the part and its size, says whether the chip is modelled, and names the pins in
+its explanation. This is where an OTA build stages an update, so a board whose
+flash is not modelled cannot take one: the update waits for a chip that never
+answers.
+
+![The Storage row on a SenseCAP Solar P1](images/board-view-external-flash.png)
+
 ### Lamps
 
 How a lamp is drawn depends on whether anything watches its pin.
