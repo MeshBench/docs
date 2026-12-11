@@ -311,6 +311,23 @@ happens to be, and a loaded machine moves them. Lockstep is also slower: about
 five times real time for two boards. QEMU boards are not affected by the
 setting and still run free.
 
+### The firmware's clock
+
+Running free, a Renode board has two clocks. The radio chip is ticked on the
+engine's time, and the CPU runs on the emulator's, which cannot go faster than
+the host and goes slower on a busy one. Each timer the firmware sets stretches
+against the channel by the ratio between the two.
+
+Two SenseCAP Solar repeaters on a two-hop route ran at 42-53% of the engine's
+time. They relayed logins tens of seconds late, and the route looked deaf. In
+lockstep the same two boards kept engine time exactly, and the route answered.
+
+The node window's **Radio** tab shows the ratio as **firmware clock**, and
+`nodes.stats` carries it as `firmware_clock`. If it is behind, slow the run
+down or set `MESHBENCH_RENODE_LOCKSTEP=1`.
+
+![The firmware clock row, behind the engine](images/radio-firmware-clock.png)
+
 ## Assigning an emulated build
 
 In the firmware library, board images are listed alongside native builds. `use

@@ -146,11 +146,19 @@ have seen a packet at all.
   reads **not counted** rather than 0.
 - **Spurious detections** sits under busy time. It counts the false detections
   the faulty chip variants inject, and is 0 on a chip that behaves.
+- **Firmware clock**, on an emulated board, is how fast the firmware's own
+  clock has run against the engine's. A board running free keeps its radio on
+  the engine's time and its CPU on the emulator's. A busy host holds the CPU
+  back, and every timer the firmware sets (relay delays, retries, timeouts)
+  then takes longer on the air than the firmware meant. Below 90% the row is
+  drawn in amber; in lockstep it says so. See
+  [the firmware's clock](emulation.html#the-firmwares-clock).
 
 ![The Radio tab of a MeshCore 1.16 repeater: IRQ mask 0x0272, 14 events suppressed, spurious detections 0](images/node-radio-chip-counters.png)
 
 From a script, `nodes.stats` answers the same count as `irq_suppressed`, absent
-for a chip that does not keep it.
+for a chip that does not keep it, and the clock as `firmware_clock`:
+`lockstep`, `ratio` and `behind`, or null for a node that does not report it.
 
 ## Common causes that produce no error
 
