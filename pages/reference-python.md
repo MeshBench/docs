@@ -1151,6 +1151,7 @@ exist is refused rather than defaulted.
 - `LILYGO_TDECK` - `'LilyGo_TDeck'`
 - `RAK_3112` - `'RAK_3112'`
 - `RAK_4631` - `'RAK_4631'`
+- `SENSECAP_SOLAR` - `'SenseCap_Solar'`
 - `STATION_G2` - `'Station_G2'`
 - `STATION_G3_ESP32` - `'Station_G3_ESP32'`
 - `TBEAM_SX1262` - `'Tbeam_SX1262'`

@@ -159,6 +159,34 @@ node's stored state.
 | `SAADC` | battery voltage |
 | `TWIM` | I2C, for displays and sensors on some boards |
 
+### The CryptoCell
+
+From MeshCore v1.17, nRF52 builds hash, MAC and encrypt on the CC310. The
+CryptoCell model covers its public-key unit, for verifying signatures, and its
+hash and AES engines with the DMA that feeds them: SHA-1, SHA-224 and SHA-256,
+and AES in ECB, CBC and CTR modes. A repeater on v1.17 or later boots and
+relays without the hash and AES engines, but hangs on the first login, which
+decrypts and checks a MAC.
+
+To check the model against a known answer, set `MESHBENCH_CC_TRACE` to a file
+path. Each operation is then written as one line: the path it took, the AES
+control word and key, the bytes in and out, and the hash state after. The file
+holds key material, so use it for checking and leave it off for normal runs.
+
+### External flash
+
+Boards with QSPI flash declare the chip: its part, size, JEDEC ID and pins.
+MeshBench models the nRF52840's QSPI controller and a NOR flash chip behind it.
+
+An OTA build writes the staged update through the controller. Stage0 copies it
+into internal flash at the next boot by driving the same pins directly, so the
+chip also answers on those pins. Both paths reach one chip, which survives a
+reset and is kept between runs of the same build. A different build starts
+with blank flash, as a reflashed board would.
+
+The SenseCAP Solar P1 carries a 2 MB P25Q16H. Timing is not modelled: every
+read, write and erase completes immediately.
+
 ### Displays
 
 A board's display is drawn in the [board view](board-view.html) when its
@@ -199,6 +227,7 @@ that board do that thing.
 | `RAK_4631` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
 | `Xiao_nrf52` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
 | `Heltec_mesh_solar` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| `SenseCap_Solar` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
 | `Xiao_S3_WIO` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ? |
 | `Heltec_v3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
 | `LilyGo_TDeck` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |

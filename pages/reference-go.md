@@ -907,6 +907,7 @@ Board is a hardware profile this build knows about.
 - `BoardLilyGoTDeck` - `"LilyGo_TDeck"` · LilyGo_TDeck: ESP32-S3, SX1262, by LILYGO.
 - `BoardRAK3112` - `"RAK_3112"` · RAK_3112: ESP32-S3, SX1262, by RAKwireless.
 - `BoardRAK4631` - `"RAK_4631"` · RAK_4631: nRF52840, SX1262, by RAKwireless.
+- `BoardSenseCapSolar` - `"SenseCap_Solar"` · SenseCap_Solar: nRF52840, SX1262, by Seeed.
 - `BoardStationG2` - `"Station_G2"` · Station_G2: ESP32-S3, SX1262, by LILYGO.
 - `BoardStationG3ESP32` - `"Station_G3_ESP32"` · Station_G3_ESP32: ESP32-S3, SX1262, by LILYGO.
 - `BoardTbeamSX1262` - `"Tbeam_SX1262"` · Tbeam_SX1262: ESP32, SX1262, by LILYGO.
