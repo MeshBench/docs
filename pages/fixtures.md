@@ -154,8 +154,9 @@ have, joins a node to itself, gives a loss that is not a positive number, or
 pins the same pair twice is refused when the file is opened, with the file
 named.
 
-Fixtures are format 2 from this release. A build that reads only format 1
-refuses them rather than run the modelled losses without saying so.
+A fixture with pinned links is format 2. A build that reads only format 1
+refuses it rather than run the modelled losses without saying so. A fixture
+without links is still written as format 1, so older builds keep opening it.
 
 ## Provenance
 
