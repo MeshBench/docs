@@ -311,7 +311,7 @@ happens to be, and a loaded machine moves them. Lockstep is also slower: about
 five times real time for two boards. QEMU boards are not affected by the
 setting and still run free.
 
-### The firmware's clock
+### The firmware clock
 
 Running free, a Renode board has two clocks. The radio chip is ticked on the
 engine's time, and the CPU runs on the emulator's, which cannot go faster than

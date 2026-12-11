@@ -145,8 +145,8 @@ You can also pin a link in the workbench. Cut through two nodes with the map's
 link tool, and the Link panel offers a measured path loss and a note. **pin**
 runs the pair on it and redraws the margins. A pinned pair shows the measured
 loss beside the model's, and **unpin** puts it back. Scripts use
-[`link.pin`](reference-control.md#link-pin) and
-[`link.unpin`](reference-control.md#link-unpin).
+[`link.pin`](reference-control.html#link-pin) and
+[`link.unpin`](reference-control.html#link-unpin).
 
 `serve`, `test`, the workbench, experiments and sweeps all honour the pins, and
 saving a project writes them back. A pin that names a node the fixture does not
