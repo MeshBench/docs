@@ -152,7 +152,7 @@ have seen a packet at all.
   back, and every timer the firmware sets (relay delays, retries, timeouts)
   then takes longer on the air than the firmware meant. Below 90% the row is
   drawn in amber; in lockstep it says so. See
-  [the firmware's clock](emulation.html#the-firmwares-clock).
+  [the firmware clock](emulation.html#the-firmware-clock).
 
 ![The Radio tab of a MeshCore 1.16 repeater: IRQ mask 0x0272, 14 events suppressed, spurious detections 0](images/node-radio-chip-counters.png)
 
