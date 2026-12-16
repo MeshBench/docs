@@ -500,8 +500,29 @@ firmware's timers stretch against the channel by the same ratio. Two SenseCAP
 Solar boards on a two-hop route ran at 42-53% of engine time and forwarded
 logins tens of seconds late. The Radio tab's "firmware clock" row and
 `nodes.stats`' `firmware_clock` show the ratio, so a run affected by it can be
-told apart from a firmware that is slow. Gating the console by virtual time, and the QEMU half (`-icount` and
-a hold in the fork's SX1262 device), are what remain.
+told apart from a firmware that is slow.
+
+The same switch holds an ESP32 under QEMU, once its emulator carries the hold:
+the MeshBench QEMU build after `v9.2.2_meshbench_sx1262_16`. With that one or
+an older one the board gets `-icount` but runs free. The board runs under `-icount`
+(four nanoseconds an instruction, idle time skipped), and the fork's SX1262
+device ticks the chip on that clock and holds the CPU at each millisecond the
+engine has not granted. A Heltec V3 repeater ran held at about a third of real
+time on this machine. Whether two ESP32 runs come out byte-identical has not
+been measured, and the console has the same wall-clock problem, so `sim.state`
+says not reproducible for these too. The hold needs a POSIX host: on Windows
+the device warns and the board runs free. Gating the console by virtual time
+is what remains.
+
+**An emulated board's processor is priced from its datasheet, not measured.**
+The emulator counts instructions; the current each costs is the maker's
+figure. The nRF52840's comes from Nordic. The ESP32-S3's comes from Espressif's
+table: 65.9 mA running and 47.6 mA idle in WAITI at 240 MHz with peripheral
+clocks on. The original ESP32's datasheet gives only a range, 30 to 68 mA, and
+its ends are used. Wi-Fi and Bluetooth are not modelled and draw nothing, so a
+build that uses them, such as a Bluetooth companion, reads low. **RAM used** is a high-water mark: data RAM is
+filled with a marker before boot, and every byte the firmware has written since
+counts, including heap it later freed.
 
 **Consequence.** A run containing an emulated node can be compared with nothing
 but itself, so a firmware A/B with an emulated arm is not measuring what it
@@ -1116,6 +1137,19 @@ project**, and nothing else on this list would change more numbers.
 
 Until it does, the propagation numbers are "correct according to the textbook",
 which is not the same as "true on the hill above Aberfeldy".
+
+**Power, checked once, and high when the processor never sleeps.** An emulated
+board's draw is priced from what its radio and processor did: the share of
+time the processor ran, at the chip's datasheet current, and the radio's time
+in each state. One real figure exists to hold it to. MeshCore's pull request
+for nRF52 sleep (#1562) measured a board at 6-7 mA with `powersaving` off and
+5 mA with it on, with no traffic. The same firmware, emulated, reads 8.6 mA and
+5.4 mA. With power saving on, the model is close. With it off, it is about
+1.5-2 mA high, because a processor that never sleeps is priced at the
+datasheet's full running current, which a real one spinning in its loop does
+not draw. A comparison of power saving off against on therefore shows a
+saving about 1 mA larger than the board would, and a firmware that keeps its
+processor busy reads worse than it is.
 
 ---
 

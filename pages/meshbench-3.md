@@ -34,6 +34,106 @@ Two emulated boards run at a time. A third moves the earliest of the others
 back to this computer and says so, because each board is a whole emulator
 running at about real time.
 
+The build it runs is the newest one already on this computer for that board
+and role; with none, the newest official release, which is offered as a
+download. A board with no published build for the role is refused, and the
+node stays on this computer. The verb is `firmware.pick`.
+
+## Boards in step
+
+**Boards in step**, in the top bar, holds every emulated nRF52 board to the
+run's clock: the board's processor runs one millisecond of its own time for
+each millisecond of the run, and waits when it is ahead. Its timing and its
+measured power are then the run's, at whatever speed the slowest board
+manages. **Boards free running** lets each board run on this computer's clock
+instead: quicker, but a busy computer holds the boards back against the
+radio, and their timing and power cannot be trusted. A board changes when it
+next starts. The verb is `emu.lockstep`.
+
+## Instruments on the Breadboard
+
+![A Breadboard with a battery, an airtime meter, a data recorder, a traffic generator and a signal scope wired up](images/v3-instruments.png)
+
+Instruments sit on the bench beside the nodes and are wired to one by a
+jumper. Drag one from Instruments onto the bench near a node, or right-click a
+node and choose one. Drag a jumper's socket to another node to move it, or off
+into space to unplug it. Every figure an instrument shows is the session's,
+the same one a script reads.
+
+| Instrument | Shows | Verb |
+|---|---|---|
+| Battery | Charge, voltage, mAh used and time left. Its settings choose the chemistry, the cells fitted and their capacity | `node.power` |
+| Solar panel | Watts from a real day of sun at a place, by its tilt and facing | `node.power` |
+| USB | An adapter, a power bank or a computer; a node on USB never goes flat | `node.power` |
+| Current meter | What the node drew over its last ten seconds | `node.channels` |
+| Airtime | The share of the run spent transmitting, against the 10% limit | `node.channels` |
+| Signal scope | The signal-to-noise ratio of each of the last frames the node heard. A frame it did not decode is red; hovering over a bar says who sent it and why it was lost | `node.heard` |
+| Data recorder | Any of the node's channels over time; see below | `node.channels` |
+| Traffic generator | Flies a recorded day of frames into the repeaters wired to it, between two times of day. The card draws the day's frames by hour and the three commonest packet types | `replay.frames`, `replay.status` |
+
+A traffic generator needs a recorded day: a CSV with `timestamp` and
+`raw_packet` columns. A file with no frames in the chosen window is refused.
+
+### Going flat
+
+A node on a battery with nothing left goes off the air, as the real board
+would: its firmware stops, the battery card reads **flat, firmware off** and
+the status line says the power ran out. It starts again once the pack is back
+to 20%, from the sun or USB, so a node at the cut-off does not flicker on and
+off. A node with no battery comes back as soon as it has power. This follows
+the run's own clock, so a script sees the same: `node.power` answers `flat`,
+and `off_flat` while a node is down for that reason.
+
+## The data recorder
+
+![The data recorder: a relay's current by part, stacked, with every channel the node publishes listed on the left](images/v3-recorder.png)
+
+The recorder charts any reading a node publishes, over the run's time.
+
+1. Right-click a node and choose **Record its data**, or wire a recorder to it.
+   Wire it to more nodes to record them side by side.
+2. Click the recorder. Its window fills the bench.
+3. Tick the channels to chart, or choose a set from **Start from**: Current,
+   Power breakdown, Battery and solar, Traffic, Why packets were lost,
+   Processor and radio, or Memory.
+4. Press Play. The recorder takes a reading each second of the window while
+   the run plays. **Last 10 min** sets how much is shown; **Pause** stops
+   recording, and **Clear** starts again.
+5. **Save PNG** writes the chart with its title and key. **Save CSV** writes
+   every reading.
+
+Channels of the same unit share a chart. With **Stack** ticked, a node's
+current is drawn as the parts it is made of: transmitting, receiving, the radio
+idle, the processor running and asleep, and the board itself. Each part keeps
+its colour on every node. A figure marked **≈** is an estimate.
+
+What a node publishes:
+
+- **Power:** current now and on average, per day, milliwatts and the energy
+  and charge used since the run began, split by part.
+- **Battery and solar:** charge, voltage, current in or out, used, charged and
+  time left; panel watts and milliamps, sun height and what the panel charged.
+- **Traffic:** packets sent and heard, rates per minute, airtime, and how many
+  receptions reached a node for the first time or again.
+- **Reception:** frames decoded and lost, the last SNR, and losses by cause:
+  collision, interference, transmitting at the time, already receiving
+  another, too weak, or other.
+- **Firmware:** its state, how it drives the radio (interrupt reads, busy
+  waits), the radio's power, frequency, spreading factor, bandwidth, coding
+  rate and gain, and its clock against the run's.
+
+A node on this computer is priced from its airtime against datasheet figures,
+marked ≈. An emulated board is measured instead: its radio's time in each
+state and the instructions its processor executed, priced from the
+manufacturers' datasheets. It also publishes **CPU busy** and **CPU asleep**,
+instructions per second, the radio's share of time receiving, transmitting,
+checking the channel, in standby and asleep, its wakes, its regulator, and
+**RAM used**: the data RAM the firmware has written since boot, a high-water
+mark, so memory it later freed stays counted.
+
+The verb is `node.channels`, which answers every channel with its label, unit
+and value now.
+
 ## When something has not been downloaded
 
 A run can need things that are fetched once and kept: a build for this

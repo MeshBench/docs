@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 265 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 280 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -74,13 +74,13 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Project** - [`project.list`](#project-list) · [`project.new`](#project-new) · [`project.open`](#project-open) · [`project.save`](#project-save)
 
-**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.card`](#node-card) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats)
+**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats)
 
-**Boards** - [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch)
+**Boards** - [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch)
 
-**Simulation** - [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
+**Simulation** - [`emu.lockstep`](#emu-lockstep) · [`replay.frames`](#replay-frames) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
 
-**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.built`](#firmware-built) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.import`](#firmware-import) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.published`](#firmware-published) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
+**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.built`](#firmware-built) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.import`](#firmware-import) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
 
 **Console and fleet** - [`console.cli`](#console-cli) · [`console.read`](#console-read) · [`console.type`](#console-type) · [`fleet.replies`](#fleet-replies) · [`fleet.send`](#fleet-send)
 
@@ -92,9 +92,9 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Links, budgets and profiles** - [`budget.for_selection`](#budget-for-selection) · [`link.pair`](#link-pair) · [`link.pair_set`](#link-pair-set) · [`link.pin`](#link-pin) · [`link.profile`](#link-profile) · [`link.profile_set`](#link-profile-set) · [`link.result`](#link-result) · [`link.unpin`](#link-unpin) · [`links.recompute`](#links-recompute) · [`links.set`](#links-set) · [`study.margin`](#study-margin)
 
-**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`energy.for_selection`](#energy-for-selection) · [`plan.failed`](#plan-failed) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set)
+**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`energy.enable`](#energy-enable) · [`energy.for_selection`](#energy-for-selection) · [`plan.failed`](#plan-failed) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
 
-**Boundary, import and feeds** - [`boundary.accept`](#boundary-accept) · [`boundary.list`](#boundary-list) · [`boundary.load`](#boundary-load) · [`boundary.prune`](#boundary-prune) · [`boundary.remove`](#boundary-remove) · [`boundary.set`](#boundary-set) · [`feed.failed`](#feed-failed) · [`feed.pull`](#feed-pull) · [`feed.set`](#feed-set) · [`feed.stop`](#feed-stop) · [`import.commit`](#import-commit) · [`import.describe`](#import-describe) · [`import.failed`](#import-failed) · [`import.fetch`](#import-fetch) · [`import.set`](#import-set) · [`import.set_source`](#import-set-source) · [`infer.apply`](#infer-apply) · [`infer.progress`](#infer-progress) · [`infer.result`](#infer-result) · [`infer.run`](#infer-run)
+**Boundary, import and feeds** - [`boundary.accept`](#boundary-accept) · [`boundary.list`](#boundary-list) · [`boundary.load`](#boundary-load) · [`boundary.prune`](#boundary-prune) · [`boundary.remove`](#boundary-remove) · [`boundary.set`](#boundary-set) · [`feed.failed`](#feed-failed) · [`feed.next`](#feed-next) · [`feed.pull`](#feed-pull) · [`feed.set`](#feed-set) · [`feed.stop`](#feed-stop) · [`import.commit`](#import-commit) · [`import.describe`](#import-describe) · [`import.failed`](#import-failed) · [`import.fetch`](#import-fetch) · [`import.set`](#import-set) · [`import.set_source`](#import-set-source) · [`infer.apply`](#infer-apply) · [`infer.progress`](#infer-progress) · [`infer.result`](#infer-result) · [`infer.run`](#infer-run)
 
 **Experiments and sweeps** - [`experiment.base`](#experiment-base) · [`experiment.compare`](#experiment-compare) · [`experiment.define`](#experiment-define) · [`experiment.export`](#experiment-export) · [`experiment.finished`](#experiment-finished) · [`experiment.results`](#experiment-results) · [`experiment.seeds`](#experiment-seeds) · [`experiment.senders`](#experiment-senders) · [`experiment.start`](#experiment-start) · [`experiment.state`](#experiment-state) · [`experiment.stop`](#experiment-stop) · [`experiment.vary`](#experiment-vary) · [`sweep.run`](#sweep-run) · [`sweep.set`](#sweep-set)
 
@@ -102,11 +102,11 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **The radio model** - [`environ.failed`](#environ-failed) · [`environ.fetch`](#environ-fetch) · [`environ.fetched`](#environ-fetched) · [`environ.list`](#environ-list) · [`rf.environment`](#rf-environment) · [`rf.excess_loss`](#rf-excess-loss) · [`rf.mode`](#rf-mode) · [`rf.realism`](#rf-realism) · [`rf.toggle`](#rf-toggle)
 
-**Provisioning, schedule and assertions** - [`assert.add`](#assert-add) · [`assert.check`](#assert-check) · [`provisioning.apply`](#provisioning-apply) · [`provisioning.get`](#provisioning-get) · [`provisioning.set`](#provisioning-set) · [`run.save`](#run-save) · [`schedule.add`](#schedule-add) · [`schedule.clear`](#schedule-clear)
+**Provisioning, schedule and assertions** - [`assert.add`](#assert-add) · [`assert.check`](#assert-check) · [`provisioning.apply`](#provisioning-apply) · [`provisioning.get`](#provisioning-get) · [`provisioning.set`](#provisioning-set) · [`run.needs`](#run-needs) · [`run.save`](#run-save) · [`schedule.add`](#schedule-add) · [`schedule.clear`](#schedule-clear)
 
 **Machine resources** - [`gpu.set`](#gpu-set) · [`gpu.state`](#gpu-state) · [`job.cancel`](#job-cancel) · [`job.done`](#job-done) · [`job.list`](#job-list) · [`job.progress`](#job-progress) · [`resource.fetch`](#resource-fetch) · [`resource.fetched`](#resource-fetched) · [`resource.licence`](#resource-licence) · [`resource.licence.hide`](#resource-licence-hide) · [`resource.list`](#resource-list) · [`resource.remove`](#resource-remove) · [`setup.check`](#setup-check) · [`terrain.allow`](#terrain-allow) · [`terrain.cache`](#terrain-cache) · [`terrain.cache_dir`](#terrain-cache-dir) · [`terrain.cache_moved`](#terrain-cache-moved) · [`terrain.ground`](#terrain-ground) · [`terrain.prefetch`](#terrain-prefetch) · [`terrain.shade`](#terrain-shade) · [`terrain.shade_failed`](#terrain-shade-failed) · [`terrain.shade_set`](#terrain-shade-set) · [`update.allow`](#update-allow) · [`update.channel`](#update-channel) · [`update.check`](#update-check) · [`update.checked`](#update-checked) · [`update.download`](#update-download) · [`update.notes`](#update-notes) · [`update.reveal`](#update-reveal) · [`update.staged`](#update-staged) · [`update.status`](#update-status)
 
-**The window** - [`layout.reset`](#layout-reset) · [`map.basemap`](#map-basemap) · [`map.centre`](#map-centre) · [`map.filter`](#map-filter) · [`map.fit`](#map-fit) · [`map.layer`](#map-layer) · [`map.layers`](#map-layers) · [`map.zoom`](#map-zoom) · [`panel.close`](#panel-close) · [`panel.dock`](#panel-dock) · [`panel.open`](#panel-open) · [`panel.pop_out`](#panel-pop-out) · [`panels.list`](#panels-list) · [`tool.set`](#tool-set) · [`view.delete`](#view-delete) · [`view.list`](#view-list) · [`view.load`](#view-load) · [`view.save`](#view-save) · [`window.close`](#window-close) · [`window.open`](#window-open) · [`workspace.set`](#workspace-set)
+**The window** - [`layout.reset`](#layout-reset) · [`map.basemap`](#map-basemap) · [`map.centre`](#map-centre) · [`map.filter`](#map-filter) · [`map.fit`](#map-fit) · [`map.layer`](#map-layer) · [`map.layers`](#map-layers) · [`map.measure`](#map-measure) · [`map.zoom`](#map-zoom) · [`panel.close`](#panel-close) · [`panel.dock`](#panel-dock) · [`panel.open`](#panel-open) · [`panel.pop_out`](#panel-pop-out) · [`panels.list`](#panels-list) · [`tool.set`](#tool-set) · [`view.delete`](#view-delete) · [`view.list`](#view-list) · [`view.load`](#view-load) · [`view.save`](#view-save) · [`window.close`](#window-close) · [`window.open`](#window-open) · [`workspace.set`](#workspace-set)
 
 ## Session and lifecycle
 
@@ -200,7 +200,7 @@ List the checkpoints that can be restored.
 
 **Takes** nothing.
 
-**Answers** `checkpoints`. The filenames, sorted, in the form `session.restore` takes as its name - which is the sanitised form rather than the name it was saved under, where the two differ. A machine that has never saved one answers with an empty list rather than an error.
+**Answers** `checkpoints`, `details`. The filenames, sorted, in the form `session.restore` takes as its name - which is the sanitised form rather than the name it was saved under, where the two differ. A machine that has never saved one answers with an empty list rather than an error. `details` has a row per checkpoint in the same order: `file` (the restorable name), `name` as it was saved, `saved` (when), `now_ms` (the run's clock) and `nodes`.
 
 **Example** - see what can be gone back to
 
@@ -576,6 +576,28 @@ Report or change what is in one node's card slot: whether a card is fitted, whic
 
 **Client** `node.card(fitted=|file=|wipe=)`
 
+### `node.channels`
+
+Read everything one node and the parts on it can report - its current and where it goes, its battery, panel and supply, its traffic and what it lost and why, how its firmware drives the radio, and on an emulated board its processor, its memory and its radio as the chips timed them - as channels a recorder or a script can read the same way.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the node; a name this network has not got is refused |
+
+**Answers** `node`, `at_ms`, `channels`. Each channel has an id (node|key) that stays put while the node keeps its name, the thing that publishes it, a label, a unit and its value now; has is false where the thing publishes the channel but has nothing yet. part marks the shares of the node's current, which add up to its total. text, where there is one, is a state in words - what it runs from, the radio's gain - rather than a number. Current is what the node drew over its last ten seconds of measured time; rates are over the last minute of the run. Reading changes nothing.
+
+**Example** - read a node's current, battery and traffic
+
+```json
+{"id":1,"method":"node.channels","params":{"node":"Relay"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.channels()`
+
 ### `node.debug`
 
 Make a running node debuggable and say how to attach: a native node is held rather than marked down while a breakpoint stops it, and an emulated board is restarted with its emulator's GDB stub.
@@ -611,7 +633,7 @@ Run a year of sun and battery at one named node, at the duty cycle the run measu
 |---|---|---|---|
 | `node` | string | required, primary | the node to study; a name this network has not got, or none at all, is refused - and note that the call selects whatever it names and deselects everything else |
 
-**Answers** `node`. Refused outright unless MESHBENCH_ENERGY is set: the solar model is not trusted yet, and a plausible worst-day figure from an untrusted model is worse than none. The year itself - worst state of charge, the day it falls on, the dead days - goes into the snapshot and onto the status line rather than into this answer. With no run behind it the duty cycle is zero, which sizes the site against a node that never transmits.
+**Answers** `node`. Refused outright unless MESHBENCH_ENERGY is set or energy.enable has switched the model on: the solar model is not trusted yet, and a plausible worst-day figure from an untrusted model is worse than none. The year itself - worst state of charge, the day it falls on, the dead days - goes into the snapshot and onto the status line rather than into this answer. With no run behind it the duty cycle is zero, which sizes the site against a node that never transmits.
 
 **Example** - ask whether one repeater's pack survives December
 
@@ -622,6 +644,28 @@ Run a year of sun and battery at one named node, at the duty cycle the run measu
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.energy()`
+
+### `node.heard`
+
+Read the last frames that reached one node, one by one: when, from whom, the signal-to-noise ratio they arrived at, and whether it decoded them.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the node; a name this network has not got is refused |
+
+**Answers** `node`, `at_ms`, `frames`. Up to 24 frames, oldest first, each with at_ms, from, snr_db, decoded and why: the cause a frame that was not decoded was lost to, or how one that was got through. Empty before the node has heard anything. Reading changes nothing.
+
+**Example** - see the signal of what a node heard last
+
+```json
+{"id":1,"method":"node.heard","params":{"node":"Relay"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.heard()`
 
 ### `node.output`
 
@@ -669,6 +713,42 @@ Open one node's one log in a window of its own, so a board's screen and several 
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.output_window(source)`
+
+### `node.power`
+
+Set and read what powers one node - its battery, its solar panel as mounted, a USB source - and where its charge has gone so far in the run, on measured weather for a real day at the node's square.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the node; a name this network has not got is refused |
+| `battery` | string | optional | the chemistry: li-ion, lifepo4 or alkaline |
+| `capacity_mah` | number | optional | the pack's capacity at 20 °C; 0 for no battery, so the node runs only while its panel or USB covers its draw |
+| `cells` | number | optional | cells in series, which sets the pack voltage |
+| `cutoff_v` | number | optional | the pack voltage the board stops at; absent, a new chemistry or cell count takes the cells' own empty voltage |
+| `panel_w` | number | optional | the panel's label wattage; 0 means no panel |
+| `charge_efficiency` | number | optional | how much of the panel's output the charger puts into the pack, above 0 and up to 1: the board's own charger is its profile's figure, an added MPPT controller about 0.95; refused outside that range |
+| `tilt_deg` | number | optional | the panel's tilt from flat: 0 lies flat, 90 stands upright |
+| `facing_deg` | number | optional | the compass bearing the panel faces: 180 is south |
+| `usb` | string | optional | none, adapter, computer, bank or bench; an adapter or a computer charges and the node never goes flat, a bank adds its capacity to the pack's, and bench is the bench supply a breadboard node with nothing wired to it runs on |
+| `bank_mah` | number | optional | the power bank's capacity, used when usb is bank |
+| `day` | string | optional | the real day the run's clock starts on, YYYY-MM-DD; it must be in a year the weather archive holds whole |
+| `start` | string | optional | the time of day, UTC, the run's clock starts at on that day, like 22:00, to match a recorded day flown from a later hour; absent means midnight |
+| `lat` | number | optional | where the panel stands, for a node with no real place such as one on a breadboard; give lon with it. Absent, the node's own position is used |
+| `lon` | number | optional | the longitude to go with lat |
+
+**Answers** `node`, `battery`, `panel`, `usb`, `bank_mah`, `day`, `weather`, `tx_ms`, `rx_ms`, `listen_ms`, `avg_ma`, `mah_per_day`, `soc`, `volts`, `flat`, `harvest_w`, `lat`, `lon`, `measured_by`, `draw`, `off_flat`. Every parameter but node is optional and only what is named changes, so the node alone reads. weather says whether the panel is running on measured light (measured), still waiting for it (fetching) or on the stated Scottish months, and why. The first call with a panel fetches that year's hourly sunlight and temperature for the node's 0.1° square from Open-Meteo's archive in the background - the exact position never leaves the machine - and keeps it on disk. tx_ms is the channel's airtime for the node, rx_ms what it heard at its own mean packet length, and listen_ms the rest; avg_ma is the mean current over the run on the datasheet load the year model uses. soc is the pack from full at the run's start, drained by that current and charged by the panel and USB, volts is the pack's terminal voltage at that charge, what the board's battery ADC reads, and 0 with no pack; flat says it is past its cut-off, or, with no pack (capacity_mah 0), that the panel gives less than it draws right now. The session acts on it on the run's own clock: a flat node's firmware is taken down, as the real board would go, and started again once its pack is back to 20%, or with no pack once it has power; off_flat is true while a node is down for that reason. lat and lon are zero while the node's own position is used; moving the panel drops the fetched year, since its weather was for the old square. measured_by says where avg_ma came from: hardware, once an emulated board has reported half a minute of its radio's time in each physical state and its CPU's executed instructions, or airtime, the datasheet estimate, from any other node. With hardware, draw splits the current into radio receiving (radio_rx_ma), sending (radio_tx_ma) and resting asleep or in standby (radio_rest_ma), the CPU running (cpu_run_ma) and halted (cpu_sleep_ma), and the board's own quiescent draw (board_ma); cpu_share is the fraction of the time the CPU ran, cpu_priced is false for an MCU with no datasheet figures here, and regulator is the radio's, dcdc or ldo, as the firmware chose it.
+
+**Example** - put a small south-facing panel on a repeater and run it through the shortest day
+
+```json
+{"id":1,"method":"node.power","params":{"day":"2025-12-21","facing_deg":180,"node":"Lucklaw","panel_w":10,"tilt_deg":60}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.power(**supply)`
 
 ### `node.provisioning`
 
@@ -1406,6 +1486,26 @@ Take a finished probe back onto the store's goroutine: clear the job, republish 
 
 **Client** none: a probe worker reporting back
 
+### `board.profiles`
+
+The boards a node can run on under emulation, each with what it shows, what can be pressed, whether its power is measured, and the battery holders and solar input it is built with.
+
+**Takes** nothing.
+
+**Answers** `boards`, `mppt_efficiency`. Each board names its `screen` and `lamps`, its `buttons` with their `button_pins` for board.press, and `power_measured`: true where the emulator reports the processor's work, so node.power answers from the hardware. `supply` is absent where the board's documentation has not been read for it; where present it says how many `slots` its holders take, whether they are `parallel`, and whether a panel wires to it directly (`solar`, up to `solar_max_v`). `charge_efficiency` is its own charger's, and `mppt_efficiency` what an added MPPT controller manages instead.
+
+**Example** - list the boards to choose from
+
+```json
+{"id":1,"method":"board.profiles","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.boards.profiles()`
+
+Planned, not written: no client defines `wb.boards` yet - the board-probe verbs; node.device covers a board that is already placed. Call the verb itself in the meantime.
+
 ### `board.reset`
 
 Restart one board, the way pressing its own reset button does: torn down and built again from the same flash.
@@ -1499,6 +1599,94 @@ Not made by the test suite: this call needs more than the two-node headless sess
 **Client** `node.device.touch(x, y, down) / .tap_at(x, y)`
 
 ## Simulation
+
+### `emu.lockstep`
+
+Choose whether emulated boards are held to the run's clock or run free of it: held, every board runs a millisecond of firmware for each millisecond of run, so its timers and the traffic it hears agree and the run goes as fast as the slowest board; free, the run never waits for a board, which is faster but leaves a board's timing and measured power untrustworthy.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `on` | bool | optional, primary | true to hold emulated boards to the run's clock, false to let them run free; absent changes nothing and only reports. A value given here is remembered across launches, and is read by each board as it starts, so a board already running keeps its clock until it next starts |
+
+**Answers** `on`. `on` is the setting boards will start with, which a board already running may not have: one started before the change keeps the clock it started with until it is stopped and started again.
+
+**Example** - hold emulated boards to the run's clock
+
+```json
+{"id":1,"method":"emu.lockstep","params":true}
+```
+
+**Client** `wb.sim.lockstep = bool`
+
+### `replay.frames`
+
+Fly a recorded day of traffic again from a feeder node: each frame's bytes, unaltered, on the air at the moment it was heard, counted from midnight UTC of its day.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | optional, primary | the feeder that transmits them; give it no firmware, so it originates nothing of its own |
+| `file` | string | optional | a CSV with timestamp (Unix seconds) and raw_packet (hex) columns, the shape openHop's repeater.db exports |
+| `day` | string | optional | the UTC day, YYYY-MM-DD; absent means the first frame's day |
+| `start` | string | optional | the time of day, UTC, to start flying from, like 22:00: the run's zero; absent means midnight |
+| `end` | string | optional | the time of day, UTC, to stop at, like 23:30; absent means the day's end |
+
+**Answers** `node`, `total`, `sent`, `day`, `start`, `end`, `next_at_ms`, `hours`, `kinds`. Frames are flown as the run's clock reaches them, at any speed, and a run started again starts the day from its new moment. Over the channel, not handed to a radio, so what each receiver makes of them is its own firmware's and radio's doing. Frames outside the day, or outside start to end, are left out; a frame heard at start flies at the run's zero. A file with none in that window is refused.
+
+**Example** - fly the Pole's busiest hour yesterday
+
+```json
+{"id":1,"method":"replay.frames","params":{"end":"23:00","file":"pole-2026-12-14.csv","node":"Feeder","start":"22:00"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.replay.frames(node, file, start=, end=)`
+
+Planned, not written: no client defines `wb.replay` yet - flying a recorded day of traffic from a feeder node. Call the verb itself in the meantime.
+
+### `replay.status`
+
+How far the recorded day has got: how many frames there are, how many have flown, and when the next one goes.
+
+**Takes** nothing.
+
+**Answers** `node`, `total`, `sent`, `day`, `start`, `end`, `next_at_ms`, `hours`, `kinds`. total is zero when nothing is loaded. hours is the loaded frames by UTC hour of their day, 24 counts, and kinds the same frames by payload type; both are absent when nothing is loaded.
+
+**Example** - check the replay's progress
+
+```json
+{"id":1,"method":"replay.status","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.replay.status()`
+
+Planned, not written: no client defines `wb.replay` yet - flying a recorded day of traffic from a feeder node. Call the verb itself in the meantime.
+
+### `replay.stop`
+
+Stop flying the recorded day and forget it.
+
+**Takes** nothing.
+
+**Answers** `node`, `total`, `sent`. Frames already flown stay flown.
+
+**Example** - stop the replay
+
+```json
+{"id":1,"method":"replay.stop","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.replay.stop()`
+
+Planned, not written: no client defines `wb.replay` yet - flying a recorded day of traffic from a feeder node. Call the verb itself in the meantime.
 
 ### `sim.faster`
 
@@ -1692,7 +1880,7 @@ Set how much simulated time one tick covers, which is the honest form of a speed
 
 | parameter | type | | what |
 |---|---|---|---|
-| `step_ms` | number | optional | simulated milliseconds per tick, from 1 to 1000; a tick is ten milliseconds of wall time, so 10 is real time and 1000 is as fast as the machine can step |
+| `step_ms` | number | optional | simulated milliseconds per tick, from 1 to 60000; a tick is ten milliseconds of wall time, so 10 is real time and 1000 a hundred times it. Each tick may hold the clock for 50 ms of wall time and drops what it cannot cover, so a large value runs as fast as this machine can step, and sim.state says how fast that is |
 | `factor` | number | optional | a multiple of ten milliseconds per tick, read only when `step_ms` is absent, for scripts written against the old socket |
 
 **Answers** `step_ms`. `step_ms` is what it settled on. Neither parameter positive leaves the tick alone and reports it.
@@ -2003,6 +2191,29 @@ Ask what a mesh that will not start is missing, by role rather than by node, and
 
 **Client** `wb.firmware.needed()`
 
+### `firmware.pick`
+
+Say which build a node of a role should run on an emulated board: the newest already on disk, else the newest official release that can be fetched, else the newest of anything published.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `board` | string | required | the board profile, like Heltec_v3 |
+| `role` | string | required | the role, or a word of it: repeater, companion, room |
+
+**Answers** `board`, `role`, `version`, `on_disk`, `fetch`. fetch, only when the build is not on disk, is the verb and params that download it. A board with no published build for the role is refused, and nothing is downloaded by asking.
+
+**Example** - see what a Heltec V3 repeater would run
+
+```json
+{"id":1,"method":"firmware.pick","params":{"board":"Heltec_v3","role":"repeater"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.pick(board, role)`
+
 ### `firmware.published`
 
 **The workbench's own callback. The socket refuses it.**
@@ -2092,7 +2303,7 @@ Ask how far along bringing the mesh up is, which is what every wait for firmware
 
 **Takes** nothing.
 
-**Answers** `running`, `nodes`, `total`, `starting`. `running` counts the processes that are up and `nodes` the nodes that run firmware at all, so a wait compares those two and never `total`, which counts every node in the scenario including the SDR observers and emitters that never boot one. `starting` is how many attaches are still in flight.
+**Answers** `running`, `nodes`, `total`, `starting`, `failed`. `running` counts the processes that are up and `nodes` the nodes that run firmware at all, so a wait compares those two and never `total`, which counts every node in the scenario including the SDR observers and emitters that never boot one. `starting` is how many attaches are still in flight. `failed` is why the last start gave up, empty while one is under way or once it came up; a wait stops on it rather than on its timeout.
 
 **Example** - ask whether the mesh is up yet
 
@@ -3297,13 +3508,37 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 Planned, not written: no client defines `wb.study` yet - coverage, planning and the study margin. Call the verb itself in the meantime.
 
+### `energy.enable`
+
+Switch the unfinished energy model on or off for this session, the same as setting MESHBENCH_ENERGY, for a window that has said what is unfinished about it and been told to go ahead.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `on` | bool | optional, primary | true to allow the energy verbs, false to refuse them again; absent asks without changing anything |
+
+**Answers** `on`. on is whether the energy verbs now run, which is true whatever this call said while MESHBENCH_ENERGY is set in the environment.
+
+**Example** - read a site's year despite the caveat
+
+```json
+{"id":1,"method":"energy.enable","params":{"on":true}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.study.energy_enable(on)`
+
+Planned, not written: no client defines `wb.study` yet - coverage, planning and the study margin. Call the verb itself in the meantime.
+
 ### `energy.for_selection`
 
 Run the same year of sun and battery at whichever node is selected, for the panel that has a selection and no name.
 
 **Takes** nothing.
 
-**Answers** `node`. Refused outright unless MESHBENCH_ENERGY is set, and refused again with nothing selected. The year goes into the snapshot and onto the status line rather than into this answer, and the duty cycle it is run at is the one the run measured, which is zero where no run has happened yet.
+**Answers** `node`. Refused outright unless MESHBENCH_ENERGY is set or energy.enable has switched the model on, and refused again with nothing selected. The year goes into the snapshot and onto the status line rather than into this answer, and the duty cycle it is run at is the one the run measured, which is zero where no run has happened yet.
 
 **Example** - size the selected site's panel and pack
 
@@ -3360,6 +3595,41 @@ Take a finished route search onto the world, which is the only place the paths b
 **Answers** `routes`. Anything that is not a []state.Route leaves the world holding no routes rather than being refused, so a caller from outside the process would silently erase them - which is why the socket is not allowed to reach it.
 
 **Client** none: the planner publishing its answer
+
+### `power.weather`
+
+**The workbench's own callback. The socket refuses it.**
+
+Take a fetched year of weather back onto the store's goroutine and put it under the node's panel, or say why there is none and keep the stated months.
+
+**Takes** nothing.
+
+**Answers** Nothing comes back: the node's next node.power says measured, or why not, and the status line says the same.
+
+**Client** none: the weather fetch handing its year back
+
+### `power.year`
+
+Run a year of sun and battery at one node at a duty cycle you name, on the node's own battery and panel, so two firmware builds' measured duty can be run through the same site.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the node whose site, battery and panel are used |
+| `duty_pct` | number | optional | the share of the time spent transmitting, in percent - an arm's duty_pct from experiment.results for that node; absent is zero |
+
+**Answers** `node`, `duty_pct`, `soc`, `worst_soc`, `worst_day`, `dead_days`, `weather_year`. Refused unless the energy model is switched on (MESHBENCH_ENERGY or energy.enable). soc is the lowest charge of each of the 365 days from 1 January. weather_year is the measured year the panel ran on, or 0 for the stated Scottish months - node.power fetches it.
+
+**Example** - one repeater's year at the filter build's measured duty
+
+```json
+{"id":1,"method":"power.year","params":{"duty_pct":1.8,"node":"Lucklaw"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.power_year(duty_pct)`
 
 ## Boundary, import and feeds
 
@@ -3502,9 +3772,21 @@ Say the live feed came back with nothing and why, kept separate from the import'
 
 **Client** none: the feed reporting a failure
 
+### `feed.next`
+
+**The workbench's own callback. The socket refuses it.**
+
+Note when a followed feed pulls again, so the window can say it rather than leave somebody wondering whether it still is.
+
+**Takes** nothing.
+
+**Answers** Nothing: it records the time and returns nil, and ignores it once the feed has been stopped.
+
+**Client** none: the feed noting when it pulls again
+
 ### `feed.pull`
 
-Fetch the last hour of a deployment's real receptions and put them beside this scenario's links, which is what turns a simulation into something with a measured answer to compare against.
+Fetch the last hour of a deployment's real receptions and put them beside this scenario's links, then again every hour until feed.stop, which is what turns a simulation into something with a measured answer to compare against.
 
 **Takes**
 
@@ -3512,7 +3794,7 @@ Fetch the last hour of a deployment's real receptions and put them beside this s
 |---|---|---|---|
 | `url` | string | required, primary | the deployment to pull from, under this key or as a bare string; an empty one is refused, and an object whose one key is something else is read as the url it holds, the way the old socket's callers write it |
 
-**Answers** `url`. It returns as soon as the pull is accepted, not when the receptions land: they arrive later, and the residuals against this scenario's links are computed with them rather than behind a second call. A pull that comes back after feed.stop is thrown away. The fetch has ninety seconds.
+**Answers** `url`. It returns as soon as the pull is accepted, not when the receptions land: they arrive later, and the residuals against this scenario's links are computed with them rather than behind a second call. A pull that comes back after feed.stop is thrown away. The fetch has ninety seconds. While the feed is followed it pulls again an hour after each pull ends, landed or failed, and each one's matched count and median residual are kept, the last day of them.
 
 **Example** - follow what a real deployment is hearing
 
@@ -4320,11 +4602,11 @@ State what has to be true for a run to have passed, so a scripted run ends with 
 
 | parameter | type | | what |
 |---|---|---|---|
-| `kind` | string | required, primary | what is measured: `delivered` (or `deliveries`, or `unique_deliveries`) counts the nodes that heard anything, `sent` (or `transmissions`) counts transmissions; absent is refused, and a kind this build does not understand is accepted here and fails at the check rather than passing |
-| `node` | string | optional | restrict a transmission count to one node; has to be named, and absent counts every node |
-| `at_least` | number | optional | the floor the count has to reach; absent is zero, which any count clears |
-| `at_most` | number | optional | the ceiling, which a transmission count uses in place of at_least whenever it is above zero |
-| `max_pct` | number | optional | recorded on the assertion and carried in the fixture, and read by no kind this build checks |
+| `kind` | string | required, primary | what is measured, over the whole run: `delivered` counts the nodes that heard anything; `sent` counts transmissions; `heard` is a node's receptions, or the fewest any node had; `duty` is a node's share of the run on the air, or the busiest node's; `missed` counts receptions lost anywhere, to collision, interference, half duplex, a busy receiver or the noise floor; `battery` is a node's charge in percent, or the lowest of the nodes whose power is set, and the node has to have power. Absent is refused, and a kind this build does not understand is accepted here and fails at the check rather than passing |
+| `node` | string | optional | the node measured, for `sent`, `heard`, `duty` and `battery`; absent means every node, counted together for `sent`, and the worst one for the others. `missed` counts the whole mesh and fails if given one |
+| `at_least` | number | optional | the floor: nodes for `delivered`, transmissions for `sent`, receptions for `heard`, percent for `battery`; absent is zero, which any count clears |
+| `at_most` | number | optional | the ceiling for `sent`, which it uses in place of at_least whenever it is above zero, and for `missed` |
+| `max_pct` | number | optional | the ceiling for `duty`, in percent of the run; absent is 10, the limit the Scores panel measures against |
 | `within_ms` | number | optional | recorded on the assertion and carried in the fixture, and read by no kind this build checks |
 
 **Answers** `assertions`. `assertions` is how many the scenario now carries, not the one just added.
@@ -4427,6 +4709,26 @@ Change what a future run tells its nodes, a switch at a time, leaving every sett
 **Client** `wb.provisioning.set(...)`
 
 Planned, not written: no client defines `wb.provisioning` yet - the settings a node is provisioned with, at the network level. Call the verb itself in the meantime.
+
+### `run.needs`
+
+Say what the open run would have to download before it could start - a node's build, an emulated board's image, the SoftDevice an nRF52 image is linked above, an emulator - with the verb that fetches each, so a window can offer the download instead of a start failing part way.
+
+**Takes** nothing.
+
+**Answers** `needs`, `ready`. One row per missing piece, with the nodes waiting on it and the verb and params that fetch it; ready is true when there is nothing to fetch. A SoftDevice is only known once the image it serves is on disk, so after fetching an nRF52 image, ask again. Nothing is downloaded by asking.
+
+**Example** - check a run can start before pressing Play
+
+```json
+{"id":1,"method":"run.needs","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.setup.needs()`
+
+Planned, not written: no client defines `wb.setup` yet - the first-run readiness check. Call the verb itself in the meantime.
 
 ### `run.save`
 
@@ -4847,9 +5149,13 @@ Planned, not written: no client defines `wb.terrain` yet - the elevation cache, 
 
 Download the ground under the loaded network before anything needs it, so the minutes of network time a first measurement would spend invisibly are a visible, priced, stoppable job instead.
 
-**Takes** nothing.
+**Takes**
 
-**Answers** `tiles`, `to_fetch`, `bytes_rough`. `tiles` is the area's whole tile count and `to_fetch` how many of them are missing, so `to_fetch` zero means the ground is already cached and nothing was started. Otherwise the download runs as a cancellable job and this returns before it, with `bytes_rough` an average tile size times a count rather than a measurement. Refused where no network is loaded, where the machine has no tile store, and where terrain downloads are switched off, which terrain.allow is what turns on.
+| parameter | type | | what |
+|---|---|---|---|
+| `estimate` | bool | optional | true to only say how many tiles are missing and roughly how big they are, starting nothing |
+
+**Answers** `tiles`, `to_fetch`, `bytes_rough`, `allowed`. `tiles` is the area's whole tile count and `to_fetch` how many of them are missing, so `to_fetch` zero means the ground is already cached and nothing was started. Otherwise the download runs as a cancellable job and this returns before it, with `bytes_rough` an average tile size times a count rather than a measurement. Refused where no network is loaded, where the machine has no tile store, and where terrain downloads are switched off, which terrain.allow is what turns on. With `estimate` it starts nothing and answers even where downloads are switched off, with `allowed` saying whether they are, so the size can be shown before anybody is asked to spend it.
 
 **Example** - fetch the ground this study stands on
 
@@ -5252,6 +5558,31 @@ Read every layer the map knows and whether it is being drawn, which is the list 
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `wb.ui.map.layers`
+
+Planned, not written: no client defines `wb.ui` yet - the window: panels, views, layouts and the map camera. Call the verb itself in the meantime.
+
+### `map.measure`
+
+Measure between two points on the map: the great-circle distance and the bearing from the first to the second, by the same sums a link's length is worked out with.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `from_lat` | number | required | the first point's latitude, degrees |
+| `from_lon` | number | required | the first point's longitude, degrees |
+| `to_lat` | number | required | the second point's latitude, degrees |
+| `to_lon` | number | required | the second point's longitude, degrees |
+
+**Answers** `km`, `bearing_deg`. bearing_deg is the initial bearing, clockwise from true north; the way back is not its reverse over a long path. Nothing on the map changes.
+
+**Example** - how far and which way between two hills
+
+```json
+{"id":1,"method":"map.measure","params":{"from_lat":56.2,"from_lon":-3.17,"to_lat":56.24,"to_lon":-3.03}}
+```
+
+**Client** `wb.ui.map.measure(from_lat, from_lon, to_lat, to_lon)`
 
 Planned, not written: no client defines `wb.ui` yet - the window: panels, views, layouts and the map camera. Call the verb itself in the meantime.
 
