@@ -156,8 +156,26 @@ that is known, and which nodes wait on it:
 2. If something is missing, the notice lists it. **Download** (or **Download
    and play**) fetches it, then carries on. **Not now** changes nothing: a node
    whose board image was declined stays on this computer.
-3. A piece that is only known once another lands, such as the SoftDevice under
+3. Each piece shows how far it has got: *Finding it in the release…* while
+   MeshBench looks the file up on GitHub, then a bar in kB once its size is
+   known.
+4. A piece that is only known once another lands, such as the SoftDevice under
    a fresh nRF52 image, joins the list and is fetched too.
+
+![A board image downloading, 640 kB of 1.2 MB](images/v3-needs-progress.png)
+
+If a download fails, its row says why in plain words and the notice offers
+**Try again**. The reasons it gives:
+
+| It says | What happened |
+|---|---|
+| the connection dropped part-way through | the file stopped arriving; trying again usually works |
+| GitHub did not answer in time | the connection is slow or down |
+| this computer could not reach GitHub | no network, or GitHub's address could not be looked up |
+| GitHub's API allowance for this address is used up | sixty unsigned requests an hour; set `GITHUB_TOKEN` to raise it |
+
+The **Download** buttons in System › Firmware, in the firmware chip's list and
+under a Breadboard node's board show the same bar and the same reasons.
 
 **Stop waiting** closes the notice and leaves the downloads running; they are
 listed in Events and jobs. The verb behind the notice is `run.needs`, which
