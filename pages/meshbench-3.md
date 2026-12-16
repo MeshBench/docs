@@ -95,7 +95,7 @@ The recorder charts any reading a node publishes, over the run's time.
 2. Click the recorder. Its window fills the bench.
 3. Tick the channels to chart, or choose a set from **Start from**: Current,
    Power breakdown, Battery and solar, Traffic, Why packets were lost,
-   Processor and radio, or Memory.
+   Processor and radio, or Memory and storage.
 4. Press Play. The recorder takes a reading each second of the window while
    the run plays. **Last 10 min** sets how much is shown; **Pause** stops
    recording, and **Clear** starts again.
@@ -130,6 +130,13 @@ instructions per second, the radio's share of time receiving, transmitting,
 checking the channel, in standby and asleep, its wakes, its regulator, and
 **RAM used**: the data RAM the firmware has written since boot, a high-water
 mark, so memory it later freed stays counted.
+
+An emulated board also publishes how full its persistent stores are: the
+filesystem in its flash, a separate flash chip where the board has one, the
+ESP32's settings store, and the card in its slot. Each is read from the copy
+the emulator keeps, in kB and as a share of its size. SPIFFS, on an ESP32, is
+counted by the pages it holds live; the others by the blocks written, so a
+deleted file keeps its blocks until the filesystem reuses them.
 
 The verb is `node.channels`, which answers every channel with its label, unit
 and value now.
