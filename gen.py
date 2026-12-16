@@ -68,6 +68,7 @@ NAV = [
     ("results.html", "Reading a result"),
 
     ("SECTION", "Use"),
+    ("meshbench-3.html", "MeshBench 3"),
     ("fixtures.html", "Shipped networks"),
     ("importing.html", "Importing a network"),
     ("debugging.html", "Debugging packet delivery"),
