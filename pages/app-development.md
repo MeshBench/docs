@@ -152,8 +152,9 @@ Serving the node again in any transport replaces the BLE endpoint.
 
 ### A board's own Bluetooth
 
-An emulated nRF52 board running MeshCore's Bluetooth companion build
-(`companion_radio_ble`) has Bluetooth of its own, and the workbench connects
+An emulated board running MeshCore's Bluetooth companion build
+(`companion_radio_ble`) has Bluetooth of its own, on the nRF52 boards such as
+the RAK4631 and the ESP32 ones such as the Heltec V3 and the T-Beam, and the workbench connects
 to it as a phone would. Unlike `serve BLE`, which puts a Bluetooth front on a
 USB build, this runs MeshCore's own Bluetooth transport: the board advertises,
 accepts the connection, checks the PIN, encrypts the link and carries the
@@ -162,8 +163,8 @@ on any system, because the workbench plays the phone in software.
 
 ![Connect > Network: a board with Bluetooth, before connecting](images/network-bluetooth.png)
 
-1. Put an nRF52 board such as the RAK4631 on the bench, choose the
-   `companion_radio_ble` build for it, and press Play.
+1. Put a board with Bluetooth on the bench, such as the RAK4631 or the
+   Heltec V3, choose the `companion_radio_ble` build for it, and press Play.
 2. Open **Connect > Network**, or the node's **Connect** tab. Each running
    board with Bluetooth has a card.
 3. Type the six-digit PIN the board shows on its screen and press **Connect**.
@@ -177,6 +178,11 @@ on any system, because the workbench plays the phone in software.
 
 **Disconnect** ends the link the way a phone does, and the board starts
 advertising again.
+
+![Connect > Network: a Heltec V3, its Bluetooth connected, its Wi-Fi off](images/network-bluetooth-esp32.png)
+
+An ESP32 board has a Wi-Fi card under its Bluetooth one. The two are separate
+radios, and a board can use both at once.
 
 :::ways
 ::gui
@@ -203,12 +209,15 @@ _, err := wb.Call(ctx, "bluetooth.connect", map[string]any{"node": "BLE Test", "
 
 **What it refuses, and why:**
 
-- A Bluetooth build on an ESP32 board is refused when the run starts, with
-  `Bluetooth is modelled on the nRF52 boards so far, so nothing could reach it
-  here - use companion_radio_usb instead`. The ESP32 boards' radio is not
-  modelled yet.
-- `has no Bluetooth to connect to` for a node whose build has none, or whose
-  board's Bluetooth is not modelled.
+- On an ESP32 board, a build whose Bluetooth controller the workbench cannot
+  find is refused when the run starts, with `this build's Bluetooth controller
+  is not one MeshBench knows: it was built on a framework MeshBench has no
+  signatures for`. Espressif's controller is closed and is not run; the
+  workbench plays it instead, and finds where the build calls it by
+  signature. The signatures cover arduino-esp32 2.0.17, which MeshCore's ESP32
+  builds use.
+- `has no Bluetooth to connect to: it runs a build without it` for a node whose
+  build has none.
 - `is already connected, or connecting; bluetooth.disconnect it first` for a
   second connection to the same board.
 - `the PIN is six digits` for anything else in the PIN field.
@@ -217,9 +226,11 @@ _, err := wb.Call(ctx, "bluetooth.connect", map[string]any{"node": "BLE Test", "
   field again.
 - A board that stops or restarts ends its link as `failed`, with the link lost.
 
-The link runs on the emulated radio's own timing, so it is slower than a real
-one; a connection takes a few seconds. Nothing leaves the machine: the radio
-model and the workbench meet on a loopback port.
+On an nRF52 board the link runs on the emulated radio's own timing, so it is
+slower than a real one; a connection takes a few seconds. On an ESP32 board
+the workbench is the board's Bluetooth controller, so there is no air at all.
+Either way nothing leaves the machine: the emulator and the workbench meet on
+a loopback port or a local socket.
 
 ### A board's own Wi-Fi
 
