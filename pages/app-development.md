@@ -290,9 +290,55 @@ workbench's, or `refused` with the reason in `why`.
   `the bench's access point found no password in this build that the board's
   proof matches`.
 
-The board's Wi-Fi reaches nothing beyond the workbench: a page or an app on
-this computer reaches the board, but the board reaches nothing on the
-internet.
+### How a board's Wi-Fi reaches this computer
+
+A board's Wi-Fi is on two small private networks, both inside its own
+emulator. Neither is on this computer's network: this computer gets no adapter
+or address on them, your router and your other machines never see them, and a
+real device at the same address is never disturbed.
+
+| Network | Where it is numbered from | The board | The workbench |
+|---|---|---|---|
+| The board's own access point (`start ota`) | `192.168.4.0/24`, the firmware's own choice | `192.168.4.1` | `192.168.4.2` |
+| The workbench's, which the board joins as a station | a `/24` drawn at random from `198.18.0.0/15` each time the board starts | `.15` on it | `.2` on it |
+
+`198.18.0.0/15` is set aside for testing network equipment (RFC 2544), so home
+and office networks are not numbered from it. The draw skips any part of it a
+network of this computer's own uses, so the board's network never hides an
+address it might be told to reach.
+
+Every board has its own pair. Two boards on the bench can both be
+`192.168.4.1` at once, as two real boards running `start ota` are, and neither
+sees the other's network.
+
+Connections go one way, from this computer in to the board, through two
+forwarded ports:
+
+- the board's web page (port 80) to a loopback port on this computer, the one
+  **Open web page** opens and `wifi.state` reports as `page`;
+- a Wi-Fi companion's port (5000) to another loopback port, the one an app
+  connects to and `wifi.state` reports as `companion`.
+
+Both ports are chosen when the board starts, from whatever this computer has
+free, so they differ from run to run: read them from the card or from
+`wifi.state` rather than writing them down.
+
+Both listen on `127.0.0.1` only, so another machine on your network cannot
+reach the board even when this one can.
+
+The other way, from the board out, is closed. A connection the board itself
+opens, to this computer, to another machine on your network or to the
+internet, goes nowhere: the emulator's network is restricted, and only the two
+forwarded ports carry anything.
+
+**A Wi-Fi observer is the case this affects.** An observer build that joins
+Wi-Fi and then connects out to an MQTT broker, to report what it hears, joins
+the workbench's network as a companion does: its card says **Joined**. Its
+connection to the broker is the part that goes nowhere, whether the broker is
+on this computer or on the internet, so the broker hears nothing from it. To
+watch what an emulated node hears, use the workbench's own capture and
+observer tools instead; they read the simulated air directly, with no Wi-Fi in
+between.
 
 ### Faults
 
