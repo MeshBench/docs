@@ -580,6 +580,16 @@ Hand this companion to a real client, and say where to point it.
 
 ### `Node.unserve() -> None`
 
+### `Node.usb() -> dict`
+
+Served over USB: the bus id, whether a host has it attached, and
+the command that plugs it in here, or why this computer cannot.
+
+### `Node.plug() -> None`
+
+Plug the served USB device in on this computer, behind the system's
+password prompt. Returns once the prompt is up; watch usb().
+
 ### `property Node.console() -> Console`
 
 ### `Node.wait_running(timeout: timedelta = FIRMWARE_WAIT) -> None`
@@ -670,6 +680,12 @@ Wait for the mesh's clock to reach a moment.
 What this machine can run, and what it is running. Live.
 
 ### `Firmware.library() -> list[Build]`
+
+### `Firmware.choices(node: str) -> list[dict]`
+
+The builds one node could change to: its role's builds for this
+computer, newest release first, each saying whether it is on disk and
+whether it is what the node runs now.
 
 ### `Firmware.on_disk() -> list[Build]`
 
@@ -1048,6 +1064,30 @@ the framebuffer the controller holds, not the desktop.
 Write the display to a PNG and return where it landed. The frame is
 exactly what the controller holds, at the size it holds it.
 
+### `Device.connect_bluetooth(pin: str | None = None) -> dict`
+
+Connect to the board's Bluetooth as a phone would, pairing with the
+PIN on its screen when one is given. Answers once the connection is
+started; bluetooth_state follows it to "open", after which the
+board's companion is reachable wherever the bench serves it.
+
+### `Device.bluetooth_state() -> dict`
+
+What the board's Bluetooth connection is doing: its "state" is
+connecting, pairing, open, failed or closed, with "why" if it
+failed. Empty when it has none.
+
+### `Device.disconnect_bluetooth() -> None`
+
+End the board's Bluetooth connection.
+
+### `Device.wifi_state() -> dict`
+
+What the board's own Wi-Fi is doing: its "state" is off,
+access_point (with "page", its web page on this computer), joining,
+joined (with "companion", the address an app connects to) or refused
+(with "why"). Empty when the board has none the workbench reaches.
+
 ### `Device.press(pin: int, down: bool = True) -> None`
 
 Hold a button pin down, or release it. Held rather than clicked
@@ -1258,6 +1298,7 @@ How a served companion is reached.
 
 - `TCP` - `'tcp'`
 - `SERIAL` - `'serial'`
+- `USB` - `'usb'`
 
 ## Values
 

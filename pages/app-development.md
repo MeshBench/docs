@@ -221,6 +221,68 @@ The link runs on the emulated radio's own timing, so it is slower than a real
 one; a connection takes a few seconds. Nothing leaves the machine: the radio
 model and the workbench meet on a loopback port.
 
+### A board's own Wi-Fi
+
+An emulated ESP32 board, such as the Heltec V3 or the T-Beam, has Wi-Fi of its
+own, and the workbench reaches it as a phone or a laptop would. The board
+finds a network inside the emulator: the workbench's access point, which
+answers to whatever name the build looks for and reads the build's password
+out of the image, so nothing has to be typed in. Nothing is bridged onto this
+computer's network and no adapter is created, on any system. What the board
+offers is forwarded to a port on this computer instead.
+
+![Connect > Network: a T-Beam running its own update page](images/network-wifi.png)
+
+To open a repeater's update page:
+
+1. Put an ESP32 board on the bench with a MeshCore repeater build, and press
+   Play.
+2. Type `start ota` in its console. The board starts its own network,
+   `MeshCore-OTA`, and its update page on it.
+3. Open **Connect > Network**, or the node's **Connect** tab. The board's card
+   says **Running its own network, MeshCore-OTA**.
+4. Press **Open web page**. The page opens in the browser on this computer, as
+   it would on a phone joined to the board's network.
+
+A Wi-Fi companion build (`companion_radio_wifi`) joins the workbench's network
+by itself when it starts. Its card says **Joining**, then **Joined**, with the
+address an app connects to, as it would a Wi-Fi companion on a home network.
+
+:::ways
+::gui
+**Connect > Network**: press **Open web page**.
+::socket
+```json
+{"id":1,"method":"wifi.state","params":{}}
+```
+::python
+```python
+node.device.wifi_state()
+```
+::go
+```go
+w, err := node.Device().WiFiState(ctx)
+```
+:::
+
+`wifi.state` lists every running ESP32 board, and for each its `state`: `off`
+until the board starts its Wi-Fi, `access_point` with `page` when it runs its
+own network, `joining` and then `joined` with `companion` when it joins the
+workbench's, or `refused` with the reason in `why`.
+
+**What it refuses, and why:**
+
+- **Open web page** opens only an address on this computer: anything else is
+  refused with `is not a board's page on this computer`.
+- A board whose build has no password the workbench's access point can find
+  is refused as a real access point would refuse it, and the card says
+  `the bench's access point found no password in this build that the board's
+  proof matches`.
+
+The board's Wi-Fi reaches nothing beyond the workbench: a page or an app on
+this computer reaches the board, but the board reaches nothing on the
+internet.
+
 ### Faults
 
 **Drop every client connection** takes the listener away with the connection, so

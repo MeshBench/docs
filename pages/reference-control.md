@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 280 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 307 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -76,23 +76,23 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats)
 
-**Boards** - [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch)
+**Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.state`](#bluetooth-state) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`wifi.state`](#wifi-state)
 
-**Simulation** - [`emu.lockstep`](#emu-lockstep) · [`replay.frames`](#replay-frames) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
+**Simulation** - [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
 
-**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.built`](#firmware-built) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.import`](#firmware-import) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
+**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.choices`](#firmware-choices) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.import`](#firmware-import) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
 
 **Console and fleet** - [`console.cli`](#console-cli) · [`console.read`](#console-read) · [`console.type`](#console-type) · [`fleet.replies`](#fleet-replies) · [`fleet.send`](#fleet-send)
 
-**Companion** - [`companion.add_channel`](#companion-add-channel) · [`companion.advert`](#companion-advert) · [`companion.cli`](#companion-cli) · [`companion.configure`](#companion-configure) · [`companion.connect`](#companion-connect) · [`companion.disconnect`](#companion-disconnect) · [`companion.raw`](#companion-raw) · [`companion.read`](#companion-read) · [`companion.refresh`](#companion-refresh) · [`companion.scope`](#companion-scope) · [`companion.send`](#companion-send) · [`companion.state`](#companion-state)
+**Companion** - [`companion.add_channel`](#companion-add-channel) · [`companion.advert`](#companion-advert) · [`companion.cli`](#companion-cli) · [`companion.configure`](#companion-configure) · [`companion.connect`](#companion-connect) · [`companion.disconnect`](#companion-disconnect) · [`companion.dm`](#companion-dm) · [`companion.raw`](#companion-raw) · [`companion.read`](#companion-read) · [`companion.refresh`](#companion-refresh) · [`companion.scope`](#companion-scope) · [`companion.send`](#companion-send) · [`companion.state`](#companion-state)
 
-**Serving to real clients** - [`bench.drop`](#bench-drop) · [`bench.refresh`](#bench-refresh) · [`bench.serve`](#bench-serve) · [`bench.stray`](#bench-stray) · [`radio.deliver`](#radio-deliver) · [`radio.preset`](#radio-preset) · [`sdr.serve`](#sdr-serve) · [`sdr.stop`](#sdr-stop)
+**Serving to real clients** - [`bench.drop`](#bench-drop) · [`bench.refresh`](#bench-refresh) · [`bench.serve`](#bench-serve) · [`bench.stray`](#bench-stray) · [`radio.deliver`](#radio-deliver) · [`radio.preset`](#radio-preset) · [`sdr.serve`](#sdr-serve) · [`sdr.stop`](#sdr-stop) · [`usb.blank`](#usb-blank) · [`usb.blank.boards`](#usb-blank-boards) · [`usb.blank.finish`](#usb-blank-finish) · [`usb.blank.reset`](#usb-blank-reset) · [`usb.blank.state`](#usb-blank-state) · [`usb.plug`](#usb-plug) · [`usb.plugged`](#usb-plugged) · [`usb.state`](#usb-state)
 
 **Events, packets and capture** - [`capture.file`](#capture-file) · [`capture.stop`](#capture-stop) · [`capture.wireshark`](#capture-wireshark) · [`events.dump`](#events-dump) · [`events.recent`](#events-recent) · [`packet.close`](#packet-close) · [`packet.open`](#packet-open) · [`waterfall.capture`](#waterfall-capture)
 
 **Links, budgets and profiles** - [`budget.for_selection`](#budget-for-selection) · [`link.pair`](#link-pair) · [`link.pair_set`](#link-pair-set) · [`link.pin`](#link-pin) · [`link.profile`](#link-profile) · [`link.profile_set`](#link-profile-set) · [`link.result`](#link-result) · [`link.unpin`](#link-unpin) · [`links.recompute`](#links-recompute) · [`links.set`](#links-set) · [`study.margin`](#study-margin)
 
-**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`energy.enable`](#energy-enable) · [`energy.for_selection`](#energy-for-selection) · [`plan.failed`](#plan-failed) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
+**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`energy.enable`](#energy-enable) · [`energy.for_selection`](#energy-for-selection) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
 
 **Boundary, import and feeds** - [`boundary.accept`](#boundary-accept) · [`boundary.list`](#boundary-list) · [`boundary.load`](#boundary-load) · [`boundary.prune`](#boundary-prune) · [`boundary.remove`](#boundary-remove) · [`boundary.set`](#boundary-set) · [`feed.failed`](#feed-failed) · [`feed.next`](#feed-next) · [`feed.pull`](#feed-pull) · [`feed.set`](#feed-set) · [`feed.stop`](#feed-stop) · [`import.commit`](#import-commit) · [`import.describe`](#import-describe) · [`import.failed`](#import-failed) · [`import.fetch`](#import-fetch) · [`import.set`](#import-set) · [`import.set_source`](#import-set-source) · [`infer.apply`](#infer-apply) · [`infer.progress`](#infer-progress) · [`infer.result`](#infer-result) · [`infer.run`](#infer-run)
 
@@ -200,7 +200,7 @@ List the checkpoints that can be restored.
 
 **Takes** nothing.
 
-**Answers** `checkpoints`, `details`. The filenames, sorted, in the form `session.restore` takes as its name - which is the sanitised form rather than the name it was saved under, where the two differ. A machine that has never saved one answers with an empty list rather than an error. `details` has a row per checkpoint in the same order: `file` (the restorable name), `name` as it was saved, `saved` (when), `now_ms` (the run's clock) and `nodes`.
+**Answers** `checkpoints`, `details`. The filenames, sorted, in the form `session.restore` takes as its name - which is the sanitised form rather than the name it was saved under, where the two differ. A machine that has never saved one answers with an empty list rather than an error. `details` has a row per checkpoint in the same order: `file` (the restorable name), `name` as it was saved, `saved` (when), `now_ms` (the run's clock), `nodes`, `project` (the network it was kept from, empty for one kept before that was recorded) and `here`, true only when that is the network open now. Every checkpoint on the machine is listed; `here` is what keeps one network's list from offering another's.
 
 **Example** - see what can be gone back to
 
@@ -633,7 +633,7 @@ Run a year of sun and battery at one named node, at the duty cycle the run measu
 |---|---|---|---|
 | `node` | string | required, primary | the node to study; a name this network has not got, or none at all, is refused - and note that the call selects whatever it names and deselects everything else |
 
-**Answers** `node`. Refused outright unless MESHBENCH_ENERGY is set or energy.enable has switched the model on: the solar model is not trusted yet, and a plausible worst-day figure from an untrusted model is worse than none. The year itself - worst state of charge, the day it falls on, the dead days - goes into the snapshot and onto the status line rather than into this answer. With no run behind it the duty cycle is zero, which sizes the site against a node that never transmits.
+**Answers** `node`, `duty_pct`, `worst_soc`, `worst_day`, `dead_days`, `autonomy_days`, `daily_min_soc`. Refused outright unless MESHBENCH_ENERGY is set or energy.enable has switched the model on: the solar model is not trusted yet, and a plausible worst-day figure from an untrusted model is worse than none. Answers the year: the duty cycle it was run at, the worst state of charge as a fraction and the day of the year it falls on, the dead days, the days of autonomy a full pack gives, and each day's lowest charge from 1 January. The same year goes into the snapshot and the status line. With no run behind it the duty cycle is zero, which sizes the site against a node that never transmits.
 
 **Example** - ask whether one repeater's pack survives December
 
@@ -941,7 +941,7 @@ Record the build a node will run at its next start without touching the node now
 
 ### `node.start`
 
-Bring a stopped node's firmware back up, which goes through the whole-mesh attach and so starts every other stopped node with it.
+Bring a stopped node's firmware back up through the whole-mesh attach; nodes stopped on purpose - by node.stop, or out of power - stay down until each is asked for by name.
 
 **Takes**
 
@@ -949,7 +949,7 @@ Bring a stopped node's firmware back up, which goes through the whole-mesh attac
 |---|---|---|---|
 | `node` | string | required, primary | which node starts; a name this network has not got is refused, and so is a node that is already running |
 
-**Answers** `started`. `started` is the node that was asked for, not everything that came up: the attach behind it skips only the nodes already running.
+**Answers** `started`. `started` is the node that was asked for, not everything that came up: the attach behind it also starts any node that crashed or never came up, and skips those already running or stopped on purpose.
 
 **Example** - put a stopped node back on the air
 
@@ -963,7 +963,7 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 ### `node.stop`
 
-Take one node's firmware down while leaving the node in the scenario, so it reports its final counters on the way out - which are usually the only evidence about a node that was misbehaving.
+Take one node's firmware down while leaving the node in the scenario, so it reports its final counters on the way out - which are usually the only evidence about a node that was misbehaving. It stays down, radio off, through play and firmware.start until node.start asks for it.
 
 **Takes**
 
@@ -1375,6 +1375,71 @@ Recompute every node's counters now rather than at the next tick, and answer wit
 
 ## Boards
 
+### `bluetooth.connect`
+
+Connect the workbench to a running board's Bluetooth the way a phone would, pair with its PIN, and carry its companion over the link.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the board to connect to; refused when absent, when the node is not running, when it is already connected or connecting, or when its build has no Bluetooth or its board's Bluetooth is not modelled (the nRF52 boards' is) |
+| `pin` | string | optional | the six-digit PIN to pair with: the one on the board's screen, which MeshCore draws at random each boot when a display is fitted, or the build's own where it has none. Absent connects without pairing, which a MeshCore companion answers by refusing its serial service; a PIN that is not six digits is refused |
+
+**Answers** `node`, `state`, `why`, `address`, `paired`. It answers as soon as the connection is started, with `state` connecting: waiting for an advert, pairing and opening the serial service take seconds of the board's time, and `bluetooth.state` follows them. Once `state` is open, the board's companion is the node's companion, so `bench.serve` over TCP, a serial port or USB, and the companion tab, all reach it over Bluetooth. A wrong PIN ends in `state` failed with the board's own reason.
+
+**Example** - pair with a board's companion and open it
+
+```json
+{"id":1,"method":"bluetooth.connect","params":{"node":"West Lomond","pin":"123456"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.device.connect_bluetooth(pin=None)`
+
+### `bluetooth.disconnect`
+
+End the workbench's Bluetooth connection to a board, as a phone does when it disconnects.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the board to disconnect; refused when absent, or when it has no connection that is still trying or still up |
+
+**Answers** `node`, `state`. The board hears a disconnect and goes back to advertising, and its companion is no longer reachable until the next `bluetooth.connect`.
+
+**Example** - disconnect from a board
+
+```json
+{"id":1,"method":"bluetooth.disconnect","params":{"node":"West Lomond"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.device.disconnect_bluetooth()`
+
+### `bluetooth.state`
+
+List the running boards with Bluetooth to connect to, and the workbench's link to each.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | optional, primary | only this board; absent lists every one |
+
+**Answers** `count`, `connections`. Each board has `node`, `state` (none until the workbench connects, then connecting, pairing, open, failed or closed), `why` when it failed, the board's `address` once it advertised, and whether it is `paired`. Only running boards whose build has Bluetooth and whose radio is modelled are listed - today the nRF52 boards running companion_radio_ble. A board that stops, or restarts, ends its connection as failed with the link lost. Nothing is refused: no such board answers a count of zero.
+
+**Example** - see which boards can be connected over Bluetooth, and how each is
+
+```json
+{"id":1,"method":"bluetooth.state","params":{}}
+```
+
+**Client** `node.device.bluetooth_state()`
+
 ### `board.key`
 
 Type at the board's own keyboard, a character at a time, which is what the hardware sends: it holds the last key pressed and the firmware polls it.
@@ -1492,7 +1557,7 @@ The boards a node can run on under emulation, each with what it shows, what can 
 
 **Takes** nothing.
 
-**Answers** `boards`, `mppt_efficiency`. Each board names its `screen` and `lamps`, its `buttons` with their `button_pins` for board.press, and `power_measured`: true where the emulator reports the processor's work, so node.power answers from the hardware. `supply` is absent where the board's documentation has not been read for it; where present it says how many `slots` its holders take, whether they are `parallel`, and whether a panel wires to it directly (`solar`, up to `solar_max_v`). `charge_efficiency` is its own charger's, and `mppt_efficiency` what an added MPPT controller manages instead.
+**Answers** `boards`, `mppt_efficiency`. Each board names its `screen` and `lamps`, its `buttons` with their `button_pins` for board.press, and `power_measured`: true where the emulator reports the processor's work, so node.power answers from the hardware. `supply` is absent where the board's documentation has not been read for it; where present it says how many `slots` its holders take, whether they are `parallel`, and whether a panel wires to it directly (`solar`, up to `solar_max_v`). `charge_efficiency` is its own charger's, and `mppt_efficiency` what an added MPPT controller manages instead. Each board's wiring says how it is put together, where its profile records it: the USB chip a host meets and its ids, how DTR and RTS reach the reset, where the firmware's Serial goes, the radio's SPI bus and pins, the PSRAM, and which emulator runs it.
 
 **Example** - list the boards to choose from
 
@@ -1598,6 +1663,28 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 **Client** `node.device.touch(x, y, down) / .tap_at(x, y)`
 
+### `wifi.state`
+
+List the running ESP32 boards whose own Wi-Fi the workbench reaches, and what each is doing: its own access point and the web page behind it, or the bench's network and its companion port.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | optional, primary | one board only; absent lists them all |
+
+**Answers** `count`, `boards`. One entry a board. `state` is off (nothing started yet), access_point (the board runs its own network, MeshCore's `start ota`: `page` opens its web page in a browser on this computer), joining (the board has found the bench's network, named `network`, and is still joining), joined (`companion` is the address an app connects to, as it would a Wi-Fi companion on a home network) or refused (`why` says what the bench's access point refused). The bench's access point answers to whatever name the board's build looks for, and reads the password out of the build, so nothing has to be typed in.
+
+**Example** - see every board's Wi-Fi
+
+```json
+{"id":1,"method":"wifi.state","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.device.wifi_state()`
+
 ## Simulation
 
 ### `emu.lockstep`
@@ -1619,6 +1706,43 @@ Choose whether emulated boards are held to the run's clock or run free of it: he
 ```
 
 **Client** `wb.sim.lockstep = bool`
+
+### `replay.fetch`
+
+Fetch every frame one observer heard on one UTC day from the CoreScope deployment last listed, on a worker, and keep it on disk in the CSV shape replay.frames flies.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `observer` | string | optional | the observer, by name or id, from the list replay.observers fetched |
+| `day` | string | optional | the UTC day, YYYY-MM-DD |
+
+**Answers** `path`, `fetching`, `frames`, `kept`. Each copy the observer heard is its own frame, at the moment it heard it, on the path it heard it by: a repeater fed the day answers to the path, so another copy's path would change what it does. A past day already on disk answers at once with kept and frames, because a finished day does not change; today's is fetched again. Otherwise it answers with the path the day will be written to and fetching, and replay.source says when it is done, how many frames, and why it failed if it did. Refuses before any observers are listed, an observer the list does not have, a day that is not YYYY-MM-DD or has not happened yet, and while another fetch is still going.
+
+**Example** - a real day of traffic for the breadboard's repeater
+
+```json
+{"id":1,"method":"replay.fetch","params":{"day":"2026-12-16","observer":"Aberdour OH"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.replay.fetch(observer, day)`
+
+Planned, not written: no client defines `wb.replay` yet - flying a recorded day of traffic from a feeder node. Call the verb itself in the meantime.
+
+### `replay.fetched`
+
+**The workbench's own callback. The socket refuses it.**
+
+Take a fetched day onto the world, or why it failed.
+
+**Takes** nothing.
+
+**Answers** `frames`. Internal: the socket cannot reach it, since a caller from outside could point the replay at any file.
+
+**Client** none: a recorded day arriving from CoreScope
 
 ### `replay.frames`
 
@@ -1645,6 +1769,74 @@ Fly a recorded day of traffic again from a feeder node: each frame's bytes, unal
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `wb.replay.frames(node, file, start=, end=)`
+
+Planned, not written: no client defines `wb.replay` yet - flying a recorded day of traffic from a feeder node. Call the verb itself in the meantime.
+
+### `replay.listed`
+
+**The workbench's own callback. The socket refuses it.**
+
+Take the observer list a worker fetched onto the world.
+
+**Takes** nothing.
+
+**Answers** `observers`. Internal: the socket cannot reach it, since a caller from outside could replace the list with anything.
+
+**Client** none: the observer list arriving from CoreScope
+
+### `replay.observers`
+
+List a CoreScope deployment's observers, busiest first, on a worker, so one can be picked to fetch a recorded day from.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `url` | string | optional, primary | the CoreScope deployment, like https://corescope.example.net |
+
+**Answers** `url`, `fetching`. Answers at once; the list arrives through an internal callback and is read with replay.source, which says busy while it is being fetched and why it failed if it did. Refuses while another fetch for the recorded day is still going.
+
+**Example** - who could the day be heard from
+
+```json
+{"id":1,"method":"replay.observers","params":{"url":"https://corescope.scotmesh.net"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.replay.observers(url)`
+
+Planned, not written: no client defines `wb.replay` yet - flying a recorded day of traffic from a feeder node. Call the verb itself in the meantime.
+
+### `replay.reading`
+
+**The workbench's own callback. The socket refuses it.**
+
+Note how far a day fetch has read.
+
+**Takes** nothing.
+
+**Answers** Internal: progress from the worker, which only it knows.
+
+**Client** none: a day fetch reporting how far it has read
+
+### `replay.source`
+
+What is known of the CoreScope deployment a recorded day is read from: its observers, what is being fetched, and the day last fetched.
+
+**Takes** nothing.
+
+**Answers** `url`, `observers`, `busy`, `failed`, `observer`, `day`, `path`, `frames`, `read`, `of`. busy is "observers" or "day" while a fetch is going and empty otherwise; failed is why the last fetch stopped short. path is the file to hand replay.frames once the day is fetched. read and of are how many of the day's transmissions a day fetch has read so far, of how many CoreScope holds; a busy observer's day can take a minute or more.
+
+**Example** - is the day ready to fly
+
+```json
+{"id":1,"method":"replay.source","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.replay.source()`
 
 Planned, not written: no client defines `wb.replay` yet - flying a recorded day of traffic from a feeder node. Call the verb itself in the meantime.
 
@@ -2016,6 +2208,31 @@ Put the reason a build stopped where somebody will see it, the compiler's own ou
 
 **Client** none: the build worker telling the store it failed
 
+### `firmware.builds`
+
+List every source's builds for one device and role, newest first, each saying how it would run here: on an emulated board, on this computer, or only on real hardware and why.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `device` | string | optional | a board, by MeshBench's name or a publisher's (tdeck, Heltec_v3), or 'this computer'; absent lists every device; a board MeshBench has no profile for is refused |
+| `role` | string | optional | simple_repeater, companion_radio, simple_room_server or sensor; absent is every role |
+| `source` | string | optional | one source's id; absent is every source |
+| `flash_only` | bool | optional | include the builds that run only on real hardware; absent leaves them out |
+
+**Answers** `builds`, `count`. Each build has source, board as published, device as matched, role, variant (usb, ble, ota, bridge_espnow...), version, label - what it is called in the library once fetched, with the source in front for a fork - released, pre, file, bytes, sha256, format, merged, runs (emulated, this computer or flash only), why when it cannot run here, on_disk, and its url or path. A board name that only looks like one MeshBench has is a different board: heltec-v4-tft is not heltec_v4.
+
+**Example** - every companion there is for the T-Deck
+
+```json
+{"id":1,"method":"firmware.builds","params":{"device":"tdeck","role":"companion_radio"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.source_builds(device, role, flash_only)`
+
 ### `firmware.built`
 
 **The workbench's own callback. The socket refuses it.**
@@ -2027,6 +2244,26 @@ Say what a finished build produced, so a build nothing has named is not a build 
 **Answers** `built`. The builder hands it a role-to-result map, not named parameters, and anything else is refused. `built` is those roles and versions as one sorted list of strings.
 
 **Client** none: the build worker telling the store it finished
+
+### `firmware.choices`
+
+List the builds one node could change to: its role's builds for this computer, newest release first, then builds of somebody's own; and the newest of that role for each board that boots under emulation.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the node, by name; refused when absent, when no node has that name, or when the node runs no firmware |
+
+**Answers** `node`, `role`, `current`, `board`, `builds`, `board_builds`. `builds` has a row per build: `version`, `role`, `on_disk`, `bytes`, `current` (what the node runs now), `release` (a published tag rather than a branch or a label of somebody's own) and `newest` (the first release). A build not on disk is fetched with `firmware.download` before `node.set_firmware` pins it; asking downloads nothing. `board_builds` has a row per board known to boot under emulation that publishes a build of the role, the newest for each: `board`, `version`, `role`, `on_disk`, `bytes` and `own`, true for the board the node says it is (first, matched however its name was spelled on import). Pinning one runs the node in an emulator, which is slower and not reproducible from its seed.
+
+**Example** - see what West Lomond could run instead
+
+```json
+{"id":1,"method":"firmware.choices","params":{"node":"West Lomond"}}
+```
+
+**Client** `wb.firmware.choices(node)`
 
 ### `firmware.delete`
 
@@ -2267,6 +2504,138 @@ Pin a build to nodes, which is what decides what each one starts and is the step
 
 **Client** `wb.firmware.use(version, role=|node=)`
 
+### `firmware.source.add`
+
+Add a place firmware comes from: a GitHub repository's releases, or a folder of builds on this computer, a PlatformIO checkout included.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `where` | string | required, primary | a GitHub owner/name or github.com address, or a folder on this computer; refused when it is neither, when it is a single file, or when it is already a source |
+| `name` | string | optional | what to call it; absent, the repository or the folder's name |
+
+**Answers** `id`, `name`, `kind`. A GitHub source is checked at once, since somebody has just said where to look. A folder is read whenever builds are listed. Added sources are kept in firmware-sources.json beside the workbench's settings.
+
+**Example** - offer whatever a MeshCore checkout has built
+
+```json
+{"id":1,"method":"firmware.source.add","params":{"name":"My builds","where":"~/MeshCore"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.add_source(where, name)`
+
+### `firmware.source.fetch`
+
+Fetch one build from a source and put it in the library under its label, ready for a node to run.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `source` | string | required | the source's id |
+| `file` | string | required | the build's file name, as firmware.builds lists it |
+
+**Answers** `fetching`, `label`, `role`, `device`, `job`. Refused for a build that runs only on real hardware, with the reason firmware.builds gives. The download runs as a job and is checked against the digest GitHub published, where it published one; a build from a folder is copied straight in. Once it lands it is in firmware.library as `role` `label` for `device`, and a node can pin it.
+
+**Example** - run jhuebert's repeater on an emulated Heltec V3
+
+```json
+{"id":1,"method":"firmware.source.fetch","params":{"file":"Heltec_v3_repeater-v1.19.0-r2-merged.bin","source":"jhuebert"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.fetch(source, file)`
+
+### `firmware.source.fetched`
+
+**The workbench's own callback. The socket refuses it.**
+
+Put a fetched build into the library once its download has landed.
+
+**Takes** nothing.
+
+**Answers** Handed the build and the file by the fetch itself, and anything else is refused. It answers nothing; where the build went, or why it did not, goes to the status line.
+
+**Client** none: a source fetch reporting back to the store
+
+### `firmware.source.remove`
+
+Take an added firmware source off the list.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `source` | string | required, primary | the source's id; the five that come with MeshBench are refused |
+
+**Answers** `removed`. What was read from it is forgotten; builds already fetched from it stay in the library.
+
+**Example** - stop offering a fork
+
+```json
+{"id":1,"method":"firmware.source.remove","params":"someone-meshcore"}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.remove_source(source)`
+
+### `firmware.sources`
+
+List the places firmware comes from - MeshCore's releases, MeshCore built for this computer, the forks, and any GitHub repository or folder somebody added - with how many builds each offers and how many of those run here.
+
+**Takes** nothing.
+
+**Answers** `sources`, `count`. Each source has its id, name, kind (github or folder), repo or path, note, whether it came listed, whether pre-releases are included, builds, runs_here, latest, read_at, reading and failed. A GitHub source is described as it was last read and costs no network: builds is 0 until firmware.sources.check has read it once. A folder is read every time, so a build made a minute ago is counted.
+
+**Example** - see which sources have been read and what they offer
+
+```json
+{"id":1,"method":"firmware.sources","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.sources()`
+
+### `firmware.sources.check`
+
+Ask GitHub for the newest releases of every GitHub source, or one, and keep what comes back on this computer; the only firmware-source verb that uses the network.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `source` | string | optional | the id of one source to check; absent checks them all |
+
+**Answers** `checking`. `checking` is the ids now being read. The reading runs in the background: firmware.sources shows `reading` until it lands, and `failed` with GitHub's reason if it did not - a repository that is private or not there, or GitHub limiting how often this computer may ask, which passes within the hour.
+
+**Example** - look for a new jhuebert release
+
+```json
+{"id":1,"method":"firmware.sources.check","params":{"source":"jhuebert"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.check_sources(source)`
+
+### `firmware.sources.read`
+
+**The workbench's own callback. The socket refuses it.**
+
+Take a source check's answer back onto the session, so firmware.sources stops saying it is being read.
+
+**Takes** nothing.
+
+**Answers** Handed the source and any error by the check itself, and anything else is refused. It answers nothing; a failure goes to the status line with GitHub's reason.
+
+**Client** none: a source check reporting back to the store
+
 ### `firmware.start`
 
 Bring MeshCore up on every node that runs one, without starting the clock, so a mesh can be watched settling before any traffic.
@@ -2303,7 +2672,7 @@ Ask how far along bringing the mesh up is, which is what every wait for firmware
 
 **Takes** nothing.
 
-**Answers** `running`, `nodes`, `total`, `starting`, `failed`. `running` counts the processes that are up and `nodes` the nodes that run firmware at all, so a wait compares those two and never `total`, which counts every node in the scenario including the SDR observers and emitters that never boot one. `starting` is how many attaches are still in flight. `failed` is why the last start gave up, empty while one is under way or once it came up; a wait stops on it rather than on its timeout.
+**Answers** `running`, `nodes`, `total`, `starting`, `failed`. `running` counts the processes that are up and `nodes` the nodes that run firmware at all, so a wait compares those two, less `held`, and never `total`, which counts every node in the scenario including the SDR observers and emitters that never boot one. `held` is how many are down on purpose - stopped by hand, or out of power - which a start of every node leaves down until node.start or their power brings them back. `starting` is how many attaches are still in flight. `failed` is why the last start gave up, empty while one is under way or once it came up; a wait stops on it rather than on its timeout.
 
 **Example** - ask whether the mesh is up yet
 
@@ -2648,6 +3017,31 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 **Client** `node.companion.disconnect()`
 
+### `companion.dm`
+
+Send a direct message to one contact from a node as a phone's chat sends one, and keep a copy of it in the conversation, ticked delivered when the recipient's ack comes back.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the connected companion to send from; refused when nothing is connected to it, or when it has not answered anything since it was connected |
+| `to` | string | required | the contact to send to, by name or by public key in hex as the companion holds it; refused when the companion holds no such contact and the key is too short to address one |
+| `text` | string | required | the message; refused when absent or blank |
+| `at_ms` | number | optional | an instant of simulated time to run this at instead of now: the call is held and runs when the engine reaches it, so it lands at the same instant on any machine. Refused unless it is after now. Without it, a call made while the clock is playing lands wherever the clock happens to be, and sim.state then says the run cannot be reproduced |
+
+**Answers** `node`, `to`, `sent`, `note`, `queued`, `at_ms`, `now_ms`. It answers once the frame is with the node, before anything is on the air. The firmware then says when it sent the message, direct or by flood, and when the recipient's ack came back; both land in the transcript, and the kept copy is marked delivered on the ack. No ack within the time the firmware said it would wait is said too.
+
+**Example** - send one contact a direct message and watch for its delivered tick
+
+```json
+{"id":1,"method":"companion.dm","params":{"node":"Phone","text":"are you hearing me?","to":"Companion C"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.companion.dm(to, text)`
+
 ### `companion.raw`
 
 Put bytes of the caller's own choosing on a node's companion port, for when what the firmware makes of a frame is the thing in question.
@@ -2837,7 +3231,7 @@ Open a real endpoint onto one simulated node, so an unmodified companion client 
 | parameter | type | | what |
 |---|---|---|---|
 | `node` | string | optional | the node to serve; absent takes the first companion in the scenario, because an endpoint is what is wanted before a node has been chosen |
-| `kind` | string | optional | "serial" for a pseudo-terminal a serial client opens; "ble" to advertise the node on this machine's Bluetooth adapter, so a phone finds it the way it finds a radio (Linux with BlueZ, and python3 with dbus and gi); anything else, absent included, listens on TCP on every interface and a port the operating system picks the first time this node is served |
+| `kind` | string | optional | "serial" for a pseudo-terminal a serial client opens; "usb" for a USB serial device this computer attaches over USB/IP, which a browser's Web Serial and a flasher see as a board on a cable (plug it in with usb.plug); "ble" to advertise the node on this machine's Bluetooth adapter, so a phone finds it the way it finds a radio (Linux with BlueZ, and python3 with dbus and gi); anything else, absent included, listens on TCP on every interface and a port the operating system picks the first time this node is served |
 | `name` | string | optional | for "ble", the name to advertise; absent is MSIM- and the node's name |
 
 **Answers** `node`, `addr`. Serving takes the port off the workbench, so a companion session on that node is released rather than shared. A second call for the same node replaces the listener rather than adding one, and keeps the address: the port is drawn once per node and asked for again on every serve after, including after a drop, because a client already pointed at the first address cannot be told about a second. A port taken by something else in the meantime moves the endpoint and says so. Over BLE, `addr` is the advertised name. The node still runs its USB build: the peripheral turns each frame into one notification and each write into a frame, so this tests a client against a simulated mesh rather than MeshCore's own BLE transport. It goes when the endpoint is dropped.
@@ -2850,7 +3244,7 @@ Open a real endpoint onto one simulated node, so an unmodified companion client 
 
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
-**Client** `node.serve(kind='tcp'|'serial'|'ble', name=)`
+**Client** `node.serve(kind='tcp'|'serial'|'usb'|'ble', name=)`
 
 ### `bench.stray`
 
@@ -2964,6 +3358,155 @@ Close a node's rtl_tcp listener and stop rendering its IQ, which is work a run k
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.unserve_sdr()`
+
+### `usb.blank`
+
+Put a board out of the box on the mesh: its flash erased, held in its bootloader, plugged in as the USB serial chip it carries.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `board` | string | required, primary | a board from usb.blank.boards |
+
+**Answers** `name`, `board`. The board is a node of that hardware on the open mesh, with its radio, beside the first node. What answers the flasher is the chip's own ROM, as on real hardware, through the board's USB serial chip under that chip's ids, so a flasher and a driver treat it as the board it is. The control lines work as the board wires them: RTS high with DTR low holds the chip in reset, DTR high holds GPIO0 low, and letting the reset go starts the chip again - so a flasher's hard reset after writing boots what it wrote, on the mesh, with its Serial on the same port. The name it answers with is what usb.state and usb.plug take. Refused with no mesh open, and for a board usb.blank.boards does not list.
+
+**Example** - power up a blank Heltec V4 for the MeshCore web flasher
+
+```json
+{"id":1,"method":"usb.blank","params":"heltec_v4"}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.blank(board)`
+
+### `usb.blank.boards`
+
+List the boards that can be powered up blank for a flasher.
+
+**Takes** nothing.
+
+**Answers** `boards`. The ESP32 boards whose USB serial chip is known: an S3 whose socket is its own USB port, presented under Espressif's ids, or a board whose profile records its bridge - a CP2102 (the Heltec V3 and Wireless Stick Lite V3) or a CH9102 (the T-Beam) - presented as that chip. Others are left out until their profile says which chip they carry.
+
+**Example** - see which boards can be flashed from blank
+
+```json
+{"id":1,"method":"usb.blank.boards","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.blank_boards()`
+
+### `usb.blank.finish`
+
+Keep what was flashed onto the blank board in the firmware library.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `role` | string | optional, primary | what was flashed: simple_repeater, companion_radio_usb, companion_radio_ble or simple_room_server; read from the image when left out |
+| `version` | string | optional | the name the build is kept under; flashed- and the date when left out |
+
+**Answers** `kept`, `why`, `board`, `role`, `version`, `bytes`. When the board's flash holds an application image it goes into the library under the board, the role and the version, as a merged image from address 0; the board stays on the mesh running it. When only the application was written - a flasher's update, with no bootloader before it, which a blank board cannot start - or nothing yet, kept is false and why says so. Refused when no blank board has been powered up.
+
+**Example** - keep the repeater the web flasher wrote
+
+```json
+{"id":1,"method":"usb.blank.finish","params":"simple_repeater"}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.keep_blank(role, version)`
+
+### `usb.blank.reset`
+
+**The workbench's own callback. The socket refuses it.**
+
+Restart a blank board as its USB control lines ask.
+
+**Takes** nothing.
+
+**Answers** Handed the node and whether GPIO0 was held, by the board's control lines when a flasher lets its reset go. It answers nothing; the board starts into its bootloader or from its flash, and the status line says which.
+
+**Client** none: a blank board's control lines restarting it, through the store
+
+### `usb.blank.state`
+
+Say whether a blank board is powered up, and which.
+
+**Takes** nothing.
+
+**Answers** `powered`, `name`, `board`, `booted`. powered false when none is. booted says the chip has started from its flash at least once, as a flasher's hard reset after writing starts it.
+
+**Example** - see whether a blank board is waiting
+
+```json
+{"id":1,"method":"usb.blank.state","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.blank_state()`
+
+### `usb.plug`
+
+Plug a node served over USB into this computer, as a USB serial device the operating system attaches.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the node served with bench.serve kind=usb |
+
+**Answers** `node`, `plugging`. Runs the attach command from usb.state behind the system's own password prompt, because attaching a USB device needs an administrator, and answers once it is running rather than once it is done: usb.state says when the device is attached, or why it was not. Refused for a node not served over USB, one already plugged in, and on a computer with no USB/IP client. Unplugging needs no prompt: bench.drop withdraws the device and the operating system lets the port go.
+
+**Example** - plug the companion in, then open it from a browser's Web Serial
+
+```json
+{"id":1,"method":"usb.plug","params":"Companion A"}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.plug()`
+
+### `usb.plugged`
+
+**The workbench's own callback. The socket refuses it.**
+
+Record the end of an attach command.
+
+**Takes** nothing.
+
+**Answers** Handed the node and any error by the command usb.plug started. It answers nothing; the outcome goes to the status line and to usb.state.
+
+**Client** none: the attach command reporting back once the system's prompt has been answered
+
+### `usb.state`
+
+Say whether a node is served as a USB device, whether this computer has it attached, and how to attach it.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the node served with bench.serve kind=usb |
+
+**Answers** `node`, `served`, `server`, `busid`, `attached`, `plugging`, `failed`, `command`, `cannot`. A node not served over USB answers served false and nothing else. Served, it gives the USB/IP server on this computer's loopback and the bus id, whether a host has imported it, and either the command that attaches it here, run as an administrator, or why this computer cannot: Linux needs the usbip command, Windows needs usbip-win2, and macOS has no USB/IP client.
+
+**Example** - see whether the companion is plugged in
+
+```json
+{"id":1,"method":"usb.state","params":"Companion A"}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.usb()`
 
 ## Events, packets and capture
 
@@ -3260,7 +3803,7 @@ Read back the link the last link.pair or link.profile analysed: the cut-through'
 
 **Takes** nothing.
 
-**Answers** `from`, `to`, `km`, `a_to_b_db`, `b_to_a_db`, `verdict`, `assumed`, `edges`, `samples`, `worst_at_km`, `directions`, `note`. why these two hear each other or do not, in both directions - a margin that does not say which direction is wrong even when the arithmetic is right
+**Answers** `from`, `to`, `km`, `a_to_b_db`, `b_to_a_db`, `verdict`, `assumed`, `edges`, `samples`, `worst_at_km`, `directions`, `note`, `cut`. why these two hear each other or do not, in both directions - a margin that does not say which direction is wrong even when the arithmetic is right. cut is the cut-through to draw: samples along the path in metres (ground, ground with the earth's curve in it, line of sight, first Fresnel radius), the obstructions with each one's own loss, the height range, and the worst point with its clearance and how much of the Fresnel zone is clear; edges and samples beside it are their counts.
 
 **Example** - read back the cut-through and both margins of the link just analysed
 
@@ -3552,30 +4095,23 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 Planned, not written: no client defines `wb.study` yet - coverage, planning and the study margin. Call the verb itself in the meantime.
 
-### `plan.failed`
-
-**The workbench's own callback. The socket refuses it.**
-
-Put a route search's error in the status line, which is the only place it can go: the search runs on a worker, long after the verb that started it answered.
-
-**Takes** nothing.
-
-**Answers** Nothing. It exists to say something to the operator.
-
-**Client** none: the planner reporting a failure
-
 ### `plan.routes`
 
-Search for the paths a message could take between the first and last selected nodes, on a worker, and answer with only the pair it has gone off to search between.
+Search for the paths a message could take between two nodes - the two named, or else the first and last selected - on a worker, and answer with only the pair it has gone off to search between.
 
-**Takes** nothing.
+**Takes**
 
-**Answers** `from`, `to`. It takes its ends from the selection rather than from parameters, and refuses where fewer than two nodes are selected. The routes themselves arrive later through an internal callback and land on the world; nothing here waits for them, and a search that fails says so in the status line rather than in this answer.
+| parameter | type | | what |
+|---|---|---|---|
+| `from` | string | optional | the node the message starts at; name it with to, or name neither to plan between the selection |
+| `to` | string | optional | the node it is for |
+
+**Answers** `from`, `to`. Named ends leave the selection alone, which is how a panel asks without the inspector following the selection away from it. Without them it takes its ends from the selection, and refuses where fewer than two nodes are selected; it refuses one end named without the other, a node that does not exist, and the same node at both ends. The routes arrive later through an internal callback; until then the routes part says which pair is being searched and that it is still busy, and a search that fails says why there and in the status line, so a reader waits on the search it asked for rather than on whatever the status line last said.
 
 **Example** - why a message gets from one end to the other
 
 ```json
-{"id":1,"method":"plan.routes","params":{}}
+{"id":1,"method":"plan.routes","params":{"from":"Pole","to":"Lucklaw"}}
 ```
 
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
@@ -3588,13 +4124,13 @@ Planned, not written: no client defines `wb.study` yet - coverage, planning and 
 
 **The workbench's own callback. The socket refuses it.**
 
-Take a finished route search onto the world, which is the only place the paths become something the map can draw.
+Take a finished route search onto the world, which is the only place the paths become something the map can draw; a search overtaken by a newer one for another pair is dropped.
 
 **Takes** nothing.
 
-**Answers** `routes`. Anything that is not a []state.Route leaves the world holding no routes rather than being refused, so a caller from outside the process would silently erase them - which is why the socket is not allowed to reach it.
+**Answers** `routes`. Anything that is not a search's own answer is refused, so a caller from outside the process cannot erase the routes - which is also why the socket is not allowed to reach it.
 
-**Client** none: the planner publishing its answer
+**Client** none: the planner publishing its answer, or why it failed
 
 ### `power.weather`
 
@@ -3610,16 +4146,16 @@ Take a fetched year of weather back onto the store's goroutine and put it under 
 
 ### `power.year`
 
-Run a year of sun and battery at one node at a duty cycle you name, on the node's own battery and panel, so two firmware builds' measured duty can be run through the same site.
+Run a year of sun and battery at one node on its own battery and panel: at the average current this run measured for it, or at a duty cycle you name, so two firmwares can be run through the same site.
 
 **Takes**
 
 | parameter | type | | what |
 |---|---|---|---|
 | `node` | string | required, primary | the node whose site, battery and panel are used |
-| `duty_pct` | number | optional | the share of the time spent transmitting, in percent - an arm's duty_pct from experiment.results for that node; absent is zero |
+| `duty_pct` | number | optional | the share of the time spent transmitting, in percent - an arm's duty_pct from experiment.results for that node; absent, the year runs at the draw this run measured instead |
 
-**Answers** `node`, `duty_pct`, `soc`, `worst_soc`, `worst_day`, `dead_days`, `weather_year`. Refused unless the energy model is switched on (MESHBENCH_ENERGY or energy.enable). soc is the lowest charge of each of the 365 days from 1 January. weather_year is the measured year the panel ran on, or 0 for the stated Scottish months - node.power fetches it.
+**Answers** `node`, `duty_pct`, `soc`, `worst_soc`, `worst_day`, `dead_days`, `weather_year`, `draw_ma`, `measured_by`. Refused unless the energy model is switched on (MESHBENCH_ENERGY or energy.enable). Without duty_pct the year runs at draw_ma, the node's average current over the run so far, and is refused until the run has played a minute; measured_by says whether that came from the board's emulated hardware or from airtime, or is duty when a duty cycle was named. soc is the lowest charge of each of the 365 days from 1 January. weather_year is the measured year the panel ran on, or 0 for the stated Scottish months - node.power fetches it.
 
 **Example** - one repeater's year at the filter build's measured duty
 
@@ -4091,7 +4627,7 @@ State a whole matrix in one call - the arms, the seeds, the senders and the burs
 | `bytes` | number | optional | pad the message to at least this size, since airtime scales with payload and airtime is what collides; it is a floor rather than the width, because every cell of the matrix floods the same number of bytes whatever its label and seed are, and zero leaves that common width to the widest cell; a negative value is ignored |
 | `scope` | string | optional | the region every sender originates under; empty sends unscoped, which is carried by a different set of repeaters and so measures a different network |
 
-**Answers** `arms`, `seeds`, `senders`, `runs`, `run_for_ms`, `send_at_ms`, `spread_ms`, `bytes`, `scope`, `arm_labels`. Counts of what is now defined rather than the definition itself, except `arm_labels`, which names every arm: a count cannot tell a cross that produced the six arms wanted from one that produced six others.
+**Answers** `arms`, `seeds`, `senders`, `runs`, `run_for_ms`, `send_at_ms`, `spread_ms`, `bytes`, `scope`, `arm_labels`, `seed_list`, `sender_list`. Counts of what is now defined, and beside them `arm_labels`, which names every arm - a count cannot tell a cross that produced the six arms wanted from one that produced six others - and `seed_list` and `sender_list`, the seeds and senders themselves.
 
 **Example** - a flood from one node, ninety seconds a cell, over two seeds
 
@@ -4225,7 +4761,7 @@ Ask the runner where it has got to without disturbing it, which is what a script
 
 **Takes** nothing.
 
-**Answers** `arms`, `seeds`, `senders`, `runs`, `run_for_ms`, `send_at_ms`, `spread_ms`, `bytes`, `scope`, `arm_labels`, `running`, `done`, `status`, `log`. Everything experiment.define answers with, plus `running`, `done` as the number of cells finished, `status` naming the cell in flight, and `log`, the last twelve lines, which is absent until something has been logged.
+**Answers** `arms`, `seeds`, `senders`, `runs`, `run_for_ms`, `send_at_ms`, `spread_ms`, `bytes`, `scope`, `arm_labels`, `seed_list`, `sender_list`, `running`, `done`, `status`, `log`. Everything experiment.define answers with, plus `running`, `done` as the number of cells finished, `status` naming the cell in flight, and `log`, the last twelve lines, which is absent until something has been logged.
 
 **Example** - poll a sweep in progress
 
@@ -4909,7 +5445,7 @@ Download one runtime resource as a job that can be stopped, which is how a headl
 | `kind` | string | optional | which provider owns it - softdevice, toolchain, terrain, basemap or buildings - named rather than bare; absent means softdevice, so a row of another kind is not found without it |
 | `version` | string | optional | the release to fetch, named rather than bare; the row's own version overrides it wherever the row carries one |
 
-**Answers** `fetching`, `version`. It answers as soon as the download is started, not when it has arrived. Progress is the job `resource:<name>`, which `job.list` shows and `job.cancel` stops, and how it ended is said aloud rather than returned here. A resource that fills itself as the map is used is refused: there is nothing to ask for out of context.
+**Answers** `fetching`, `version`, `job`. It answers as soon as the download is started, not when it has arrived. Progress is the job `resource:<name>`, which the reply's `job` names, `job.list` shows and `job.cancel` stops; a failure finishes that job as failed with the reason in its `what`, and is said aloud as well. A resource that fills itself as the map is used is refused: there is nothing to ask for out of context.
 
 **Example** - fetch the SoftDevice an emulated nRF52 boots
 
@@ -4988,7 +5524,7 @@ Say what this machine already holds of everything downloaded at runtime, what it
 
 **Takes** nothing.
 
-**Answers** `rows`, `resources`. `rows` is a count, kept for the callers that were already reading it; `resources` is the rows themselves, each carrying its kind, name, version, state, size and path, why it is in the state it is in, and whether it can be fetched, carries terms, or fills itself as the map is used. A provider whose directory cannot be read contributes one row saying so rather than emptying the list.
+**Answers** `rows`, `resources`. `rows` is a count, kept for the callers that were already reading it; `resources` is the rows themselves, each carrying its kind, name, version, state, size and path, why it is in the state it is in, and whether it can be fetched, carries terms, fills itself as the map is used, or is `removable`: true only for MeshBench's own copy in its cache, never for a tool used from beside the binary or a path a setting names. A provider whose directory cannot be read contributes one row saying so rather than emptying the list.
 
 **Example** - see what this machine already holds
 
@@ -5010,7 +5546,7 @@ Delete one cached resource from the disk, through whichever provider owns it, an
 | `kind` | string | optional | which provider owns it, named rather than bare; absent means softdevice, so removing terrain or a toolchain needs it |
 | `version` | string | optional | the release to remove, named rather than bare; used only where the row carries no version of its own |
 
-**Answers** `removed`. Nothing is confirmed here: this deletes, and the asking belongs to whatever called it. Removing 7 GB of terrain and removing a SoftDevice are the same call with a different kind.
+**Answers** `removed`. Nothing is confirmed here: this deletes, and the asking belongs to whatever called it. Removing 7 GB of terrain and removing a SoftDevice are the same call with a different kind. `version` picks between rows that share a name, s140 6.1.1 and 7.x among them; a row that is not `removable` is refused with where it is used from.
 
 **Example** - give the terrain cache's disk back
 
