@@ -150,6 +150,77 @@ closes, so **drop clients** in the Companion bench (`bench.drop`) also stops
 the advertising, and the phone loses the device as it would a radio switched off.
 Serving the node again in any transport replaces the BLE endpoint.
 
+### A board's own Bluetooth
+
+An emulated nRF52 board running MeshCore's Bluetooth companion build
+(`companion_radio_ble`) has Bluetooth of its own, and the workbench connects
+to it as a phone would. Unlike `serve BLE`, which puts a Bluetooth front on a
+USB build, this runs MeshCore's own Bluetooth transport: the board advertises,
+accepts the connection, checks the PIN, encrypts the link and carries the
+companion protocol over its serial service. Nothing needs a Bluetooth adapter,
+on any system, because the workbench plays the phone in software.
+
+![Connect > Network: a board with Bluetooth, before connecting](images/network-bluetooth.png)
+
+1. Put an nRF52 board such as the RAK4631 on the bench, choose the
+   `companion_radio_ble` build for it, and press Play.
+2. Open **Connect > Network**, or the node's **Connect** tab. Each running
+   board with Bluetooth has a card.
+3. Type the six-digit PIN the board shows on its screen and press **Connect**.
+   The screen goes dark after a while; the board's button wakes it. The card
+   says **Connecting…**, then **Pairing…**, then **Connected over Bluetooth**.
+4. Connect an app to the node from its **Connect** tab, over Wi-Fi (TCP), USB
+   or a serial port. Its frames now travel over the Bluetooth link, so the app
+   talks to MeshCore's Bluetooth companion exactly as a phone app does.
+
+![Connect > Network: the same board, connected and paired](images/network-bluetooth-connected.png)
+
+**Disconnect** ends the link the way a phone does, and the board starts
+advertising again.
+
+:::ways
+::gui
+**Connect > Network**: type the PIN, press **Connect**.
+::socket
+```json
+{"id":1,"method":"bluetooth.connect","params":{"node":"BLE Test","pin":"123456"}}
+{"id":2,"method":"bluetooth.state","params":{}}
+{"id":3,"method":"bluetooth.disconnect","params":{"node":"BLE Test"}}
+```
+::python
+```python
+wb.call("bluetooth.connect", {"node": "BLE Test", "pin": "123456"})
+```
+::go
+```go
+_, err := wb.Call(ctx, "bluetooth.connect", map[string]any{"node": "BLE Test", "pin": "123456"})
+```
+:::
+
+`bluetooth.state` lists every running board with Bluetooth, and for each its
+`state`: `none` until the workbench connects, then `connecting`, `pairing`,
+`open`, `failed` or `closed`, with the reason in `why` when it failed.
+
+**What it refuses, and why:**
+
+- A Bluetooth build on an ESP32 board is refused when the run starts, with
+  `Bluetooth is modelled on the nRF52 boards so far, so nothing could reach it
+  here - use companion_radio_usb instead`. The ESP32 boards' radio is not
+  modelled yet.
+- `has no Bluetooth to connect to` for a node whose build has none, or whose
+  board's Bluetooth is not modelled.
+- `is already connected, or connecting; bluetooth.disconnect it first` for a
+  second connection to the same board.
+- `the PIN is six digits` for anything else in the PIN field.
+- `wrong PIN - it does not match the one on the board's screen` when the board
+  rejects the PIN during pairing. The card shows the reason and offers the PIN
+  field again.
+- A board that stops or restarts ends its link as `failed`, with the link lost.
+
+The link runs on the emulated radio's own timing, so it is slower than a real
+one; a connection takes a few seconds. Nothing leaves the machine: the radio
+model and the workbench meet on a loopback port.
+
 ### Faults
 
 **Drop every client connection** takes the listener away with the connection, so
