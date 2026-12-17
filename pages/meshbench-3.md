@@ -30,14 +30,40 @@ it, or on a real board, emulated: the published image for that board, with its
 own screen, buttons and LEDs. Choose the board in the node's Overview tab,
 under Runs on, or drag a device from Devices onto the bench.
 
+![Devices, with Every board open: each board MeshBench can emulate, with the roles it has a build for](images/v3-every-board.png)
+
+Devices pictures three boards. **Every board** under them lists the rest that
+MeshBench can emulate, with a search box: each row names the maker and the
+processor, says whether it has a screen, and lists the roles that have a
+published build for it, such as *repeater · companion*. Drag one onto the
+bench, or click it, and it is placed in the first role it has a build for,
+running on that board. A board with no build found yet says *no build found
+yet*; Firmware › Sources can look further. The list is the session's own,
+`board.profiles`.
+
 Two emulated boards run at a time. A third moves the earliest of the others
 back to this computer and says so, because each board is a whole emulator
 running at about real time.
 
 The build it runs is the newest one already on this computer for that board
 and role; with none, the newest official release, which is offered as a
-download. A board with no published build for the role is refused, and the
-node stays on this computer. The verb is `firmware.pick`.
+download. A companion runs the usb build: the Bluetooth build waits for a
+phone that an emulator cannot give it. Templates and saved boards that name a
+board ask the same way, so a T-Deck template offers the T-Deck image rather
+than running on this computer. Declined, the node stays on this computer and
+says so. A board with no published build for the role is refused with "no
+published companion build for LilyGo TDeck yet"; while the list of published
+builds is still arriving, "still asking what is published"; and when GitHub
+refuses or does not answer, "the list of published board images could not be
+fetched", with the list kept from the last time it arrived used in its place.
+The verb is `firmware.pick`.
+
+Every board with a screen draws it beside its node on the bench: the board's
+own display, read from the emulator a couple of times a second. The T-Deck and
+the Heltec V3 sit in their own cases; any other board sits in a plain bezel
+named after it. Until the board is running, the screen says why it is blank,
+such as "Board not started" or "Running on this computer, not its board".
+Right-click the node and choose Hide the device to put it away.
 
 ## Boards in step
 
@@ -71,8 +97,24 @@ the same one a script reads.
 | Data recorder | Any of the node's channels over time; see below | `node.channels` |
 | Traffic generator | Flies a recorded day of frames into the repeaters wired to it, between two times of day. The card draws the day's frames by hour and the three commonest packet types | `replay.frames`, `replay.status` |
 
-A traffic generator needs a recorded day: a CSV with `timestamp` and
-`raw_packet` columns. A file with no frames in the chosen window is refused.
+A traffic generator needs a recorded day. It comes from one of two places:
+
+- **A CSV** with `timestamp` and `raw_packet` columns, the shape openHop's
+  repeater database exports. **Choose a CSV…** picks one.
+- **A day from CoreScope.** Open **Or a day from CoreScope** in the
+  generator's settings, give the deployment's address and press **List
+  observers**. Pick the observer whose day to fly and the UTC day, then
+  **Fetch this day**. Every frame that observer heard that day is fetched, at
+  the moment it heard it and on the path it heard it by, because a repeater
+  fed the day answers to the path. The button counts the packets read while
+  it works: a busy observer's day is tens of megabytes and can take a minute
+  or more. The day is kept on this computer, so a finished day is fetched
+  only once; today's is fetched again, since it is still being heard. The
+  verbs are `replay.observers`, `replay.fetch` and `replay.source`.
+
+A file with no frames in the chosen window is refused, and so is a day that
+has not happened yet or an observer the deployment does not list. A day the
+observer heard nothing on says so rather than playing silence.
 
 ### Going flat
 
@@ -83,6 +125,30 @@ to 20%, from the sun or USB, so a node at the cut-off does not flicker on and
 off. A node with no battery comes back as soon as it has power. This follows
 the run's own clock, so a script sees the same: `node.power` answers `flat`,
 and `off_flat` while a node is down for that reason.
+
+A node stopped by hand stays off the same way. Neither comes back when Play
+starts the rest of the bench, and neither hears anything while it is off. The
+bench dims it and labels it *off: stopped, or out of power*. **Start** on the
+node brings it back. `firmware.state` counts such nodes as `held`, and
+`node.stop` and `node.start` are the verbs.
+
+### A year on solar
+
+![A year on solar in the comparison: each repeater's measured draw, flat days, lowest charge and the daily low through the year](images/v3-year-on-solar.png)
+
+The comparison pop-up on a Breadboard that compares two repeaters has **A year
+on solar**. Once the run has played for a minute, **Run the year for both**
+carries what each repeater drew in the run through a whole year of measured
+sunshine for its square, on its own battery and panel. Each one gets its
+average draw, the days it runs flat and its lowest charge with the date, and
+the chart shows the lowest charge of each day; point at it for a day's
+figures. Only the firmware differs, so the gap is the firmware's.
+
+The year starts on the charge the year before it ended on, not on a full pack:
+a site that runs down through the autumn meets January short of full, and that
+is when it goes flat. A node that has run less than a minute is refused with
+"… has not run long enough to measure what it draws: play at least a minute
+first". The verb is `power.year`, which answers `draw_ma` and `measured_by`.
 
 ## The data recorder
 
@@ -181,6 +247,49 @@ under a Breadboard node's board show the same bar and the same reasons.
 listed in Events and jobs. The verb behind the notice is `run.needs`, which
 answers each missing piece with the verb that fetches it.
 
+## Where firmware comes from
+
+![System, Firmware, Sources: the sources down the side, a device and role chosen, and the builds for them](images/v3-sources.png)
+
+System › Firmware › **Sources** lists where builds come from: MeshCore's own
+releases, the native builds for this computer, three forks (jhuebert,
+EasySkyMesh and wadamesh) and any you add. It starts from the device:
+
+1. Press **Check every source**. MeshBench asks GitHub what each one has
+   published; it asks at no other time. A folder needs no check, because it
+   is read each time it is shown.
+2. Choose a **Device** and a role. The list shows every source's builds for
+   it, newest first, each with how it would run here: *Emulated* on that
+   board, *This computer*, or *Flash only*.
+3. Click a build for its file, size, the name it takes in the library and the
+   checksum it is held to. **Fetch it** downloads it, checks it and puts it in
+   the library; a folder's build is copied in with **Put in the library**.
+4. Choose it for a node under Runs on, or from a Breadboard part's build list.
+
+**Flash-only too** adds the builds only real hardware can run, each saying
+why: *a Bluetooth companion, and an emulated board has no Bluetooth*; *an
+over-the-air update package, not a whole image*; *an nRF52 board runs its .uf2
+image here*; *the application alone, without the bootloader it needs to
+start*; or that the board is not emulated yet.
+
+**+ Add a source…** takes a GitHub owner/name, such as `someone/MeshCore`, or a
+folder of builds. A PlatformIO checkout works as it is: its `.pio/build`
+folders are read by environment name. What it refuses:
+
+| It says | What happened |
+|---|---|
+| … is neither a GitHub owner/name nor a folder on this computer | the text is not `owner/name` and no such folder exists |
+| … is a file: import a single build from the firmware library instead | one file is an import, not a source |
+| … is already a source, as … | it is on the list under that name |
+| … comes with MeshBench and stays on the list | the listed sources cannot be removed |
+| GitHub has no repository called …, or it is private | the check found nothing there |
+| GitHub is limiting how often this computer may ask; try again within the hour | the unsigned allowance is used up; set `GITHUB_TOKEN` to raise it |
+| … runs only on real hardware: … | a flash-only build cannot be fetched into the library |
+
+The verbs are `firmware.sources`, `firmware.sources.check`,
+`firmware.source.add`, `firmware.source.remove`, `firmware.builds` and
+`firmware.source.fetch`.
+
 ## The board's own screen
 
 ![An emulated Heltec V3 on a Breadboard, its display live in the Device tab](images/v3-device.png)
@@ -193,6 +302,71 @@ says so.
 
 The screen is read only while the tab is open and the window is showing.
 The verb is `board.screenshot`.
+
+## Watching a run
+
+![The Events tab, searched for one node and paused, with the count of events held back](images/v3-events.png)
+
+The strip under the map has Timeline, Events, Packet, Log, Nodes and
+Scoreboard. **Events** lists what happened, newest first. The search box keeps
+only events that mention what is typed: a node, a packet type, a reason. The
+pause button holds the list still while the run goes on, and counts the events
+held back; **follow again** catches up. **Timeline** draws every transmission
+in the recent part of the run as a bar per node, with receptions as ticks.
+Clicking an event opens it in **Packet**: who sent it, who heard it, who missed
+it and why. The verbs are `events.recent` and `packet.open`.
+
+## Routes
+
+![Explain, Routes: the paths between two nodes, best first, and the same routes drawn on the map](images/v3-routes.png)
+
+Explain, Routes lists the paths a message could take between two nodes, picked
+from two lists, best first, with the hops each passes through and its longest
+hop. **Draw them on the map** shows them on the map without changing what is
+selected, so the panel stays open; hovering a route on the map draws it alone.
+Selecting two nodes on the map, Shift-clicking the second, shows the same
+routes there. A pair with no path, even with new masts, says so. The verb is
+`plan.routes`, given `from` and `to`, or without them, the first and last
+selected nodes.
+
+## Setting up an experiment
+
+![Compare, Experiment, Set up: two builds compared, the senders, seeds and run length](images/v3-experiment.png)
+
+Compare, Experiment opens on **Set up** until an experiment has run. Tick the
+repeater builds to compare and press **Compare these**: each build is one arm.
+**Try a setting at several values** adds a setting, such as the coding rate,
+crossed with the arms already there. Choose the companions that send, the
+seeds, and how long each run lasts; **The message itself** sets when it is
+sent, how far apart, how big and in which region. **Run** runs every arm under
+every seed, each in its own engine, and the results open beside it with the
+delivered share of each run as a grid of arms against seeds. A run that stops
+before its message is sent is refused, since it would measure nothing. The
+verbs are `experiment.define`, `experiment.vary`, `experiment.start` and
+`experiment.export`.
+
+## What the real network heard
+
+Compare, Against the real network fetches what a CoreScope deployment's
+observers heard and compares it with what the model predicts for the same
+links. Under the verdict, **What the real network heard** lists the
+receptions: when, which observer heard it, the last hop, the hops and the SNR,
+sortable by any column. Hovering a row gives the full time, the node it came
+from and the packet. The verb is `validate.fetch`.
+
+## Windows beside the main one
+
+Any panel can be taken into a window of its own with the button at the top
+right of its header, and a node's window opens from its right-click menu. A
+window beside the main one keeps the node or panel it was opened for, whatever
+is selected in the main window afterwards. System, Interface has **Gather
+windows** and **Close the extra windows**, and **Windows beside the main
+one: Stay above / Stack as usual**, kept between sessions (`ui.keep_above`).
+Whether a window can stay above is the desktop's decision: some window
+managers ignore the request.
+
+Escape closes the topmost thing that is open: a menu, a dialog, or an action's
+form.
 
 ## Help and the manual
 
