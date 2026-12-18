@@ -42,8 +42,8 @@ leaves it.
 
 Every row can show what its contents arrived under. Terrain is Copernicus DEM
 and NASA SRTM; the map imagery and the building footprints derive from
-OpenStreetMap under the ODbL; the SoftDevice carries Nordic's own agreement, and the RAK4631 bootloader the MIT
-licence.
+OpenStreetMap under the ODbL; the SoftDevice carries Nordic's own agreement, and each board bootloader the
+licence of the repository it comes from.
 
 Attribution is not optional and not only a courtesy: any map published from a
 MeshBench simulation carries OpenStreetMap's, which is why the application draws

@@ -129,10 +129,20 @@ started from its flash.
 
 A blank nRF52 board is its bootloader and nothing else. Its flash holds the MBR,
 the SoftDevice the bootloader runs on, and the board's own bootloader, with no
-application. Both the **Board bootloader** and the **SoftDevice** are fetched in
-[Resources](resources.html) first. The bootloader waits on the chip's own USB
-port under its own USB ids (`239a:0029` on the RAK4631), and takes the
-flasher's serial DFU there.
+application. The **Board bootloader** is fetched in [Resources](resources.html)
+first; where the maker's file is only the bootloader, the **SoftDevice** is
+too. The bootloader waits on the chip's own USB port under its own USB ids,
+and takes the flasher's serial DFU there.
+
+| Board | USB ids in DFU mode | Bootloader |
+|---|---|---|
+| RAK4631 | `239a:0029` | RAK 0.4.4 |
+| Heltec T114 | `239a:0071` | Heltec HT-n5262 0.9.0 |
+| Seeed XIAO nRF52840 | `2886:0044` | Adafruit 0.11.0 |
+| SenseCAP Solar P1 | `2886:0044` | Adafruit 0.11.0, the XIAO nRF52840's |
+
+The Heltec T096 and Mesh Solar are not offered: their maker publishes no
+bootloader for them.
 
 **Enter DFU mode** is the 1200-baud touch: the flasher opens the port at 1200
 baud and closes it, and the board restarts into its bootloader. Use this to

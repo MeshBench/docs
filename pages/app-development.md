@@ -266,10 +266,13 @@ real hardware.
 
 1. Fetch the board's bootloader. In **Resources**, or on the node's
    **Connect** tab, press **Fetch the bootloader** (`resource.fetch` with
-   `kind` `bootloader`). The RAK4631's comes from RAK's own repository, under
-   the MIT licence, which the Resources row shows once it is fetched. Only the
-   bootloader's own pages are used: the SoftDevice under it is still the one
-   fetched from Nordic.
+   `kind` `bootloader`). Each comes from its maker: the RAK4631's from RAK's
+   repository, the Heltec T114's from Heltec's, and the one the Seeed XIAO
+   nRF52840 and the SenseCAP Solar P1 share from Adafruit's releases. The
+   Resources row shows its licence once it is fetched. These files are the
+   whole factory image, so the board runs on the SoftDevice its maker ships
+   with it. That matters for an update: the package names the SoftDevice it
+   needs, and the bootloader refuses it on any other.
 2. Start the node, or restart it if it was running. A board boots through
    its bootloader only once the bootloader is on this computer.
 3. Download the update package for the build you want: the `.zip` MeshCore
@@ -328,8 +331,10 @@ and `total` are bytes of the image.
 - `booted without its bootloader, which is what takes an update over
   Bluetooth: fetch the RAK_4631 bootloader in Resources (resource.fetch), then
   restart the node`.
-- `has no bootloader MeshBench can fetch for a ... yet`: today only the
-  RAK4631's is fetched. Other nRF52 boards boot straight into MeshCore.
+- `has no bootloader MeshBench can fetch for a ... yet`: the RAK4631, the
+  Heltec T114, the Seeed XIAO nRF52840 and the SenseCAP Solar P1 have one.
+  The Heltec T096 and Mesh Solar do not, because their maker publishes none;
+  they boot straight into MeshCore.
 - `is not an update package` for a file that is not a `.zip` with a
   `manifest.json`, and `updates no application` for a bootloader or SoftDevice
   package.
