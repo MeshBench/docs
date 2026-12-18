@@ -77,8 +77,8 @@ fixture it takes a few seconds and the button says so rather than handing over
 a port that answers nothing.
 
 **Three transports, per companion.** `TCP` for a client that speaks sockets,
-`serial` for the many that only know how to open a port, and `serve BLE` for a
-phone app that finds its radio over Bluetooth, described
+`serial` for the many that only know how to open a port, and Bluetooth for a
+phone app that finds its radio that way, described
 [below](#over-bluetooth). TCP and serial carry the firmware's own serial
 protocol byte for byte - this is not a mock, it is the
 same bytes the real device sends. The address gets a `copy` button beside it,
@@ -93,41 +93,60 @@ matters when an application appears to be doing nothing.
 
 ### Over Bluetooth
 
-`serve BLE` advertises the companion on this machine's Bluetooth adapter, so a
-phone app finds it in its device list the way it finds a radio, under the name
-`MSIM-` followed by the node's name. It is for testing an app's own Bluetooth
-path against a simulated mesh.
+![A node's Connect tab: Phone, over Bluetooth, served as MSIM-RAK, advertised with no phone connected yet](images/phone-over-bluetooth.png)
 
-**The node runs its USB build behind a Bluetooth front.** The workbench serves
-the node over TCP and starts a small BLE peripheral against that port. The
-peripheral registers MeshCore's companion service (the Nordic UART Service
-UUIDs MeshCore uses) with BlueZ, turns each frame the node sends into one
-notification, and turns each write into a frame for the node. So this tests a
-client against a simulated mesh, not MeshCore's own BLE transport, which is
-never run. A client should negotiate an MTU large enough for a whole frame:
-BlueZ cuts a notification longer than the MTU.
+**Phone, over Bluetooth** puts the node on this computer's own Bluetooth
+adapter, so a phone app finds it in its device list the way it finds a radio,
+and connects to it. It is for testing an app's own Bluetooth path against a
+simulated mesh, on Linux, Windows and macOS alike; nothing extra is installed
+and no dongle is needed.
 
-**What it needs:**
+1. Start the run, so the node is running.
+2. For an emulated board running the Bluetooth companion build, connect the
+   workbench to it first: see *A board's own Bluetooth* below. A node built
+   for this computer, or a board running the USB build, needs nothing first.
+3. Open the node's **Connect** tab and press **Phone, over Bluetooth**
+   (`bench.serve` with `kind` `ble`). The button then says the name the phone
+   sees, and **Connected now** says *advertised, no phone connected yet*.
+4. On the phone, open the MeshCore app and pick that name from its list of
+   devices. **Connected now** changes to *a phone is connected*.
 
-- **Linux with BlueZ.** On any other system it is refused with
-  `serving over BLE needs BlueZ, which is Linux only`.
-- **`python3` on `PATH`**, or it is refused with `serving over BLE runs a
-  Python peripheral, and python3 is not on PATH`. The peripheral is a Python
-  script carried inside the binary.
-- **The Python D-Bus and GLib bindings**, `dbus` (dbus-python) and `gi`
-  (PyGObject): on Debian and Ubuntu, `python3-dbus` and `python3-gi`.
-- **A Bluetooth adapter BlueZ can advertise on.** If the service and its
-  advertisement are not registered within 15 seconds, or the peripheral exits
-  first, serving fails with `the BLE peripheral did not come up:` and the last
-  line it printed.
+The computer advertises MeshCore's companion service, with the UUIDs MeshCore
+uses, and carries each frame between the phone and the node's companion: one
+notification for each frame the node sends, one frame to the node for each
+write. Which companion that is depends on the node:
 
-While it is served, the endpoint's kind is `ble` and its address is the
-advertised name.
+| The node runs | The phone reaches |
+|---|---|
+| A build for this computer | MeshCore's serial companion, through the computer's Bluetooth |
+| A board's USB companion build | the board's serial companion, through the computer's Bluetooth |
+| A board's Bluetooth companion build, connected | the board's own Bluetooth serial service, over the workbench's link to the board, so MeshCore's own Bluetooth code answers |
+
+The link between the phone and this computer is the computer's own: its
+pairing, its range and its timing are not the board's.
+
+**The name it is advertised under:**
+
+| System | The phone sees |
+|---|---|
+| Linux | `MSIM-` and the node's name, or the `name` given |
+| macOS | `MSIM-` and the node's name, or the `name` given |
+| Windows | the computer's own Bluetooth name: Windows lets an app choose neither its name nor to stop offering a service, so the service stays offered until MeshBench quits, with nobody behind it between nodes |
+
+**What it refuses:**
+
+| It says | What happened |
+|---|---|
+| … companion is on its own Bluetooth, and the workbench is not connected to it: connect to it first … | the board runs the Bluetooth companion build, whose serial port carries only a console, so a phone would reach nothing; connect the workbench to the board with its PIN first |
+| this computer's Bluetooth already carries …, and it carries one node at a time: stop serving that one first | one node is on the computer's Bluetooth at a time |
+| this computer has no Bluetooth adapter that can advertise | Linux found no adapter offering both a GATT server and advertising |
+| this computer's Bluetooth service (BlueZ) is not running | Linux: the `bluetooth` service is stopped |
+| this computer's Bluetooth is off, or MeshBench has not been allowed to use it: System Settings › Privacy & Security › Bluetooth | macOS: Bluetooth is off, or the permission macOS asks for once was refused, for MeshBench or for the terminal that started it |
+| this computer's Bluetooth is off or missing | Windows: no adapter, or it is switched off |
 
 :::ways
 ::gui
-Select the companion node, then press **serve BLE** in the Companion bench,
-beside **serve TCP** and **serve serial**.
+On the node's **Connect** tab, press **Phone, over Bluetooth**.
 ::socket
 ```json
 {"id":1,"method":"bench.serve","params":{"node":"AngusOutlaw1","kind":"ble"}}
@@ -143,12 +162,376 @@ _, err := wb.Call(ctx, "bench.serve", map[string]any{"node": "AngusOutlaw1", "ki
 ```
 :::
 
-`name` sets the advertised name in place of the `MSIM-` default.
+`name` sets the advertised name in place of the `MSIM-` default, except on
+Windows.
 
-**Dropping the endpoint ends it.** The peripheral exits when the node's port
-closes, so **drop clients** in the Companion bench (`bench.drop`) also stops
-the advertising, and the phone loses the device as it would a radio switched off.
-Serving the node again in any transport replaces the BLE endpoint.
+**Dropping the endpoint ends it.** **Drop them** under **Connected now**
+(`bench.drop`) stops the advertising, and the phone loses the device as it
+would a radio switched off. Serving the node again in any other way replaces
+the Bluetooth endpoint.
+
+### A board's own Bluetooth
+
+An emulated board running MeshCore's Bluetooth companion build
+(`companion_radio_ble`) has Bluetooth of its own, on the nRF52 boards such as
+the RAK4631 and the ESP32 ones such as the Heltec V3 and the T-Beam, and the workbench connects
+to it as a phone would. This runs MeshCore's own Bluetooth transport: the board advertises,
+accepts the connection, checks the PIN, encrypts the link and carries the
+companion protocol over its serial service. Nothing needs a Bluetooth adapter,
+on any system, because the workbench plays the phone in software.
+
+![Connect > Network: a board with Bluetooth, before connecting](images/network-bluetooth.png)
+
+1. Put a board with Bluetooth on the bench, such as the RAK4631 or the
+   Heltec V3, choose the `companion_radio_ble` build for it, and press Play.
+2. Open **Connect > Network**, or the node's **Connect** tab. Each running
+   board with Bluetooth has a card.
+3. Type the six-digit PIN the board shows on its screen and press **Connect**.
+   The screen goes dark after a while; the board's button wakes it. The card
+   says **Connecting…**, then **Pairing…**, then **Connected over Bluetooth**.
+4. Connect an app to the node from its **Connect** tab, over Wi-Fi (TCP), USB
+   or a serial port. Its frames now travel over the Bluetooth link, so the app
+   talks to MeshCore's Bluetooth companion exactly as a phone app does.
+
+![Connect > Network: the same board, connected and paired](images/network-bluetooth-connected.png)
+
+**Disconnect** ends the link the way a phone does, and the board starts
+advertising again.
+
+![Connect > Network: a Heltec V3, its Bluetooth connected, its Wi-Fi off](images/network-bluetooth-esp32.png)
+
+An ESP32 board has a Wi-Fi card under its Bluetooth one. The two are separate
+radios, and a board can use both at once.
+
+:::ways
+::gui
+**Connect > Network**: type the PIN, press **Connect**.
+::socket
+```json
+{"id":1,"method":"bluetooth.connect","params":{"node":"BLE Test","pin":"123456"}}
+{"id":2,"method":"bluetooth.state","params":{}}
+{"id":3,"method":"bluetooth.disconnect","params":{"node":"BLE Test"}}
+```
+::python
+```python
+wb.call("bluetooth.connect", {"node": "BLE Test", "pin": "123456"})
+```
+::go
+```go
+_, err := wb.Call(ctx, "bluetooth.connect", map[string]any{"node": "BLE Test", "pin": "123456"})
+```
+:::
+
+`bluetooth.state` lists every running board with Bluetooth, and for each its
+`state`: `none` until the workbench connects, then `connecting`, `pairing`,
+`open`, `failed` or `closed`, with the reason in `why` when it failed.
+
+**What it refuses, and why:**
+
+- On an ESP32 board, a build whose Bluetooth controller the workbench cannot
+  find is refused when the run starts, with `this build's Bluetooth controller
+  is not one MeshBench knows: it was built on a framework MeshBench has no
+  signatures for`. Espressif's controller is closed and is not run; the
+  workbench plays it instead, and finds where the build calls it by
+  signature. The signatures cover arduino-esp32 2.0.17, which MeshCore's ESP32
+  builds use.
+- `has no Bluetooth to connect to: it runs a build without it` for a node whose
+  build has none.
+- `is already connected, or connecting; bluetooth.disconnect it first` for a
+  second connection to the same board.
+- `the PIN is six digits` for anything else in the PIN field.
+- `wrong PIN - it does not match the one on the board's screen` when the board
+  rejects the PIN during pairing. The card shows the reason and offers the PIN
+  field again.
+- A board that stops or restarts ends its link as `failed`, with the link lost.
+
+On an nRF52 board the link runs on the emulated radio's own timing, so it is
+slower than a real one; a connection takes a few seconds. On an ESP32 board
+the workbench is the board's Bluetooth controller, so there is no air at all.
+Either way nothing leaves the machine: the emulator and the workbench meet on
+a loopback port or a local socket.
+
+### Updating a board over Bluetooth
+
+An emulated nRF52 board takes a MeshCore update over Bluetooth, as a real one
+does from a phone's DFU app. The workbench plays the phone: it types
+`start ota` on the board's console, connects to the update service the board
+then advertises, sends the board into its bootloader, connects to that and
+sends the image. The bootloader checks the image against its init packet
+before it keeps it, then restarts into the new build. This runs the board
+maker's own bootloader, so the update is the same exchange a phone has with
+real hardware.
+
+![A RAK4631 repeater part way through an update over Bluetooth](images/node-update-bluetooth.png)
+
+1. Fetch the board's bootloader. In **Resources**, or on the node's
+   **Connect** tab, press **Fetch the bootloader** (`resource.fetch` with
+   `kind` `bootloader`). Each comes from its maker: the RAK4631's from RAK's
+   repository, the Heltec T114's from Heltec's, and the one the Seeed XIAO
+   nRF52840 and the SenseCAP Solar P1 share from Adafruit's releases. The
+   Resources row shows its licence once it is fetched. These files are the
+   whole factory image, so the board runs on the SoftDevice its maker ships
+   with it. That matters for an update: the package names the SoftDevice it
+   needs, and the bootloader refuses it on any other.
+2. Start the node, or restart it if it was running. A board boots through
+   its bootloader only once the bootloader is on this computer.
+3. Download the update package for the build you want: the `.zip` MeshCore
+   publishes beside each nRF52 release, such as
+   `RAK_4631_repeater-v1.18.0-81dbae5.zip`.
+4. On the node's **Connect** tab, press **Update over Bluetooth…** and choose
+   the package. The card shows how much of the image the bootloader has
+   confirmed, then **Updated over Bluetooth**.
+5. Press **Reset** on the node's **Device** tab (`board.reset`), then type
+   `ver` on its console to see the build it now runs. The bootloader starts
+   the new build by jumping to it rather than by resetting the chip, as it
+   does on the board, so the board's USB console stays quiet until a reset.
+   A real RAK4631 behaves the same way: the old build leaves its USB port
+   switched on, the bootloader does not touch it while updating over
+   Bluetooth, and the new build finds the port already on and never
+   reconnects it to the computer. A build flashed over USB starts its port
+   because the bootloader switches it off first.
+
+The board keeps the build it took over the air: a reset or a restart boots it
+again, until the node is pinned to another build or wiped (`node.wipe`). The
+node's storage lists it as **Whole flash**.
+
+**Stop the update** ends the link. A board stopped part way keeps its old
+build, because the bootloader marks the new one valid only once all of it is
+checked.
+
+:::ways
+::gui
+The node's **Connect** tab: **Update over Bluetooth…**.
+::socket
+```json
+{"id":1,"method":"resource.fetch","params":{"name":"RAK_4631","kind":"bootloader"}}
+{"id":2,"method":"bluetooth.update","params":{"node":"Rep","path":"/home/me/RAK_4631_repeater-v1.18.0-81dbae5.zip"}}
+{"id":3,"method":"bluetooth.state","params":{"node":"Rep"}}
+```
+::python
+```python
+wb.node("Rep").device.update_over_bluetooth("/home/me/RAK_4631_repeater-v1.18.0-81dbae5.zip")
+```
+::go
+```go
+_, err := wb.Node("Rep").Device().UpdateOverBluetooth(ctx, "/home/me/RAK_4631_repeater-v1.18.0-81dbae5.zip")
+```
+:::
+
+`bluetooth.state` says for each board whether it takes an update: `update` is
+`ready` once it has booted through its bootloader, `bootloader` when the
+bootloader can be fetched but the board booted without it, and `unknown` for
+a board whose bootloader MeshBench does not fetch yet. During an update `sent`
+and `total` are bytes of the image.
+
+**What it refuses, and why:**
+
+- `is not an nRF52 board, and only those update over Bluetooth: an ESP32
+  board updates over Wi-Fi, from the web page start ota opens`.
+- `booted without its bootloader, which is what takes an update over
+  Bluetooth: fetch the RAK_4631 bootloader in Resources (resource.fetch), then
+  restart the node`.
+- `has no bootloader MeshBench can fetch for a ... yet`: the RAK4631, the
+  Heltec T114, the Seeed XIAO nRF52840 and the SenseCAP Solar P1 have one.
+  The Heltec T096 and Mesh Solar do not, because their maker publishes none;
+  they boot straight into MeshCore.
+- `is not an update package` for a file that is not a `.zip` with a
+  `manifest.json`, and `updates no application` for a bootloader or SoftDevice
+  package.
+- `is already connected over Bluetooth, or being updated` while another
+  connection to the same board is up.
+- A step the bootloader refuses ends the update as `failed`, with the step and
+  the bootloader's reason, such as `the image's CRC does not match its init
+  packet`.
+
+The image travels at the emulated radio's pace, about a kilobyte a second of
+this computer's time, so a 430 kB build takes six minutes or so, longer than
+on a real board.
+
+### A board's own Wi-Fi
+
+An emulated ESP32 board, such as the Heltec V3 or the T-Beam, has Wi-Fi of its
+own, and the workbench reaches it as a phone or a laptop would. The board
+finds a network inside the emulator: the workbench's access point, which
+answers to whatever name the build looks for and reads the password out of
+the board itself, from its build or from the settings typed at its console,
+so nothing has to be typed into the workbench. Nothing is bridged onto this
+computer's network and no adapter is created, on any system. What the board
+offers is forwarded to a port on this computer instead.
+
+![Connect > Network: a T-Beam running its own update page](images/network-wifi.png)
+
+To open a repeater's update page:
+
+1. Put an ESP32 board on the bench with a MeshCore repeater build, and press
+   Play.
+2. Type `start ota` in its console. The board starts its own network,
+   `MeshCore-OTA`, and its update page on it.
+3. Open **Connect > Network**, or the node's **Connect** tab. The board's card
+   says **Running its own network, MeshCore-OTA**.
+4. Press **Open web page**. The page opens in the browser on this computer, as
+   it would on a phone joined to the board's network.
+
+A Wi-Fi companion build (`companion_radio_wifi`) joins the workbench's network
+by itself when it starts. Its card says **Joining**, then **Joined**, with the
+address an app connects to, as it would a Wi-Fi companion on a home network.
+
+:::ways
+::gui
+**Connect > Network**: press **Open web page**.
+::socket
+```json
+{"id":1,"method":"wifi.state","params":{}}
+```
+::python
+```python
+node.device.wifi_state()
+```
+::go
+```go
+w, err := node.Device().WiFiState(ctx)
+```
+:::
+
+`wifi.state` lists every running ESP32 board, and for each its `state`: `off`
+until the board starts its Wi-Fi, `access_point` with `page` when it runs its
+own network, `joining` and then `joined` with `companion` and `web` when it
+joins the workbench's, or `refused` with the reason in `why`. `access` and
+`this_computer` say whether the board can connect out, below.
+
+### Letting a board reach your network
+
+The workbench gives a board a network and nothing more. Off, the default, the
+board is reached from this computer but nothing it connects to answers. Tick
+**Let this board reach my network** on its card and the board's own
+connections go out through this computer, as a phone's do on a hotspot: to
+this computer itself, and to anything this computer reaches, your home network
+and the internet included.
+
+What the board does with that is set on the board, from its console, as on a
+real one. The workbench knows nothing about brokers or servers.
+
+![Connect > Network: an observer build joined, with access to this computer](images/network-wifi-access.png)
+
+To send an MQTT observer's reports to a broker running on this computer:
+
+1. Put a Heltec V3 on the bench with an observer build
+   (`repeater_observer_mqtt`), and press Play.
+2. Open **Connect > Network** and tick **Let this board reach my network**.
+   The board restarts to take the change, and keeps its settings. The card
+   now says **The board can connect to this computer at** an address such as
+   `198.19.186.2`.
+3. In the board's console, set its network and broker, using that address
+   for the broker:
+
+   ```
+   set wifi.ssid benchnet
+   set wifi.pwd benchpass123
+   set mqtt.iata EDI
+   set mqtt1.preset custom
+   set mqtt1.server 198.19.186.2
+   set mqtt1.port 1883
+   ```
+
+   Any name and password of 8 characters or more will do: the workbench's
+   access point reads them back out of the board.
+4. Type `reboot` in the console, as on a real board, or stop the board and
+   start it again from its node's menu (`node.stop`, then `node.start`). It
+   joins, sets its clock over the internet, and connects to the broker.
+
+The address of this computer stays the same for that board from one run to
+the next, so the broker setting keeps working. A broker that listens only on
+`127.0.0.1` is reached too: from the board, this address is this computer's
+own loopback. A broker elsewhere on your network or on the internet is set by
+its own name or address instead.
+
+:::ways
+::gui
+**Connect > Network**: tick **Let this board reach my network**.
+::socket
+```json
+{"id":1,"method":"wifi.set","params":{"node":"Heltec V3","access":true}}
+```
+::python
+```python
+node.device.set_wifi_access(True)
+```
+::go
+```go
+restarted, err := node.Device().SetWiFiAccess(ctx, true)
+```
+:::
+
+The setting is saved with the project, per board.
+
+**What it refuses, and why:**
+
+- **Open web page** opens only an address on this computer: anything else is
+  refused with `is not a board's page on this computer`.
+- A board whose build and settings hold no password the workbench's access
+  point can find is refused as a real access point would refuse it, and the
+  card says `the bench's access point found no password in this board's build
+  or settings that the board's proof matches`.
+- **Let this board reach my network** on a board that is not an emulated
+  ESP32 is refused with `is not an emulated ESP32 board, so it has no Wi-Fi
+  the workbench reaches`.
+- Nothing on your network or the internet can connect in to the board, even
+  with the box ticked: the way in is the forwarded ports on this computer
+  only.
+
+### How a board's Wi-Fi reaches this computer
+
+A board's Wi-Fi is on two small private networks, both inside its own
+emulator. Neither is on this computer's network: this computer gets no adapter
+or address on them, your router and your other machines never see them, and a
+real device at the same address is never disturbed.
+
+| Network | Where it is numbered from | The board | The workbench |
+|---|---|---|---|
+| The board's own access point (`start ota`) | `192.168.4.0/24`, the firmware's own choice | `192.168.4.1` | `192.168.4.2` |
+| The workbench's, which the board joins as a station | a `/24` drawn at random from `198.18.0.0/15` for each board, and kept for it | `.15` on it | `.2` on it, which is this computer |
+
+`198.18.0.0/15` is set aside for testing network equipment (RFC 2544), so home
+and office networks are not numbered from it. The draw skips any part of it a
+network of this computer's own uses, so the board's network never hides an
+address it might be told to reach.
+
+Every board has its own pair. Two boards on the bench can both be
+`192.168.4.1` at once, as two real boards running `start ota` are, and neither
+sees the other's network.
+
+The draw is kept beside the board's flash, so a board keeps its network from
+one run to the next, as a router keeps a device's lease. It is drawn again
+only if this computer has since joined a network that overlaps it.
+
+Connections in to the board use three forwarded ports:
+
+- the board's web page (port 80) on its own access point to a loopback port on
+  this computer, the one **Open web page** opens and `wifi.state` reports as
+  `page`;
+- a Wi-Fi companion's port (5000) to another loopback port, the one an app
+  connects to and `wifi.state` reports as `companion`;
+- port 80 on the workbench's network to a third, `web` in `wifi.state`, for a
+  build that serves a page while it is joined.
+
+The ports are chosen when the board starts, from whatever this computer has
+free, so they differ from run to run: read them from the card or from
+`wifi.state` rather than writing them down.
+
+Both listen on `127.0.0.1` only, so another machine on your network cannot
+reach the board even when this one can.
+
+The other way, from the board out, is closed until **Let this board reach my
+network** is ticked. Closed, a connection the board itself opens goes nowhere:
+the emulator's network is restricted, and only the forwarded ports carry
+anything. Open, the emulator translates the board's connections onto this
+computer's own, as a hotspot does, with no adapter and nothing to install on
+any system: `.2` on the board's network is this computer, and every other
+address is reached the way this computer reaches it. Your firewall may ask
+the first time whether the emulator may make outgoing connections.
+
+The emulator's network is fixed when it starts, which is why changing the
+switch restarts a running board.
 
 ### Faults
 

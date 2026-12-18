@@ -36,7 +36,7 @@ Every exported type in the Go client, its methods, and the shape of each call - 
 
 **Errors** · [ProtocolMismatch](#protocolmismatch) · [Refused](#refused) · [Timeout](#timeout) · [VersionMismatch](#versionmismatch)
 
-**Values** · [Aimed](#aimed) · [Antenna](#antenna) · [AntennaChange](#antennachange) · [Assertion](#assertion) · [Build](#build) · [BuildChange](#buildchange) · [BuildDetails](#builddetails) · [BuildID](#buildid) · [CardChange](#cardchange) · [CardSlot](#cardslot) · [Check](#check) · [Checkpoint](#checkpoint) · [Describe](#describe) · [Event](#event) · [FirmwareState](#firmwarestate) · [Ground](#ground) · [Hello](#hello) · [ImportPreview](#importpreview) · [JobInfo](#jobinfo) · [Journal](#journal) · [JournalEntry](#journalentry) · [Match](#match) · [NameMatch](#namematch) · [Neighbour](#neighbour) · [NodeInfo](#nodeinfo) · [NodeStat](#nodestat) · [Notification](#notification) · [Placement](#placement) · [Provenance](#provenance) · [Report](#report) · [Restored](#restored) · [RoleNeed](#roleneed) · [Screen](#screen) · [Send](#send) · [Session](#session) · [Shot](#shot) · [SimState](#simstate) · [Subscription](#subscription)
+**Values** · [Aimed](#aimed) · [Antenna](#antenna) · [AntennaChange](#antennachange) · [Assertion](#assertion) · [BluetoothConnection](#bluetoothconnection) · [Build](#build) · [BuildChange](#buildchange) · [BuildDetails](#builddetails) · [BuildID](#buildid) · [CardChange](#cardchange) · [CardSlot](#cardslot) · [Check](#check) · [Checkpoint](#checkpoint) · [Choice](#choice) · [Describe](#describe) · [Event](#event) · [FirmwareState](#firmwarestate) · [Ground](#ground) · [Hello](#hello) · [ImportPreview](#importpreview) · [JobInfo](#jobinfo) · [Journal](#journal) · [JournalEntry](#journalentry) · [Match](#match) · [NameMatch](#namematch) · [Neighbour](#neighbour) · [NodeInfo](#nodeinfo) · [NodeStat](#nodestat) · [Notification](#notification) · [Placement](#placement) · [Provenance](#provenance) · [Report](#report) · [Restored](#restored) · [RoleNeed](#roleneed) · [Screen](#screen) · [Send](#send) · [Session](#session) · [Shot](#shot) · [SimState](#simstate) · [Subscription](#subscription) · [WiFi](#wifi)
 
 **Options and functions** · [Option](#option) · [CodeOf](#codeof)
 
@@ -370,6 +370,12 @@ The bearing between two placed nodes is exact, so this is a better answer than r
 
 Antenna reports what this node stands under and which way it points.
 
+### `(n Node) ApplyFix(ctx context.Context) (string, error)`
+
+ApplyFix makes the fix this crashed board's row names under crash, and starts it again. It returns the fix made.
+
+One is known: a build that uses the floating point unit before its scheduler starts has the unit turned on at reset, a setting kept with the build. Refused for a node with no fix named.
+
 ### `(n Node) Build(ctx context.Context) (Build, bool, error)`
 
 SetFirmware changes what it runs.
@@ -430,6 +436,10 @@ OutputWindow opens one of this node's logs in a window of its own.
 
 A tab is one pane. What people do while a board is misbehaving is watch its screen and two of its logs together - what the board printed beside what the emulator said about running it - and that needs windows.
 
+### `(n Node) Plug(ctx context.Context) error`
+
+Plug plugs the served USB device in on this computer, behind the system's password prompt. It returns once the prompt is up: watch USB.
+
 ### `(n Node) Provisioning(ctx context.Context) ([]string, error)`
 
 Provisioning is what this node is told at boot, in the console's own words.
@@ -471,6 +481,10 @@ SetTrueRF makes this receiver take waveform verdicts whatever the run's mode - t
 Start and Stop are its firmware process.
 
 ### `(n Node) Stop(ctx context.Context) error`
+
+### `(n Node) USB(ctx context.Context) (map[string]any, error)`
+
+USB is a node served over USB: its bus id, whether a host has it attached, and the command that plugs it in here, or why this computer cannot.
 
 ### `(n Node) Unserve(ctx context.Context) error`
 
@@ -560,6 +574,22 @@ WaitUntil waits for the mesh's clock to reach a moment.
 
 Firmware is the library. Live.
 
+### `(f Firmware) AddSource(ctx context.Context, where, name string) (string, error)`
+
+AddSource adds a GitHub owner/name or a folder, and returns its id.
+
+### `(f Firmware) Blank(ctx context.Context, board string) (string, error)`
+
+Blank powers a board up empty, in its bootloader, as a USB device a flasher can write. It returns the device's name, which Node(name).Plug plugs in.
+
+### `(f Firmware) BlankBoards(ctx context.Context) ([]string, error)`
+
+BlankBoards is the boards that can be powered up blank for a flasher.
+
+### `(f Firmware) BlankState(ctx context.Context) (map[string]any, error)`
+
+BlankState says whether a blank board is powered up, and which.
+
 ### `(f Firmware) Build(ctx context.Context, checkout, role, label string) (Job, error)`
 
 Build compiles a MeshCore checkout and puts the results in the library.
@@ -571,6 +601,14 @@ It returns once the work has started. Wait on it: a MeshCore build is a minute o
 ### `(f Firmware) BuildAndWait(ctx context.Context, checkout string, timeout time.Duration) ([]Build, error)`
 
 BuildAndWait is the same, blocking, for a caller with nothing else to do - which is most of them.
+
+### `(f Firmware) CheckSources(ctx context.Context, id string) error`
+
+CheckSources asks GitHub what each source has published, or one source when id is given. It returns once the check has started.
+
+### `(f Firmware) Choices(ctx context.Context, node string) ([]Choice, error)`
+
+Choices is the builds one node could change to: its role's builds for this computer, newest release first.
 
 ### `(f Firmware) Delete(ctx context.Context, b Build) (string, error)`
 
@@ -584,7 +622,11 @@ Details is everything known about one build: where it is, what it is, and what h
 
 ### `(f Firmware) Download(ctx context.Context, role, version string, board Board) error`
 
-Download fetches one. It returns once the download has been asked for, not once it has landed: wait on the job. role is a plain string here and a Role everywhere else, deliberately: this one names a published release asset, and the catalogue's own spellings are not always the application names the verbs are keyed on. Typing it as Role would have the compiler vouch for something nobody has checked.
+Download fetches one. It returns once the download has been asked for, not once it has landed: wait on the job. role is a plain string here and a Role everywhere else, deliberately: this one may be spelt as a published release asset spells it ("repeater"), which the workbench turns into the application name, as it does at every verb.
+
+### `(f Firmware) Fetch(ctx context.Context, source, file string) error`
+
+Fetch puts one source's build in the library. It returns once the fetch has started: wait on the job.
 
 ### `(f Firmware) Find(ctx context.Context, version string, board Board) (Build, error)`
 
@@ -595,6 +637,10 @@ Find is one build by version, and by board where the version alone is ambiguous 
 Import takes a build from a path - the one way a locally built image gets into the library.
 
 label is what the library will know it by and what a node pins. Left empty it is a timestamp, so importing twice gives two builds rather than one that quietly replaced the other - which matters the moment you want to put the new one on a node and delete the old.
+
+### `(f Firmware) KeepBlank(ctx context.Context, role, version string) (map[string]any, error)`
+
+KeepBlank powers the blank board off and puts what was flashed onto it in the library. Empty role and version are read from the image and dated.
 
 ### `(f Firmware) Library(ctx context.Context) ([]Build, error)`
 
@@ -608,9 +654,21 @@ Needed is the roles this scenario has nodes for and no build pinned to, with wha
 
 OnDisk is only the ones this machine actually holds, which is the only thing that decides what a node can run. A build that failed to download and one in daily use look identical from anywhere else.
 
+### `(f Firmware) RemoveSource(ctx context.Context, id string) error`
+
+RemoveSource takes away a source that was added. A listed one stays.
+
 ### `(f Firmware) Scan(ctx context.Context) error`
 
 Scan asks the catalogue what is published, which is how a build nobody has downloaded becomes offerable.
+
+### `(f Firmware) SourceBuilds(ctx context.Context, device, role string, flashOnly bool) ([]map[string]any, error)`
+
+SourceBuilds is every build the sources offer for a device ("" for all, "this computer" for builds that run here), and role ("" for any). Builds only real hardware can run are left out unless flashOnly.
+
+### `(f Firmware) Sources(ctx context.Context) ([]map[string]any, error)`
+
+Sources lists every source and what was last read from each.
 
 ### `(f Firmware) Start(ctx context.Context) error`
 
@@ -828,6 +886,18 @@ Clear forgets all of them.
 
 Device is a running board a script can look at and prod: read what its display is showing, capture it as an image, press its buttons, type at its keyboard, and touch its panel. All of it works headless - the display is the framebuffer the controller holds, not a picture of anybody's desktop - which is the point: a board test that needs a screen in front of it does not run in CI.
 
+### `(b Device) BluetoothState(ctx context.Context) (BluetoothConnection, error)`
+
+BluetoothState is what the board's Bluetooth connection is doing.
+
+### `(b Device) ConnectBluetooth(ctx context.Context, pin string) (BluetoothConnection, error)`
+
+ConnectBluetooth connects to the board's Bluetooth as a phone would and pairs with pin - the PIN on its screen - unless pin is empty. It answers once the connection is started; BluetoothState follows it to open, after which the board's companion is reachable wherever the bench serves it.
+
+### `(b Device) DisconnectBluetooth(ctx context.Context) error`
+
+DisconnectBluetooth ends the board's Bluetooth connection.
+
 ### `(b Device) Press(ctx context.Context, pin int, down bool) error`
 
 Press holds a button pin down, or releases it. Held rather than clicked because the firmware cares: MeshCore wakes a sleeping display on a press and powers the board off on a long one, so a caller times the release itself.
@@ -846,6 +916,10 @@ Screen reads what this board's display is currently showing.
 
 Screenshot writes the board's display to a PNG and returns where it landed. The frame is exactly what the controller holds, at the size it holds it.
 
+### `(b Device) SetWiFiAccess(ctx context.Context, on bool) (restarted bool, err error)`
+
+SetWiFiAccess lets the board's own Wi-Fi connections out through this computer, or closes them. A running board restarts to take the change, keeping its settings; the answer says whether it did.
+
 ### `(b Device) Tap(ctx context.Context, pin int) error`
 
 Tap presses a button and lets go - the ordinary click, for when the hold does not matter.
@@ -862,9 +936,17 @@ Touch puts a finger on the panel at a point (down true) or lifts it off (down fa
 
 Type enters text at the board's own keyboard, one character at a time - which is what the keyboard sends, and what the firmware polls for.
 
+### `(b Device) UpdateOverBluetooth(ctx context.Context, path string) (BluetoothConnection, error)`
+
+UpdateOverBluetooth updates an nRF52 board's MeshCore from an update package - the .zip published beside each nRF52 build - as a phone's DFU app does. It answers once the update is started; BluetoothState follows Sent to Total and State to updated, or failed with Why.
+
 ### `(b Device) WaitScreen(ctx context.Context, timeout time.Duration) (Screen, error)`
 
 WaitScreen waits until the display changes from what it shows now and returns the new frame, or fails with what it was still showing when the timeout ran out. This is the honest way to check an input: half duplex eats stimuli - a board handed a packet while transmitting never hears it - so a tap followed by an immediate screen read will intermittently read the frame from before the tap landed. Change is by Digest, so a redraw that keeps the same number of lit pixels still counts.
+
+### `(b Device) WiFiState(ctx context.Context) (WiFi, error)`
+
+WiFiState is what the board's Wi-Fi is doing.
 
 ## Job
 
@@ -1005,6 +1087,7 @@ Transport is how a served companion is reached.
 
 - `OverTCP` - `"tcp"` · one to point a phone or another machine at.
 - `OverSerial` - `"serial"` · OverSerial is a pseudo-terminal, for a client that wants a serial port.
+- `OverUSB` - `"usb"` · which a browser's Web Serial and a flasher see as a board on a cable.
 
 ## Errors
 
@@ -1141,6 +1224,27 @@ AtLeast int
 AtMost  int
 MaxPct  float64
 Within  time.Duration
+```
+
+### BluetoothConnection
+
+BluetoothConnection is the workbench's Bluetooth link to one board.
+
+```go
+Node string `json:"node"`
+// State is connecting, pairing, open, failed or closed.
+State string `json:"state"`
+// Why is the reason it failed.
+Why     string `json:"why"`
+Address string `json:"address"`
+Paired  bool   `json:"paired"`
+// Update is ready where the board takes UpdateOverBluetooth, bootloader
+// where it booted without the bootloader that would, unknown where
+// MeshBench has none for it, and empty for a board that never will.
+Update string `json:"update"`
+// Sent and Total are how far an update has got, in bytes of the image.
+Sent  int `json:"sent"`
+Total int `json:"total"`
 ```
 
 ### Build
@@ -1311,6 +1415,20 @@ Name  string `json:"checkpoint"`
 Path  string `json:"path"`
 NowMs uint32 `json:"now_ms"`
 Nodes int    `json:"nodes"`
+```
+
+### Choice
+
+Choice is one build a node could change to.
+
+```go
+Version string `json:"version"`
+Role    string `json:"role"`
+OnDisk  bool   `json:"on_disk"`
+Bytes   int64  `json:"bytes"`
+Current bool   `json:"current"`
+Release bool   `json:"release"`
+Newest  bool   `json:"newest"`
 ```
 
 ### Describe
@@ -1719,6 +1837,32 @@ NotReproducibleWhy string `json:"not_reproducible_why"`
 ### Subscription
 
 Subscription is a live stream of notifications, on a connection of its own so it never interleaves with this workbench's request/response calls.
+
+### WiFi
+
+WiFi is what one board's own Wi-Fi is doing, and where it is reached.
+
+```go
+Node string `json:"node"`
+// State is off, access_point, joining, joined or refused.
+State string `json:"state"`
+// AccessPoint is the network the board runs itself, and Page the
+// address its web page opens at on this computer while it does.
+AccessPoint string `json:"access_point"`
+Page        string `json:"page"`
+// Network is the name the bench's access point answered to, and
+// Companion the address an app connects to once the board has joined.
+Network   string `json:"network"`
+Companion string `json:"companion"`
+// Web reaches the board's port 80 while it is joined.
+Web string `json:"web"`
+// Access is whether the board's own connections go out, and
+// ThisComputer the address it reaches this computer at when they do.
+Access       bool   `json:"access"`
+ThisComputer string `json:"this_computer"`
+// Why is what the bench's access point refused.
+Why string `json:"why"`
+```
 
 ## Options and functions
 

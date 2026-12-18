@@ -1,0 +1,431 @@
+# MeshBench 3
+
+MeshBench 3 is the workbench in a single window. It starts from a goal rather
+than from a panel, keeps every control beside the map, and asks before it
+downloads anything a run needs.
+
+![The start screen: six goals, the shipped networks, and the bench behind them](images/v3-start.png)
+
+## Guided and Full
+
+**Guided** opens on the start screen: pick a goal and it walks you through it,
+or type what you want into the search box. **Full** shows every control,
+grouped by mode: Build, Run, Explain, Compare and Connect. The switch is at the
+top left, and System, Interface chooses which one the window opens in.
+
+Every control runs a verb, and the verb is named beside it. A script reaches
+the same thing over the control socket.
+
+## Field and Breadboard
+
+A **Field** is a network on a map: real places, terrain, and links worked out
+from both. A **Breadboard** is a few nodes on a bench with no map, each pair
+of nodes joined by a link whose loss you set. New bench offers both, and up to
+four Fields can be open at once, each in its own tab.
+
+## Running a node on a real board
+
+On a Breadboard, a node runs either on this computer, as MeshCore built for
+it, or on a real board, emulated: the published image for that board, with its
+own screen, buttons and LEDs. Choose the board in the node's Overview tab,
+under Runs on, or drag a device from Devices onto the bench.
+
+![Devices, with Every board open: each board MeshBench can emulate, with the roles it has a build for](images/v3-every-board.png)
+
+Devices pictures three boards. **Every board** under them lists the rest that
+MeshBench can emulate, with a search box: each row names the maker and the
+processor, says whether it has a screen, and lists the roles that have a
+published build for it, such as *repeater · companion*. Drag one onto the
+bench, or click it, and it is placed in the first role it has a build for,
+running on that board. A board with no build found yet says *no build found
+yet*; Firmware › Sources can look further. The list is the session's own,
+`board.profiles`.
+
+Two emulated boards run at a time. A third moves the earliest of the others
+back to this computer and says so, because each board is a whole emulator
+running at about real time.
+
+The build it runs is the newest one already on this computer for that board
+and role; with none, the newest official release, which is offered as a
+download. A companion runs the usb build: the Bluetooth build waits for a
+phone that an emulator cannot give it. Templates and saved boards that name a
+board ask the same way, so a T-Deck template offers the T-Deck image rather
+than running on this computer. Declined, the node stays on this computer and
+says so. A board with no published build for the role is refused with "no
+published companion build for LilyGo TDeck yet"; while the list of published
+builds is still arriving, "still asking what is published"; and when GitHub
+refuses or does not answer, "the list of published board images could not be
+fetched", with the list kept from the last time it arrived used in its place.
+The verb is `firmware.pick`.
+
+Every board with a screen draws it beside its node on the bench: the board's
+own display, read from the emulator a couple of times a second. The T-Deck and
+the Heltec V3 sit in their own cases; any other board sits in a plain bezel
+named after it. Until the board is running, the screen says why it is blank,
+such as "Board not started" or "Running on this computer, not its board".
+Right-click the node and choose Hide the device to put it away.
+
+## Boards in step
+
+**Boards in step**, in the top bar, holds every emulated nRF52 board to the
+run's clock: the board's processor runs one millisecond of its own time for
+each millisecond of the run, and waits when it is ahead. Its timing and its
+measured power are then the run's, at whatever speed the slowest board
+manages. **Boards free running** lets each board run on this computer's clock
+instead: quicker, but a busy computer holds the boards back against the
+radio, and their timing and power cannot be trusted. A board changes when it
+next starts. The verb is `emu.lockstep`.
+
+### ESP32 clock
+
+![System, Simulation: ESP32 clock set to Half speed, under Emulated board timing](images/v3-esp32-clock.png)
+
+An ESP32 board in step runs at about 0.4 times real time. MeshCore's ESP32
+build never sleeps, so the emulator executes every instruction of every
+millisecond. **System › Simulation › ESP32 clock › Half speed** runs it at 125
+million instructions a second instead of 250, which takes about half as long:
+a Heltec V3 runs at about 0.7 times real time. The choice is remembered, and
+a board picks it up when it next starts. The verb is `emu.esp32_half_speed`.
+
+Power stays measured: the CPU's share is counted against the rate the board
+ran at, so a chip busy throughout reads as busy throughout at either speed.
+What half speed changes is the firmware's own work. Signing a packet, or
+anything else the processor computes, takes twice as long as on the real
+chip, so a timing that depends on it is not the real board's. Boards on
+Renode and boards running free are not affected.
+
+## Instruments on the Breadboard
+
+![A Breadboard with a battery, an airtime meter, a data recorder, a traffic generator and a signal scope wired up](images/v3-instruments.png)
+
+Instruments sit on the bench beside the nodes and are wired to one by a
+jumper. Drag one from Instruments onto the bench near a node, or right-click a
+node and choose one. Drag a jumper's socket to another node to move it, or off
+into space to unplug it. Every figure an instrument shows is the session's,
+the same one a script reads.
+
+| Instrument | Shows | Verb |
+|---|---|---|
+| Battery | Charge, voltage, mAh used and time left. Its settings choose the chemistry, the cells fitted and their capacity | `node.power` |
+| Solar panel | Watts from a real day of sun at a place, by its tilt and facing | `node.power` |
+| USB | An adapter, a power bank or a computer; a node on USB never goes flat | `node.power` |
+| Current meter | What the node drew over its last ten seconds | `node.channels` |
+| Airtime | The share of the run spent transmitting, against the 10% limit | `node.channels` |
+| Signal scope | The signal-to-noise ratio of each of the last frames the node heard. A frame it did not decode is red; hovering over a bar says who sent it and why it was lost | `node.heard` |
+| Data recorder | Any of the node's channels over time; see below | `node.channels` |
+| Traffic generator | Flies a recorded day of frames into the repeaters wired to it, between two times of day. The card draws the day's frames by hour and the three commonest packet types | `replay.frames`, `replay.status` |
+
+A traffic generator needs a recorded day. It comes from one of two places:
+
+- **A CSV** with `timestamp` and `raw_packet` columns, the shape openHop's
+  repeater database exports. **Choose a CSV…** picks one.
+- **A day from CoreScope.** Open **Or a day from CoreScope** in the
+  generator's settings, give the deployment's address and press **List
+  observers**. Pick the observer whose day to fly and the UTC day, then
+  **Fetch this day**. Every frame that observer heard that day is fetched, at
+  the moment it heard it and on the path it heard it by, because a repeater
+  fed the day answers to the path. The button counts the packets read while
+  it works: a busy observer's day is tens of megabytes and can take a minute
+  or more. The day is kept on this computer, so a finished day is fetched
+  only once; today's is fetched again, since it is still being heard. The
+  verbs are `replay.observers`, `replay.fetch` and `replay.source`.
+
+A file with no frames in the chosen window is refused, and so is a day that
+has not happened yet or an observer the deployment does not list. A day the
+observer heard nothing on says so rather than playing silence.
+
+### Going flat
+
+A node on a battery with nothing left goes off the air, as the real board
+would: its firmware stops, the battery card reads **flat, firmware off** and
+the status line says the power ran out. It starts again once the pack is back
+to 20%, from the sun or USB, so a node at the cut-off does not flicker on and
+off. A node with no battery comes back as soon as it has power. This follows
+the run's own clock, so a script sees the same: `node.power` answers `flat`,
+and `off_flat` while a node is down for that reason.
+
+A node stopped by hand stays off the same way. Neither comes back when Play
+starts the rest of the bench, and neither hears anything while it is off. The
+bench dims it and labels it *off: stopped, or out of power*. **Start** on the
+node brings it back. `firmware.state` counts such nodes as `held`, and
+`node.stop` and `node.start` are the verbs.
+
+### A year on solar
+
+![A year on solar in the comparison: each repeater's measured draw, flat days, lowest charge and the daily low through the year](images/v3-year-on-solar.png)
+
+The comparison pop-up on a Breadboard that compares two repeaters has **A year
+on solar**. Once the run has played for a minute, **Run the year for both**
+carries what each repeater drew in the run through a whole year of measured
+sunshine for its square, on its own battery and panel. Each one gets its
+average draw, the days it runs flat and its lowest charge with the date, and
+the chart shows the lowest charge of each day; point at it for a day's
+figures. Only the firmware differs, so the gap is the firmware's.
+
+The year starts on the charge the year before it ended on, not on a full pack:
+a site that runs down through the autumn meets January short of full, and that
+is when it goes flat. A node that has run less than a minute is refused with
+"… has not run long enough to measure what it draws: play at least a minute
+first". The verb is `power.year`, which answers `draw_ma` and `measured_by`.
+
+## The data recorder
+
+![The data recorder: a relay's current by part, stacked, with every channel the node publishes listed on the left](images/v3-recorder.png)
+
+The recorder charts any reading a node publishes, over the run's time.
+
+1. Right-click a node and choose **Record its data**, or wire a recorder to it.
+   Wire it to more nodes to record them side by side.
+2. Click the recorder. Its window fills the bench.
+3. Tick the channels to chart, or choose a set from **Start from**: Current,
+   Power breakdown, Battery and solar, Traffic, Why packets were lost,
+   Processor and radio, or Memory and storage.
+4. Press Play. The recorder takes a reading each second of the window while
+   the run plays. **Last 10 min** sets how much is shown; **Pause** stops
+   recording, and **Clear** starts again.
+5. **Save PNG** writes the chart with its title and key. **Save CSV** writes
+   every reading.
+
+Channels of the same unit share a chart. With **Stack** ticked, a node's
+current is drawn as the parts it is made of: transmitting, receiving, the radio
+idle, the processor running and asleep, and the board itself. Each part keeps
+its colour on every node. A figure marked **≈** is an estimate.
+
+What a node publishes:
+
+- **Power:** current now and on average, per day, milliwatts and the energy
+  and charge used since the run began, split by part.
+- **Battery and solar:** charge, voltage, current in or out, used, charged and
+  time left; panel watts and milliamps, sun height and what the panel charged.
+- **Traffic:** packets sent and heard, rates per minute, airtime, and how many
+  receptions reached a node for the first time or again.
+- **Reception:** frames decoded and lost, the last SNR, and losses by cause:
+  collision, interference, transmitting at the time, already receiving
+  another, too weak, or other.
+- **Firmware:** its state, how it drives the radio (interrupt reads, busy
+  waits), the radio's power, frequency, spreading factor, bandwidth, coding
+  rate and gain, and its clock against the run's.
+
+A node on this computer is priced from its airtime against datasheet figures,
+marked ≈. An emulated board is measured instead: its radio's time in each
+state and the instructions its processor executed, priced from the
+manufacturers' datasheets. It also publishes **CPU busy** and **CPU asleep**,
+instructions per second, the radio's share of time receiving, transmitting,
+checking the channel, in standby and asleep, its wakes, its regulator, and
+**RAM used**: the data RAM the firmware has written since boot, a high-water
+mark, so memory it later freed stays counted.
+
+An emulated board also publishes how full its persistent stores are: the
+filesystem in its flash, a separate flash chip where the board has one, the
+ESP32's settings store, and the card in its slot. Each is read from the copy
+the emulator keeps, in kB and as a share of its size. SPIFFS, on an ESP32, is
+counted by the pages it holds live; the others by the blocks written, so a
+deleted file keeps its blocks until the filesystem reuses them.
+
+The verb is `node.channels`, which answers every channel with its label, unit
+and value now.
+
+## When something has not been downloaded
+
+A run can need things that are fetched once and kept: a build for this
+computer, a board's published image, the emulator a board runs in, and for an
+nRF52 board, the Nordic SoftDevice its image is built on top of.
+
+![The notice when a board's image is not on this computer yet](images/v3-needs.png)
+
+Before anything is fetched, a notice names what is missing, its size where
+that is known, and which nodes wait on it:
+
+1. Press Play, or choose a board for a node.
+2. If something is missing, the notice lists it. **Download** (or **Download
+   and play**) fetches it, then carries on. **Not now** changes nothing: a node
+   whose board image was declined stays on this computer.
+3. Each piece shows how far it has got: *Finding it in the release…* while
+   MeshBench looks the file up on GitHub, then a bar in kB once its size is
+   known.
+4. A piece that is only known once another lands, such as the SoftDevice under
+   a fresh nRF52 image, joins the list and is fetched too.
+
+![A board image downloading, 640 kB of 1.2 MB](images/v3-needs-progress.png)
+
+If a download fails, its row says why in plain words and the notice offers
+**Try again**. The reasons it gives:
+
+| It says | What happened |
+|---|---|
+| the connection dropped part-way through | the file stopped arriving; trying again usually works |
+| GitHub did not answer in time | the connection is slow or down |
+| this computer could not reach GitHub | no network, or GitHub's address could not be looked up |
+| GitHub's API allowance for this address is used up | sixty unsigned requests an hour; set `GITHUB_TOKEN` to raise it |
+
+The **Download** buttons in System › Firmware, in the firmware chip's list and
+under a Breadboard node's board show the same bar and the same reasons.
+
+**Stop waiting** closes the notice and leaves the downloads running; they are
+listed in Events and jobs. The verb behind the notice is `run.needs`, which
+answers each missing piece with the verb that fetches it.
+
+## Where firmware comes from
+
+![System, Firmware, Sources: the sources down the side, a device and role chosen, and the builds for them](images/v3-sources.png)
+
+System › Firmware › **Sources** lists where builds come from: MeshCore's own
+releases, the native builds for this computer, three forks (jhuebert,
+EasySkyMesh and wadamesh) and any you add. It starts from the device:
+
+1. Press **Check every source**. MeshBench asks GitHub what each one has
+   published; it asks at no other time. A folder needs no check, because it
+   is read each time it is shown.
+2. Choose a **Device** and a role. The list shows every source's builds for
+   it, newest first, each with how it would run here: *Emulated* on that
+   board, *This computer*, or *Flash only*.
+3. Click a build for its file, size, the name it takes in the library and the
+   checksum it is held to. **Fetch it** downloads it, checks it and puts it in
+   the library; a folder's build is copied in with **Put in the library**.
+4. Choose it for a node under Runs on, or from a Breadboard part's build list.
+
+**Flash-only too** adds the builds only real hardware can run, each saying
+why: *an over-the-air update package, not a whole image*; *an nRF52 board
+runs its .uf2 image here*; *the application alone, without the bootloader it
+needs to start*; or that the board is not emulated yet.
+
+**+ Add a source…** takes a GitHub owner/name, such as `someone/MeshCore`, or a
+folder of builds. A PlatformIO checkout works as it is: its `.pio/build`
+folders are read by environment name. What it refuses:
+
+| It says | What happened |
+|---|---|
+| … is neither a GitHub owner/name nor a folder on this computer | the text is not `owner/name` and no such folder exists |
+| … is a file: import a single build from the firmware library instead | one file is an import, not a source |
+| … is already a source, as … | it is on the list under that name |
+| … comes with MeshBench and stays on the list | the listed sources cannot be removed |
+| GitHub has no repository called …, or it is private | the check found nothing there |
+| GitHub is limiting how often this computer may ask; try again within the hour | the unsigned allowance is used up; set `GITHUB_TOKEN` to raise it |
+| … runs only on real hardware: … | a flash-only build cannot be fetched into the library |
+
+The verbs are `firmware.sources`, `firmware.sources.check`,
+`firmware.source.add`, `firmware.source.remove`, `firmware.builds` and
+`firmware.source.fetch`.
+
+### When a board keeps crashing
+
+![A node's Overview: Heltec has crashed 29 times, the panic line, what it means, and the button that fixes it](images/node-crash.png)
+
+A board that crashes restarts by itself, so from outside it can look as if it
+is running. MeshBench reads each emulated board's console as it goes past, and
+the node's **Overview** says when it has panicked or failed an assertion: how
+many times, and the line the board printed, such as
+`Guru Meditation Error: Core 0 panic'ed (Coprocessor exception).` The
+board's **Console** tab has the whole report, with the backtrace.
+
+For one crash MeshBench knows the fix. A build that uses the floating point
+unit while it is starting, before anything has turned the unit on, stops
+there with a *Coprocessor exception*: the emulated chip starts with the unit
+off. To run it:
+
+1. Open the node's **Overview**.
+2. Press **Turn floating point on at reset and restart** (`node.apply_fix`).
+   The board stops, the setting is saved with its build, and it starts again.
+
+The setting stays with the build, so every node running that build starts the
+same way. To turn it off again, open the build in the firmware library and
+untick it (`firmware.update` with `coproc_at_reset` off). `node.apply_fix`
+refuses with *has not crashed in a way the workbench knows a fix for* when the
+node's crash names no fix, and for a node that has not crashed at all. The
+node rows from `nodes.stats` carry the same `crash` field the Overview shows.
+
+## The board's own screen
+
+![An emulated Heltec V3 on a Breadboard, its display live in the Device tab](images/v3-device.png)
+
+Open an emulated node's Device tab while it is running. **Its screen** shows
+the display as the firmware draws it, read from the board's framebuffer a few
+times a second. **Hold this frame** stops following it; **Save a copy** writes
+the frame to a PNG. A node built for this computer has no screen, and the tab
+says so.
+
+The screen is read only while the tab is open and the window is showing.
+The verb is `board.screenshot`.
+
+## Watching a run
+
+![The Events tab, searched for one node and paused, with the count of events held back](images/v3-events.png)
+
+The strip under the map has Timeline, Events, Packet, Log, Nodes and
+Scoreboard. **Events** lists what happened, newest first. The search box keeps
+only events that mention what is typed: a node, a packet type, a reason. The
+pause button holds the list still while the run goes on, and counts the events
+held back; **follow again** catches up. **Timeline** draws every transmission
+in the recent part of the run as a bar per node, with receptions as ticks.
+Clicking an event opens it in **Packet**: who sent it, who heard it, who missed
+it and why. The verbs are `events.recent` and `packet.open`.
+
+## Routes
+
+![Explain, Routes: the paths between two nodes, best first, and the same routes drawn on the map](images/v3-routes.png)
+
+Explain, Routes lists the paths a message could take between two nodes, picked
+from two lists, best first, with the hops each passes through and its longest
+hop. **Draw them on the map** shows them on the map without changing what is
+selected, so the panel stays open; hovering a route on the map draws it alone.
+Selecting two nodes on the map, Shift-clicking the second, shows the same
+routes there. A pair with no path, even with new masts, says so. The verb is
+`plan.routes`, given `from` and `to`, or without them, the first and last
+selected nodes.
+
+## Setting up an experiment
+
+![Compare, Experiment, Set up: two builds compared, the senders, seeds and run length](images/v3-experiment.png)
+
+Compare, Experiment opens on **Set up** until an experiment has run. Tick the
+repeater builds to compare and press **Compare these**: each build is one arm.
+**Try a setting at several values** adds a setting, such as the coding rate,
+crossed with the arms already there. Choose the companions that send, the
+seeds, and how long each run lasts; **The message itself** sets when it is
+sent, how far apart, how big and in which region. **Run** runs every arm under
+every seed, each in its own engine, and the results open beside it with the
+delivered share of each run as a grid of arms against seeds. A run that stops
+before its message is sent is refused, since it would measure nothing. The
+verbs are `experiment.define`, `experiment.vary`, `experiment.start` and
+`experiment.export`.
+
+## What the real network heard
+
+Compare, Against the real network fetches what a CoreScope deployment's
+observers heard and compares it with what the model predicts for the same
+links. Under the verdict, **What the real network heard** lists the
+receptions: when, which observer heard it, the last hop, the hops and the SNR,
+sortable by any column. Hovering a row gives the full time, the node it came
+from and the packet. The verb is `validate.fetch`.
+
+## Windows beside the main one
+
+Any panel can be taken into a window of its own with the button at the top
+right of its header, and a node's window opens from its right-click menu. A
+window beside the main one keeps the node or panel it was opened for, whatever
+is selected in the main window afterwards. System, Interface has **Gather
+windows** and **Close the extra windows**, and **Windows beside the main
+one: Stay above / Stack as usual**, kept between sessions (`ui.keep_above`).
+Whether a window can stay above is the desktop's decision: some window
+managers ignore the request.
+
+Escape closes the topmost thing that is open: a menu, a dialog, or an action's
+form.
+
+## Help and the manual
+
+![System, Help: the keys, what a run assumes, and the manual kept on this computer](images/v3-help.png)
+
+System, Help lists the keys and what every run assumes. **Keep a copy on this
+computer** fetches this manual, about 11 MB, so Help opens it with no network.
+**Update the copy** fetches it again; the old copy stays readable until the new
+one is whole.
+
+## Licences
+
+![System, Licences: what MeshBench carries and downloads, and the terms of each](images/v3-licences.png)
+
+System, Licences lists what MeshBench carries and what it downloads at run
+time, grouped, with each licence's text behind a click. The search box filters
+by project or licence. The list is built into the application, so it needs no
+network.

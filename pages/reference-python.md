@@ -477,6 +477,15 @@ node configured into a corner stays there until this is called. Refused
 while it is running, rather than rewriting a flash underneath the
 emulator holding it.
 
+### `Node.apply_fix() -> str`
+
+Make the fix this crashed board's row names under `crash`, and
+start it again. Returns the fix made.
+
+One is known: a build that uses the floating point unit before its
+scheduler starts has the unit turned on at reset, a setting kept with
+the build. Refused for a node with no fix named.
+
 ### `Node.card(*, fitted: bool | None = None, file: str | None = None, wipe: bool = False) -> CardSlot`
 
 What is in this node's card slot, and changing it.
@@ -580,6 +589,16 @@ Hand this companion to a real client, and say where to point it.
 
 ### `Node.unserve() -> None`
 
+### `Node.usb() -> dict`
+
+Served over USB: the bus id, whether a host has it attached, and
+the command that plugs it in here, or why this computer cannot.
+
+### `Node.plug() -> None`
+
+Plug the served USB device in on this computer, behind the system's
+password prompt. Returns once the prompt is up; watch usb().
+
 ### `property Node.console() -> Console`
 
 ### `Node.wait_running(timeout: timedelta = FIRMWARE_WAIT) -> None`
@@ -671,6 +690,12 @@ What this machine can run, and what it is running. Live.
 
 ### `Firmware.library() -> list[Build]`
 
+### `Firmware.choices(node: str) -> list[dict]`
+
+The builds one node could change to: its role's builds for this
+computer, newest release first, each saying whether it is on disk and
+whether it is what the node runs now.
+
 ### `Firmware.on_disk() -> list[Build]`
 
 Only the ones this machine holds, which is the only thing that
@@ -692,9 +717,9 @@ downloaded becomes offerable.
 Fetch a published build.
 
 `role` is a plain string here and a Role everywhere else,
-deliberately: this one names a published release asset, and the
-catalogue's own spellings are not always the application names the
-verbs are keyed on.
+deliberately: this one may be spelt as a published release asset
+spells it ("repeater"), which the workbench turns into the
+application name, as it does at every verb.
 
 ### `Firmware.import_(path: str, role: str, board: str = '', label: str = '', dialect: str = '') -> Build`
 
@@ -1048,6 +1073,46 @@ the framebuffer the controller holds, not the desktop.
 Write the display to a PNG and return where it landed. The frame is
 exactly what the controller holds, at the size it holds it.
 
+### `Device.connect_bluetooth(pin: str | None = None) -> dict`
+
+Connect to the board's Bluetooth as a phone would, pairing with the
+PIN on its screen when one is given. Answers once the connection is
+started; bluetooth_state follows it to "open", after which the
+board's companion is reachable wherever the bench serves it.
+
+### `Device.bluetooth_state() -> dict`
+
+What the board's Bluetooth connection is doing: its "state" is
+connecting, pairing, open, failed or closed, with "why" if it
+failed. Empty when it has none.
+
+### `Device.disconnect_bluetooth() -> None`
+
+End the board's Bluetooth connection.
+
+### `Device.update_over_bluetooth(path: str) -> dict`
+
+Update an nRF52 board's MeshCore from an update package (the .zip
+published beside each nRF52 build), as a phone's DFU app does.
+Answers once the update is started; bluetooth_state follows "sent"
+of "total" to "updated", or "failed" with "why".
+
+### `Device.wifi_state() -> dict`
+
+What the board's own Wi-Fi is doing: its "state" is off,
+access_point (with "page", its web page on this computer), joining,
+joined (with "companion", the address an app connects to, and "web",
+its port 80) or refused (with "why"). "access" says whether its own
+connections go out, and "this_computer" is this computer's address
+from the board when they do. Empty when the board has none the
+workbench reaches.
+
+### `Device.set_wifi_access(on: bool) -> bool`
+
+Let the board's own Wi-Fi connections out through this computer,
+or close them. A running board restarts to take the change, keeping
+its settings; returns whether it did.
+
 ### `Device.press(pin: int, down: bool = True) -> None`
 
 Hold a button pin down, or release it. Held rather than clicked
@@ -1258,6 +1323,7 @@ How a served companion is reached.
 
 - `TCP` - `'tcp'`
 - `SERIAL` - `'serial'`
+- `USB` - `'usb'`
 
 ## Values
 
