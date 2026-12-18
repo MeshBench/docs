@@ -237,8 +237,9 @@ a loopback port or a local socket.
 An emulated ESP32 board, such as the Heltec V3 or the T-Beam, has Wi-Fi of its
 own, and the workbench reaches it as a phone or a laptop would. The board
 finds a network inside the emulator: the workbench's access point, which
-answers to whatever name the build looks for and reads the build's password
-out of the image, so nothing has to be typed in. Nothing is bridged onto this
+answers to whatever name the build looks for and reads the password out of
+the board itself, from its build or from the settings typed at its console,
+so nothing has to be typed into the workbench. Nothing is bridged onto this
 computer's network and no adapter is created, on any system. What the board
 offers is forwarded to a port on this computer instead.
 
@@ -278,17 +279,92 @@ w, err := node.Device().WiFiState(ctx)
 
 `wifi.state` lists every running ESP32 board, and for each its `state`: `off`
 until the board starts its Wi-Fi, `access_point` with `page` when it runs its
-own network, `joining` and then `joined` with `companion` when it joins the
-workbench's, or `refused` with the reason in `why`.
+own network, `joining` and then `joined` with `companion` and `web` when it
+joins the workbench's, or `refused` with the reason in `why`. `access` and
+`this_computer` say whether the board can connect out, below.
+
+### Letting a board reach your network
+
+The workbench gives a board a network and nothing more. Off, the default, the
+board is reached from this computer but nothing it connects to answers. Tick
+**Let this board reach my network** on its card and the board's own
+connections go out through this computer, as a phone's do on a hotspot: to
+this computer itself, and to anything this computer reaches, your home network
+and the internet included.
+
+What the board does with that is set on the board, from its console, as on a
+real one. The workbench knows nothing about brokers or servers.
+
+![Connect > Network: an observer build joined, with access to this computer](images/network-wifi-access.png)
+
+To send an MQTT observer's reports to a broker running on this computer:
+
+1. Put a Heltec V3 on the bench with an observer build
+   (`repeater_observer_mqtt`), and press Play.
+2. Open **Connect > Network** and tick **Let this board reach my network**.
+   The board restarts to take the change, and keeps its settings. The card
+   now says **The board can connect to this computer at** an address such as
+   `198.19.186.2`.
+3. In the board's console, set its network and broker, using that address
+   for the broker:
+
+   ```
+   set wifi.ssid benchnet
+   set wifi.pwd benchpass123
+   set mqtt.iata EDI
+   set mqtt1.preset custom
+   set mqtt1.server 198.19.186.2
+   set mqtt1.port 1883
+   ```
+
+   Any name and password of 8 characters or more will do: the workbench's
+   access point reads them back out of the board.
+4. Stop the board and start it again from its node's menu (`node.stop`, then
+   `node.start`). It joins, sets its clock over the internet, and connects to
+   the broker.
+
+The address of this computer stays the same for that board from one run to
+the next, so the broker setting keeps working. A broker that listens only on
+`127.0.0.1` is reached too: from the board, this address is this computer's
+own loopback. A broker elsewhere on your network or on the internet is set by
+its own name or address instead.
+
+:::ways
+::gui
+**Connect > Network**: tick **Let this board reach my network**.
+::socket
+```json
+{"id":1,"method":"wifi.set","params":{"node":"Heltec V3","access":true}}
+```
+::python
+```python
+node.device.set_wifi_access(True)
+```
+::go
+```go
+restarted, err := node.Device().SetWiFiAccess(ctx, true)
+```
+:::
+
+The setting is saved with the project, per board.
 
 **What it refuses, and why:**
 
 - **Open web page** opens only an address on this computer: anything else is
   refused with `is not a board's page on this computer`.
-- A board whose build has no password the workbench's access point can find
-  is refused as a real access point would refuse it, and the card says
-  `the bench's access point found no password in this build that the board's
-  proof matches`.
+- A board whose build and settings hold no password the workbench's access
+  point can find is refused as a real access point would refuse it, and the
+  card says `the bench's access point found no password in this board's build
+  or settings that the board's proof matches`.
+- **Let this board reach my network** on a board that is not an emulated
+  ESP32 is refused with `is not an emulated ESP32 board, so it has no Wi-Fi
+  the workbench reaches`.
+- Nothing on your network or the internet can connect in to the board, even
+  with the box ticked: the way in is the forwarded ports on this computer
+  only.
+- The board's own `reboot` command does not bring an emulated ESP32-S3 back
+  yet: the board stops after its bootloader. Restart it from the workbench
+  instead, which keeps its settings.
 
 ### How a board's Wi-Fi reaches this computer
 
@@ -300,7 +376,7 @@ real device at the same address is never disturbed.
 | Network | Where it is numbered from | The board | The workbench |
 |---|---|---|---|
 | The board's own access point (`start ota`) | `192.168.4.0/24`, the firmware's own choice | `192.168.4.1` | `192.168.4.2` |
-| The workbench's, which the board joins as a station | a `/24` drawn at random from `198.18.0.0/15` each time the board starts | `.15` on it | `.2` on it |
+| The workbench's, which the board joins as a station | a `/24` drawn at random from `198.18.0.0/15` for each board, and kept for it | `.15` on it | `.2` on it, which is this computer |
 
 `198.18.0.0/15` is set aside for testing network equipment (RFC 2544), so home
 and office networks are not numbered from it. The draw skips any part of it a
@@ -311,34 +387,38 @@ Every board has its own pair. Two boards on the bench can both be
 `192.168.4.1` at once, as two real boards running `start ota` are, and neither
 sees the other's network.
 
-Connections go one way, from this computer in to the board, through two
-forwarded ports:
+The draw is kept beside the board's flash, so a board keeps its network from
+one run to the next, as a router keeps a device's lease. It is drawn again
+only if this computer has since joined a network that overlaps it.
 
-- the board's web page (port 80) to a loopback port on this computer, the one
-  **Open web page** opens and `wifi.state` reports as `page`;
+Connections in to the board use three forwarded ports:
+
+- the board's web page (port 80) on its own access point to a loopback port on
+  this computer, the one **Open web page** opens and `wifi.state` reports as
+  `page`;
 - a Wi-Fi companion's port (5000) to another loopback port, the one an app
-  connects to and `wifi.state` reports as `companion`.
+  connects to and `wifi.state` reports as `companion`;
+- port 80 on the workbench's network to a third, `web` in `wifi.state`, for a
+  build that serves a page while it is joined.
 
-Both ports are chosen when the board starts, from whatever this computer has
+The ports are chosen when the board starts, from whatever this computer has
 free, so they differ from run to run: read them from the card or from
 `wifi.state` rather than writing them down.
 
 Both listen on `127.0.0.1` only, so another machine on your network cannot
 reach the board even when this one can.
 
-The other way, from the board out, is closed. A connection the board itself
-opens, to this computer, to another machine on your network or to the
-internet, goes nowhere: the emulator's network is restricted, and only the two
-forwarded ports carry anything.
+The other way, from the board out, is closed until **Let this board reach my
+network** is ticked. Closed, a connection the board itself opens goes nowhere:
+the emulator's network is restricted, and only the forwarded ports carry
+anything. Open, the emulator translates the board's connections onto this
+computer's own, as a hotspot does, with no adapter and nothing to install on
+any system: `.2` on the board's network is this computer, and every other
+address is reached the way this computer reaches it. Your firewall may ask
+the first time whether the emulator may make outgoing connections.
 
-**A Wi-Fi observer is the case this affects.** An observer build that joins
-Wi-Fi and then connects out to an MQTT broker, to report what it hears, joins
-the workbench's network as a companion does: its card says **Joined**. Its
-connection to the broker is the part that goes nowhere, whether the broker is
-on this computer or on the internet, so the broker hears nothing from it. To
-watch what an emulated node hears, use the workbench's own capture and
-observer tools instead; they read the simulated air directly, with no Wi-Fi in
-between.
+The emulator's network is fixed when it starts, which is why changing the
+switch restarts a running board.
 
 ### Faults
 

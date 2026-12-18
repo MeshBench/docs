@@ -1085,8 +1085,17 @@ End the board's Bluetooth connection.
 
 What the board's own Wi-Fi is doing: its "state" is off,
 access_point (with "page", its web page on this computer), joining,
-joined (with "companion", the address an app connects to) or refused
-(with "why"). Empty when the board has none the workbench reaches.
+joined (with "companion", the address an app connects to, and "web",
+its port 80) or refused (with "why"). "access" says whether its own
+connections go out, and "this_computer" is this computer's address
+from the board when they do. Empty when the board has none the
+workbench reaches.
+
+### `Device.set_wifi_access(on: bool) -> bool`
+
+Let the board's own Wi-Fi connections out through this computer,
+or close them. A running board restarts to take the change, keeping
+its settings; returns whether it did.
 
 ### `Device.press(pin: int, down: bool = True) -> None`
 

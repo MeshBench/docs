@@ -910,6 +910,10 @@ Screen reads what this board's display is currently showing.
 
 Screenshot writes the board's display to a PNG and returns where it landed. The frame is exactly what the controller holds, at the size it holds it.
 
+### `(b Device) SetWiFiAccess(ctx context.Context, on bool) (restarted bool, err error)`
+
+SetWiFiAccess lets the board's own Wi-Fi connections out through this computer, or closes them. A running board restarts to take the change, keeping its settings; the answer says whether it did.
+
 ### `(b Device) Tap(ctx context.Context, pin int) error`
 
 Tap presses a button and lets go - the ordinary click, for when the hold does not matter.
@@ -1833,6 +1837,12 @@ Page        string `json:"page"`
 // Companion the address an app connects to once the board has joined.
 Network   string `json:"network"`
 Companion string `json:"companion"`
+// Web reaches the board's port 80 while it is joined.
+Web string `json:"web"`
+// Access is whether the board's own connections go out, and
+// ThisComputer the address it reaches this computer at when they do.
+Access       bool   `json:"access"`
+ThisComputer string `json:"this_computer"`
 // Why is what the bench's access point refused.
 Why string `json:"why"`
 ```
