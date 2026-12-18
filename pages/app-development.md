@@ -319,9 +319,9 @@ To send an MQTT observer's reports to a broker running on this computer:
 
    Any name and password of 8 characters or more will do: the workbench's
    access point reads them back out of the board.
-4. Stop the board and start it again from its node's menu (`node.stop`, then
-   `node.start`). It joins, sets its clock over the internet, and connects to
-   the broker.
+4. Type `reboot` in the console, as on a real board, or stop the board and
+   start it again from its node's menu (`node.stop`, then `node.start`). It
+   joins, sets its clock over the internet, and connects to the broker.
 
 The address of this computer stays the same for that board from one run to
 the next, so the broker setting keeps working. A broker that listens only on
@@ -362,9 +362,6 @@ The setting is saved with the project, per board.
 - Nothing on your network or the internet can connect in to the board, even
   with the box ticked: the way in is the forwarded ports on this computer
   only.
-- The board's own `reboot` command does not bring an emulated ESP32-S3 back
-  yet: the board stops after its bootloader. Restart it from the workbench
-  instead, which keeps its settings.
 
 ### How a board's Wi-Fi reaches this computer
 
