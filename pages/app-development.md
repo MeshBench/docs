@@ -251,6 +251,93 @@ the workbench is the board's Bluetooth controller, so there is no air at all.
 Either way nothing leaves the machine: the emulator and the workbench meet on
 a loopback port or a local socket.
 
+### Updating a board over Bluetooth
+
+An emulated nRF52 board takes a MeshCore update over Bluetooth, as a real one
+does from a phone's DFU app. The workbench plays the phone: it types
+`start ota` on the board's console, connects to the update service the board
+then advertises, sends the board into its bootloader, connects to that and
+sends the image. The bootloader checks the image against its init packet
+before it keeps it, then restarts into the new build. This runs the board
+maker's own bootloader, so the update is the same exchange a phone has with
+real hardware.
+
+![A RAK4631 repeater part way through an update over Bluetooth](images/node-update-bluetooth.png)
+
+1. Fetch the board's bootloader. In **Resources**, or on the node's
+   **Connect** tab, press **Fetch the bootloader** (`resource.fetch` with
+   `kind` `bootloader`). The RAK4631's comes from RAK's own repository, under
+   the MIT licence, which the Resources row shows once it is fetched. Only the
+   bootloader's own pages are used: the SoftDevice under it is still the one
+   fetched from Nordic.
+2. Start the node, or restart it if it was running. A board boots through
+   its bootloader only once the bootloader is on this computer.
+3. Download the update package for the build you want: the `.zip` MeshCore
+   publishes beside each nRF52 release, such as
+   `RAK_4631_repeater-v1.18.0-81dbae5.zip`.
+4. On the node's **Connect** tab, press **Update over Bluetooth…** and choose
+   the package. The card shows how much of the image the bootloader has
+   confirmed, then **Updated over Bluetooth**.
+5. Press **Reset** on the node's **Device** tab (`board.reset`), then type
+   `ver` on its console to see the build it now runs. The bootloader starts
+   the new build by jumping to it rather than by resetting the chip, as it
+   does on the board, so the board's USB console stays quiet until a reset.
+
+The board keeps the build it took over the air: a reset or a restart boots it
+again, until the node is pinned to another build or wiped (`node.wipe`). The
+node's storage lists it as **Whole flash**.
+
+**Stop the update** ends the link. A board stopped part way keeps its old
+build, because the bootloader marks the new one valid only once all of it is
+checked.
+
+:::ways
+::gui
+The node's **Connect** tab: **Update over Bluetooth…**.
+::socket
+```json
+{"id":1,"method":"resource.fetch","params":{"name":"RAK_4631","kind":"bootloader"}}
+{"id":2,"method":"bluetooth.update","params":{"node":"Rep","path":"/home/me/RAK_4631_repeater-v1.18.0-81dbae5.zip"}}
+{"id":3,"method":"bluetooth.state","params":{"node":"Rep"}}
+```
+::python
+```python
+wb.node("Rep").device.update_over_bluetooth("/home/me/RAK_4631_repeater-v1.18.0-81dbae5.zip")
+```
+::go
+```go
+_, err := wb.Node("Rep").Device().UpdateOverBluetooth(ctx, "/home/me/RAK_4631_repeater-v1.18.0-81dbae5.zip")
+```
+:::
+
+`bluetooth.state` says for each board whether it takes an update: `update` is
+`ready` once it has booted through its bootloader, `bootloader` when the
+bootloader can be fetched but the board booted without it, and `unknown` for
+a board whose bootloader MeshBench does not fetch yet. During an update `sent`
+and `total` are bytes of the image.
+
+**What it refuses, and why:**
+
+- `is not an nRF52 board, and only those update over Bluetooth: an ESP32
+  board updates over Wi-Fi, from the web page start ota opens`.
+- `booted without its bootloader, which is what takes an update over
+  Bluetooth: fetch the RAK_4631 bootloader in Resources (resource.fetch), then
+  restart the node`.
+- `has no bootloader MeshBench can fetch for a ... yet`: today only the
+  RAK4631's is fetched. Other nRF52 boards boot straight into MeshCore.
+- `is not an update package` for a file that is not a `.zip` with a
+  `manifest.json`, and `updates no application` for a bootloader or SoftDevice
+  package.
+- `is already connected over Bluetooth, or being updated` while another
+  connection to the same board is up.
+- A step the bootloader refuses ends the update as `failed`, with the step and
+  the bootloader's reason, such as `the image's CRC does not match its init
+  packet`.
+
+The image travels at the emulated radio's pace, about a kilobyte a second of
+this computer's time, so a 430 kB build takes six minutes or so, longer than
+on a real board.
+
 ### A board's own Wi-Fi
 
 An emulated ESP32 board, such as the Heltec V3 or the T-Beam, has Wi-Fi of its

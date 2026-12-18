@@ -1090,6 +1090,13 @@ failed. Empty when it has none.
 
 End the board's Bluetooth connection.
 
+### `Device.update_over_bluetooth(path: str) -> dict`
+
+Update an nRF52 board's MeshCore from an update package (the .zip
+published beside each nRF52 build), as a phone's DFU app does.
+Answers once the update is started; bluetooth_state follows "sent"
+of "total" to "updated", or "failed" with "why".
+
 ### `Device.wifi_state() -> dict`
 
 What the board's own Wi-Fi is doing: its "state" is off,

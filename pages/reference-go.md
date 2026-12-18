@@ -936,6 +936,10 @@ Touch puts a finger on the panel at a point (down true) or lifts it off (down fa
 
 Type enters text at the board's own keyboard, one character at a time - which is what the keyboard sends, and what the firmware polls for.
 
+### `(b Device) UpdateOverBluetooth(ctx context.Context, path string) (BluetoothConnection, error)`
+
+UpdateOverBluetooth updates an nRF52 board's MeshCore from an update package - the .zip published beside each nRF52 build - as a phone's DFU app does. It answers once the update is started; BluetoothState follows Sent to Total and State to updated, or failed with Why.
+
 ### `(b Device) WaitScreen(ctx context.Context, timeout time.Duration) (Screen, error)`
 
 WaitScreen waits until the display changes from what it shows now and returns the new frame, or fails with what it was still showing when the timeout ran out. This is the honest way to check an input: half duplex eats stimuli - a board handed a packet while transmitting never hears it - so a tap followed by an immediate screen read will intermittently read the frame from before the tap landed. Change is by Digest, so a redraw that keeps the same number of lit pixels still counts.
@@ -1234,6 +1238,13 @@ State string `json:"state"`
 Why     string `json:"why"`
 Address string `json:"address"`
 Paired  bool   `json:"paired"`
+// Update is ready where the board takes UpdateOverBluetooth, bootloader
+// where it booted without the bootloader that would, unknown where
+// MeshBench has none for it, and empty for a board that never will.
+Update string `json:"update"`
+// Sent and Total are how far an update has got, in bytes of the image.
+Sent  int `json:"sent"`
+Total int `json:"total"`
 ```
 
 ### Build
