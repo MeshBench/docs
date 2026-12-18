@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 308 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 309 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -74,7 +74,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Project** - [`project.list`](#project-list) · [`project.new`](#project-new) · [`project.open`](#project-open) · [`project.save`](#project-save)
 
-**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats)
+**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.apply_fix`](#node-apply-fix) · [`node.boardview`](#node-boardview) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats)
 
 **Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.state`](#bluetooth-state) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
@@ -527,6 +527,28 @@ Report what one node's antenna is and which way it points.
 ```
 
 **Client** `node.antenna`
+
+### `node.apply_fix`
+
+Make the fix a crashed emulated board's row names under crash.fix - today one: a build that uses the floating point unit before its scheduler starts has the unit turned on at reset - then start the board again.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the crashed node; refused when absent, unknown, or when its row names no fix |
+
+**Answers** `node`, `fix`, `restarted`. `fix` is the fix made, as the row named it (coproc_at_reset). The setting is kept with the build, so every node running it starts that way from now on; firmware.update turns it off again. Refused, saying so, for a node that has not crashed in a way the workbench knows a fix for.
+
+**Example** - start a fork's build that crashed with a Coprocessor exception with its floating point unit on
+
+```json
+{"id":1,"method":"node.apply_fix","params":{"node":"Heltec"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.apply_fix()`
 
 ### `node.boardview`
 

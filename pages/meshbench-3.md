@@ -267,10 +267,9 @@ EasySkyMesh and wadamesh) and any you add. It starts from the device:
 4. Choose it for a node under Runs on, or from a Breadboard part's build list.
 
 **Flash-only too** adds the builds only real hardware can run, each saying
-why: *a Bluetooth companion, and an emulated board has no Bluetooth*; *an
-over-the-air update package, not a whole image*; *an nRF52 board runs its .uf2
-image here*; *the application alone, without the bootloader it needs to
-start*; or that the board is not emulated yet.
+why: *an over-the-air update package, not a whole image*; *an nRF52 board
+runs its .uf2 image here*; *the application alone, without the bootloader it
+needs to start*; or that the board is not emulated yet.
 
 **+ Add a source…** takes a GitHub owner/name, such as `someone/MeshCore`, or a
 folder of builds. A PlatformIO checkout works as it is: its `.pio/build`
@@ -289,6 +288,33 @@ folders are read by environment name. What it refuses:
 The verbs are `firmware.sources`, `firmware.sources.check`,
 `firmware.source.add`, `firmware.source.remove`, `firmware.builds` and
 `firmware.source.fetch`.
+
+### When a board keeps crashing
+
+![A node's Overview: Heltec has crashed 29 times, the panic line, what it means, and the button that fixes it](images/node-crash.png)
+
+A board that crashes restarts by itself, so from outside it can look as if it
+is running. MeshBench reads each emulated board's console as it goes past, and
+the node's **Overview** says when it has panicked or failed an assertion: how
+many times, and the line the board printed, such as
+`Guru Meditation Error: Core 0 panic'ed (Coprocessor exception).` The
+board's **Console** tab has the whole report, with the backtrace.
+
+For one crash MeshBench knows the fix. A build that uses the floating point
+unit while it is starting, before anything has turned the unit on, stops
+there with a *Coprocessor exception*: the emulated chip starts with the unit
+off. To run it:
+
+1. Open the node's **Overview**.
+2. Press **Turn floating point on at reset and restart** (`node.apply_fix`).
+   The board stops, the setting is saved with its build, and it starts again.
+
+The setting stays with the build, so every node running that build starts the
+same way. To turn it off again, open the build in the firmware library and
+untick it (`firmware.update` with `coproc_at_reset` off). `node.apply_fix`
+refuses with *has not crashed in a way the workbench knows a fix for* when the
+node's crash names no fix, and for a node that has not crashed at all. The
+node rows from `nodes.stats` carry the same `crash` field the Overview shows.
 
 ## The board's own screen
 

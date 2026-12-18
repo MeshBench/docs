@@ -370,6 +370,12 @@ The bearing between two placed nodes is exact, so this is a better answer than r
 
 Antenna reports what this node stands under and which way it points.
 
+### `(n Node) ApplyFix(ctx context.Context) (string, error)`
+
+ApplyFix makes the fix this crashed board's row names under crash, and starts it again. It returns the fix made.
+
+One is known: a build that uses the floating point unit before its scheduler starts has the unit turned on at reset, a setting kept with the build. Refused for a node with no fix named.
+
 ### `(n Node) Build(ctx context.Context) (Build, bool, error)`
 
 SetFirmware changes what it runs.

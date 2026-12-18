@@ -477,6 +477,15 @@ node configured into a corner stays there until this is called. Refused
 while it is running, rather than rewriting a flash underneath the
 emulator holding it.
 
+### `Node.apply_fix() -> str`
+
+Make the fix this crashed board's row names under `crash`, and
+start it again. Returns the fix made.
+
+One is known: a build that uses the floating point unit before its
+scheduler starts has the unit turned on at reset, a setting kept with
+the build. Refused for a node with no fix named.
+
 ### `Node.card(*, fitted: bool | None = None, file: str | None = None, wipe: bool = False) -> CardSlot`
 
 What is in this node's card slot, and changing it.
