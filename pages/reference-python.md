@@ -708,9 +708,9 @@ downloaded becomes offerable.
 Fetch a published build.
 
 `role` is a plain string here and a Role everywhere else,
-deliberately: this one names a published release asset, and the
-catalogue's own spellings are not always the application names the
-verbs are keyed on.
+deliberately: this one may be spelt as a published release asset
+spells it ("repeater"), which the workbench turns into the
+application name, as it does at every verb.
 
 ### `Firmware.import_(path: str, role: str, board: str = '', label: str = '', dialect: str = '') -> Build`
 
