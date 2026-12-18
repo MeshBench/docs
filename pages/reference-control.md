@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 310 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 311 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -78,7 +78,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
-**Simulation** - [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
+**Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
 
 **Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.choices`](#firmware-choices) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.import`](#firmware-import) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
 
@@ -1754,6 +1754,26 @@ Not made by the test suite: this call needs more than the two-node headless sess
 **Client** `node.device.wifi_state()`
 
 ## Simulation
+
+### `emu.esp32_half_speed`
+
+Choose the clock an ESP32 board runs at while held to the run: its full 250 million instructions a second, or half that, which takes about half as long to run because the emulator executes every instruction the firmware's busy loop spends. Power is priced against the rate the board ran at, so a chip busy throughout still reads as busy throughout, but the firmware's own work, such as signing a packet, takes twice as long as on the real chip. Boards on Renode and boards running free are not affected.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `on` | bool | optional, primary | true for half speed, false for the full clock; absent changes nothing and only reports. Remembered across launches and read by each board as it starts, so a board already running keeps its clock until it next starts |
+
+**Answers** `on`. `on` is the clock ESP32 boards will start with; one already running keeps the clock it started with until it is stopped and started again.
+
+**Example** - run ESP32 boards at half their clock
+
+```json
+{"id":1,"method":"emu.esp32_half_speed","params":true}
+```
+
+**Client** `wb.sim.esp32_half_speed = bool`
 
 ### `emu.lockstep`
 

@@ -76,6 +76,24 @@ instead: quicker, but a busy computer holds the boards back against the
 radio, and their timing and power cannot be trusted. A board changes when it
 next starts. The verb is `emu.lockstep`.
 
+### ESP32 clock
+
+![System, Simulation: ESP32 clock set to Half speed, under Emulated board timing](images/v3-esp32-clock.png)
+
+An ESP32 board in step runs at about 0.4 times real time. MeshCore's ESP32
+build never sleeps, so the emulator executes every instruction of every
+millisecond. **System › Simulation › ESP32 clock › Half speed** runs it at 125
+million instructions a second instead of 250, which takes about half as long:
+a Heltec V3 runs at about 0.7 times real time. The choice is remembered, and
+a board picks it up when it next starts. The verb is `emu.esp32_half_speed`.
+
+Power stays measured: the CPU's share is counted against the rate the board
+ran at, so a chip busy throughout reads as busy throughout at either speed.
+What half speed changes is the firmware's own work. Signing a packet, or
+anything else the processor computes, takes twice as long as on the real
+chip, so a timing that depends on it is not the real board's. Boards on
+Renode and boards running free are not affected.
+
 ## Instruments on the Breadboard
 
 ![A Breadboard with a battery, an airtime meter, a data recorder, a traffic generator and a signal scope wired up](images/v3-instruments.png)
