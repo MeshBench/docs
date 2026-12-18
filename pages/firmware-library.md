@@ -145,12 +145,16 @@ The Heltec T096 and Mesh Solar are not offered: their maker publishes no
 bootloader for them.
 
 **Enter DFU mode** is the 1200-baud touch: the flasher opens the port at 1200
-baud and closes it, and the board restarts into its bootloader. Use this to
-reflash a board that is already running MeshCore. An emulated board takes
-several seconds to restart, where a real one takes about one, so wait until
-the board's status line says it reset into its bootloader before pressing
-**Flash!**. A flash started while it is restarting fails with "The device has
-been lost". Press **Flash!** again once it is back.
+baud and closes it. The touch reaches the board's own USB port as it does on a
+cable, and MeshCore answers it as on a real board, restarting into its
+bootloader within a second. Use this to reflash a board that is already running
+MeshCore; `adafruit-nrfutil dfu serial --touch 1200` sends the same touch. A
+board already in its bootloader ignores it.
+
+Anything sent to a bootloader before a flash starts, such as a line typed in a
+terminal, is answered, and the answer waits on the port. A flasher that opens
+the port next reads it as the reply to its own first packet and fails with
+"The device has been lost". Reset the board (`board.reset`) and flash again.
 
 A RAK4631 application of about 450 kB takes about 30 seconds to write. The board
 keeps its flash across resets, as a real board does: after a reset (`board.reset`) it
