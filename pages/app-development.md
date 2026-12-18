@@ -282,6 +282,11 @@ real hardware.
    `ver` on its console to see the build it now runs. The bootloader starts
    the new build by jumping to it rather than by resetting the chip, as it
    does on the board, so the board's USB console stays quiet until a reset.
+   A real RAK4631 behaves the same way: the old build leaves its USB port
+   switched on, the bootloader does not touch it while updating over
+   Bluetooth, and the new build finds the port already on and never
+   reconnects it to the computer. A build flashed over USB starts its port
+   because the bootloader switches it off first.
 
 The board keeps the build it took over the air: a reset or a restart boots it
 again, until the node is pinned to another build or wiped (`node.wipe`). The
