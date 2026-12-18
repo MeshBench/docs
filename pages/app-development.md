@@ -77,8 +77,8 @@ fixture it takes a few seconds and the button says so rather than handing over
 a port that answers nothing.
 
 **Three transports, per companion.** `TCP` for a client that speaks sockets,
-`serial` for the many that only know how to open a port, and `serve BLE` for a
-phone app that finds its radio over Bluetooth, described
+`serial` for the many that only know how to open a port, and Bluetooth for a
+phone app that finds its radio that way, described
 [below](#over-bluetooth). TCP and serial carry the firmware's own serial
 protocol byte for byte - this is not a mock, it is the
 same bytes the real device sends. The address gets a `copy` button beside it,
@@ -93,41 +93,60 @@ matters when an application appears to be doing nothing.
 
 ### Over Bluetooth
 
-`serve BLE` advertises the companion on this machine's Bluetooth adapter, so a
-phone app finds it in its device list the way it finds a radio, under the name
-`MSIM-` followed by the node's name. It is for testing an app's own Bluetooth
-path against a simulated mesh.
+![A node's Connect tab: Phone, over Bluetooth, served as MSIM-RAK, advertised with no phone connected yet](images/phone-over-bluetooth.png)
 
-**The node runs its USB build behind a Bluetooth front.** The workbench serves
-the node over TCP and starts a small BLE peripheral against that port. The
-peripheral registers MeshCore's companion service (the Nordic UART Service
-UUIDs MeshCore uses) with BlueZ, turns each frame the node sends into one
-notification, and turns each write into a frame for the node. So this tests a
-client against a simulated mesh, not MeshCore's own BLE transport, which is
-never run. A client should negotiate an MTU large enough for a whole frame:
-BlueZ cuts a notification longer than the MTU.
+**Phone, over Bluetooth** puts the node on this computer's own Bluetooth
+adapter, so a phone app finds it in its device list the way it finds a radio,
+and connects to it. It is for testing an app's own Bluetooth path against a
+simulated mesh, on Linux, Windows and macOS alike; nothing extra is installed
+and no dongle is needed.
 
-**What it needs:**
+1. Start the run, so the node is running.
+2. For an emulated board running the Bluetooth companion build, connect the
+   workbench to it first: see *A board's own Bluetooth* below. A node built
+   for this computer, or a board running the USB build, needs nothing first.
+3. Open the node's **Connect** tab and press **Phone, over Bluetooth**
+   (`bench.serve` with `kind` `ble`). The button then says the name the phone
+   sees, and **Connected now** says *advertised, no phone connected yet*.
+4. On the phone, open the MeshCore app and pick that name from its list of
+   devices. **Connected now** changes to *a phone is connected*.
 
-- **Linux with BlueZ.** On any other system it is refused with
-  `serving over BLE needs BlueZ, which is Linux only`.
-- **`python3` on `PATH`**, or it is refused with `serving over BLE runs a
-  Python peripheral, and python3 is not on PATH`. The peripheral is a Python
-  script carried inside the binary.
-- **The Python D-Bus and GLib bindings**, `dbus` (dbus-python) and `gi`
-  (PyGObject): on Debian and Ubuntu, `python3-dbus` and `python3-gi`.
-- **A Bluetooth adapter BlueZ can advertise on.** If the service and its
-  advertisement are not registered within 15 seconds, or the peripheral exits
-  first, serving fails with `the BLE peripheral did not come up:` and the last
-  line it printed.
+The computer advertises MeshCore's companion service, with the UUIDs MeshCore
+uses, and carries each frame between the phone and the node's companion: one
+notification for each frame the node sends, one frame to the node for each
+write. Which companion that is depends on the node:
 
-While it is served, the endpoint's kind is `ble` and its address is the
-advertised name.
+| The node runs | The phone reaches |
+|---|---|
+| A build for this computer | MeshCore's serial companion, through the computer's Bluetooth |
+| A board's USB companion build | the board's serial companion, through the computer's Bluetooth |
+| A board's Bluetooth companion build, connected | the board's own Bluetooth serial service, over the workbench's link to the board, so MeshCore's own Bluetooth code answers |
+
+The link between the phone and this computer is the computer's own: its
+pairing, its range and its timing are not the board's.
+
+**The name it is advertised under:**
+
+| System | The phone sees |
+|---|---|
+| Linux | `MSIM-` and the node's name, or the `name` given |
+| macOS | `MSIM-` and the node's name, or the `name` given |
+| Windows | the computer's own Bluetooth name: Windows lets an app choose neither its name nor to stop offering a service, so the service stays offered until MeshBench quits, with nobody behind it between nodes |
+
+**What it refuses:**
+
+| It says | What happened |
+|---|---|
+| … companion is on its own Bluetooth, and the workbench is not connected to it: connect to it first … | the board runs the Bluetooth companion build, whose serial port carries only a console, so a phone would reach nothing; connect the workbench to the board with its PIN first |
+| this computer's Bluetooth already carries …, and it carries one node at a time: stop serving that one first | one node is on the computer's Bluetooth at a time |
+| this computer has no Bluetooth adapter that can advertise | Linux found no adapter offering both a GATT server and advertising |
+| this computer's Bluetooth service (BlueZ) is not running | Linux: the `bluetooth` service is stopped |
+| this computer's Bluetooth is off, or MeshBench has not been allowed to use it: System Settings › Privacy & Security › Bluetooth | macOS: Bluetooth is off, or the permission macOS asks for once was refused, for MeshBench or for the terminal that started it |
+| this computer's Bluetooth is off or missing | Windows: no adapter, or it is switched off |
 
 :::ways
 ::gui
-Select the companion node, then press **serve BLE** in the Companion bench,
-beside **serve TCP** and **serve serial**.
+On the node's **Connect** tab, press **Phone, over Bluetooth**.
 ::socket
 ```json
 {"id":1,"method":"bench.serve","params":{"node":"AngusOutlaw1","kind":"ble"}}
@@ -143,20 +162,20 @@ _, err := wb.Call(ctx, "bench.serve", map[string]any{"node": "AngusOutlaw1", "ki
 ```
 :::
 
-`name` sets the advertised name in place of the `MSIM-` default.
+`name` sets the advertised name in place of the `MSIM-` default, except on
+Windows.
 
-**Dropping the endpoint ends it.** The peripheral exits when the node's port
-closes, so **drop clients** in the Companion bench (`bench.drop`) also stops
-the advertising, and the phone loses the device as it would a radio switched off.
-Serving the node again in any transport replaces the BLE endpoint.
+**Dropping the endpoint ends it.** **Drop them** under **Connected now**
+(`bench.drop`) stops the advertising, and the phone loses the device as it
+would a radio switched off. Serving the node again in any other way replaces
+the Bluetooth endpoint.
 
 ### A board's own Bluetooth
 
 An emulated board running MeshCore's Bluetooth companion build
 (`companion_radio_ble`) has Bluetooth of its own, on the nRF52 boards such as
 the RAK4631 and the ESP32 ones such as the Heltec V3 and the T-Beam, and the workbench connects
-to it as a phone would. Unlike `serve BLE`, which puts a Bluetooth front on a
-USB build, this runs MeshCore's own Bluetooth transport: the board advertises,
+to it as a phone would. This runs MeshCore's own Bluetooth transport: the board advertises,
 accepts the connection, checks the PIN, encrypts the link and carries the
 companion protocol over its serial service. Nothing needs a Bluetooth adapter,
 on any system, because the workbench plays the phone in software.
