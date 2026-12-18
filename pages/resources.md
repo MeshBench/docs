@@ -17,7 +17,7 @@ application that would say so.
 | Basemap | as the map is used | the hillshaded ground under the simulation |
 | Building footprints | when asked | heights and materials that stand in the way of a signal |
 | Nordic SoftDevice | **only when asked** | nRF52 boards boot MBR, then SoftDevice, then MeshCore |
-| Board bootloader | **only when asked** | a board boots through it, and it takes an [update over Bluetooth](app-development.html#updating-a-board-over-bluetooth); RAK4631 only |
+| Board bootloader | **only when asked** | a board boots through it, and it takes an [update over Bluetooth](app-development.html#updating-a-board-over-bluetooth); a [blank board](firmware-library.html#flashing-a-blank-board) is nothing else; RAK4631 only |
 
 Firmware is not on this page. It has [a page of its own](firmware-library.html),
 because a firmware image is a choice about what to run rather than a cost on the
