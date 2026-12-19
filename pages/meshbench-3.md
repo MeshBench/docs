@@ -334,6 +334,25 @@ refuses with *has not crashed in a way the workbench knows a fix for* when the
 node's crash names no fix, and for a node that has not crashed at all. The
 node rows from `nodes.stats` carry the same `crash` field the Overview shows.
 
+## Changing a node's build
+
+Changing a node's build stops it and starts the new one. What that does to
+anything connected to it:
+
+- **The app link reopens by itself.** A companion's Messages tab stays open
+  across the change. Until the new firmware answers, the tab says it has not
+  answered yet rather than showing an empty chat, and MeshBench repeats the
+  app's opening every second and a half of simulated time, up to six times,
+  for firmware that takes a while to start reading its port. **Reconnect**
+  does the same by hand. The conversation so far is kept.
+- **Contacts and channels are read again** as part of the opening, the way
+  the phone app reads them when it connects, so a reconnected node does not
+  show an empty contact list until somebody runs `contacts`.
+
+From a script, `companion.state` answers `link`: `connected` once the
+firmware has answered on it, `waiting` until then. `companion.reconnect`
+reopens a link by hand.
+
 ## The board's own screen
 
 ![An emulated Heltec V3 on a Breadboard, its display live in the Device tab](images/v3-device.png)
