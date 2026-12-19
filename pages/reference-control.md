@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 311 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 314 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -80,11 +80,11 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
 
-**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.choices`](#firmware-choices) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.import`](#firmware-import) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
+**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.build_result`](#firmware-build-result) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.built_record`](#firmware-built-record) · [`firmware.choices`](#firmware-choices) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.import`](#firmware-import) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
 
 **Console and fleet** - [`console.cli`](#console-cli) · [`console.read`](#console-read) · [`console.type`](#console-type) · [`fleet.replies`](#fleet-replies) · [`fleet.send`](#fleet-send)
 
-**Companion** - [`companion.add_channel`](#companion-add-channel) · [`companion.advert`](#companion-advert) · [`companion.cli`](#companion-cli) · [`companion.configure`](#companion-configure) · [`companion.connect`](#companion-connect) · [`companion.disconnect`](#companion-disconnect) · [`companion.dm`](#companion-dm) · [`companion.raw`](#companion-raw) · [`companion.read`](#companion-read) · [`companion.refresh`](#companion-refresh) · [`companion.scope`](#companion-scope) · [`companion.send`](#companion-send) · [`companion.state`](#companion-state)
+**Companion** - [`companion.add_channel`](#companion-add-channel) · [`companion.advert`](#companion-advert) · [`companion.cli`](#companion-cli) · [`companion.configure`](#companion-configure) · [`companion.connect`](#companion-connect) · [`companion.disconnect`](#companion-disconnect) · [`companion.dm`](#companion-dm) · [`companion.raw`](#companion-raw) · [`companion.read`](#companion-read) · [`companion.reconnect`](#companion-reconnect) · [`companion.refresh`](#companion-refresh) · [`companion.scope`](#companion-scope) · [`companion.send`](#companion-send) · [`companion.state`](#companion-state)
 
 **Serving to real clients** - [`bench.drop`](#bench-drop) · [`bench.refresh`](#bench-refresh) · [`bench.serve`](#bench-serve) · [`bench.stray`](#bench-stray) · [`radio.deliver`](#radio-deliver) · [`radio.preset`](#radio-preset) · [`sdr.serve`](#sdr-serve) · [`sdr.stop`](#sdr-stop) · [`usb.blank`](#usb-blank) · [`usb.blank.boards`](#usb-blank-boards) · [`usb.blank.finish`](#usb-blank-finish) · [`usb.blank.reset`](#usb-blank-reset) · [`usb.blank.state`](#usb-blank-state) · [`usb.plug`](#usb-plug) · [`usb.plugged`](#usb-plugged) · [`usb.state`](#usb-state)
 
@@ -2288,13 +2288,31 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 **The workbench's own callback. The socket refuses it.**
 
-Put the reason a build stopped where somebody will see it, the compiler's own output having gone nowhere.
+Record why a build stopped, with the toolchain's last lines and where its whole log is, so the job and firmware.build_result can show it.
 
 **Takes** nothing.
 
-**Answers** Handed the failing role and the error as one string. It answers nothing: the sentence goes to the status line.
+**Answers** Handed the failing role, the source, the reason, the last lines and the log file. It answers nothing; the reason also goes to the status line.
 
 **Client** none: the build worker telling the store it failed
+
+### `firmware.build_result`
+
+The last build's outcome: whether it worked, what it built or why it stopped, the toolchain's last lines and where the whole log is.
+
+**Takes** nothing.
+
+**Answers** `ok`, `source`, `built`, `role`, `reason`, `tail`, `log`. `ok` false with `reason` and `tail` for a build that failed; `ok` true with `built` for one that worked; `built` false and a `note` before anything has been built.
+
+**Example** - read why the last build failed
+
+```json
+{"id":1,"method":"firmware.build_result","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.build_result()`
 
 ### `firmware.builds`
 
@@ -2332,6 +2350,18 @@ Say what a finished build produced, so a build nothing has named is not a build 
 **Answers** `built`. The builder hands it a role-to-result map, not named parameters, and anything else is refused. `built` is those roles and versions as one sorted list of strings.
 
 **Client** none: the build worker telling the store it finished
+
+### `firmware.built_record`
+
+**The workbench's own callback. The socket refuses it.**
+
+Record a build that worked, with its last lines and log, for firmware.build_result.
+
+**Takes** nothing.
+
+**Answers** Handed what was built, the source, the last lines and the log file. It answers nothing.
+
+**Client** none: the build worker telling the store what it built
 
 ### `firmware.choices`
 
@@ -2581,8 +2611,9 @@ Pin a build to nodes, which is what decides what each one starts and is the step
 | `node` | string | optional | pin this one node by name; absent means every node the role filter leaves |
 | `role` | string | optional | only nodes running under this role, pinned or implied by their kind; absent means all of them |
 | `board` | string | optional | the board the image is for, so a fleet of emulated nodes can be pinned in one call; absent leaves each node's board as it is, and an explicit empty string moves them back to a build for this machine. Unlike node.set_firmware, absent does not mean native here: clearing three hundred boards is not what a caller who only named a version asked for |
+| `apply` | bool | optional | restart the pinned nodes that are running, so they run the new build now; absent, a pin takes effect only when each node next starts |
 
-**Answers** `version`, `nodes`, `considered`, `mismatched`, `board`. `nodes` is how many were pinned, `considered` how many exist, which counts the ones that never run firmware, and `mismatched` how many were left alone because the build is for another role: a repeater build across a mesh with no `role` pins the repeaters and leaves the companions, and says which, rather than pinning all of them and starting half. With a `role` and no `node` it pins every node running that role, but marks every node in the fleet list as running the version whatever its role, so a call per role leaves the list reading as the last one: pass `node` to pin exactly one. `board` comes back only when it was passed, so a caller can tell a board left alone from one set to a host build.
+**Answers** `version`, `nodes`, `considered`, `mismatched`, `board`, `running_unchanged`, `restarted`, `note`. `nodes` is how many were pinned, `considered` how many exist, which counts the ones that never run firmware, and `mismatched` how many were left alone because the build is for another role: a repeater build across a mesh with no `role` pins the repeaters and leaves the companions, and says which, rather than pinning all of them and starting half. With a `role` and no `node` it pins every node running that role, but marks every node in the fleet list as running the version whatever its role, so a call per role leaves the list reading as the last one: pass `node` to pin exactly one. `board` comes back only when it was passed, so a caller can tell a board left alone from one set to a host build. Without apply, `running_unchanged` counts the pinned nodes still running their old build, and `note` says so; with apply, `restarted` counts the nodes being restarted onto it.
 
 **Example** - pin one node to the build it will start
 
@@ -3176,6 +3207,28 @@ Mark which channel a client is looking at so its unread count clears, which is b
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.companion.messages(channel=)`
+
+### `companion.reconnect`
+
+Reopen a companion's app link, for one the firmware has stopped answering on; a build change already does this by itself.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the companion; connected afresh when nothing holds its port |
+
+**Answers** `reconnected`
+
+**Example** - reopen a link that has gone quiet
+
+```json
+{"id":1,"method":"companion.reconnect","params":{"node":"West Lomond"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.companion.reconnect()`
 
 ### `companion.refresh`
 

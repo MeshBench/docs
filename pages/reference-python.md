@@ -782,6 +782,13 @@ here is the thing that builds them together.
 Blocks until it is done - a MeshCore build is a minute or two per
 role - and returns what the library now holds that was built locally.
 
+### `Firmware.build_result() -> dict[str, Any]`
+
+The last build's outcome: `ok`, what was `built` or the
+`reason` it stopped, the toolchain's last lines as `tail` and the
+whole `log` file. A failed build also fails its job, so `build`
+raises; this is where to read why.
+
 ### `Firmware.use_what_is_here() -> dict[Role, Build]`
 
 Pin every role that needs one to the newest build on this machine.

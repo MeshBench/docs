@@ -602,6 +602,10 @@ It returns once the work has started. Wait on it: a MeshCore build is a minute o
 
 BuildAndWait is the same, blocking, for a caller with nothing else to do - which is most of them.
 
+### `(f Firmware) BuildResult(ctx context.Context) (map[string]any, error)`
+
+BuildResult is the last build's outcome: "ok", what was "built" or the "reason" it stopped, the toolchain's last lines as "tail" and the whole "log" file. A failed build also fails its job, so waiting on it errors; this is where to read why.
+
 ### `(f Firmware) CheckSources(ctx context.Context, id string) error`
 
 CheckSources asks GitHub what each source has published, or one source when id is given. It returns once the check has started.
