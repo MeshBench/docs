@@ -356,6 +356,10 @@ anything connected to it:
 - **Giving a node a board keeps what it is.** A repeater moved onto a RAK
   4631 stays a repeater; you only pick a role to change it.
 
+- **Adding, removing or changing a link restarts nothing.** It takes effect
+  on the next packet, and settings typed at the nodes stay. Taking a part
+  off the bench still restarts it, and the status line says so.
+
 From a script, `companion.state` answers `link`: `connected` once the
 firmware has answered on it, `waiting` until then. `companion.reconnect`
 reopens a link by hand.
