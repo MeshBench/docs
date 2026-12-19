@@ -602,6 +602,10 @@ It returns once the work has started. Wait on it: a MeshCore build is a minute o
 
 BuildAndWait is the same, blocking, for a caller with nothing else to do - which is most of them.
 
+### `(f Firmware) BuildRef(ctx context.Context, repo, ref, role, label string) (Job, string, error)`
+
+BuildRef fetches a branch, or a pull request written "#123", and builds it. repo is owner/name on GitHub, a URL, or a folder on this computer, and empty means meshcore-dev/MeshCore. It returns once the fetch has started, with the job to wait on and the label the builds will carry: "pr123", or the branch, unless label is given.
+
 ### `(f Firmware) BuildResult(ctx context.Context) (map[string]any, error)`
 
 BuildResult is the last build's outcome: "ok", what was "built" or the "reason" it stopped, the toolchain's last lines as "tail" and the whole "log" file. A failed build also fails its job, so waiting on it errors; this is where to read why.
