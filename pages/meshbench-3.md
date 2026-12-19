@@ -360,6 +360,13 @@ anything connected to it:
   on the next packet, and settings typed at the nodes stay. Taking a part
   off the bench still restarts it, and the status line says so.
 
+- **Pinning a build is not the same as running it.** System › Firmware pins a
+  build that each node starts with next time; running nodes carry on with the
+  old one, the status line says how many, and each says "still running …"
+  with **Restart now**. **Change build** on one node restarts it straight
+  away. From a script, `firmware.set` with `apply: true` restarts the running
+  nodes it pinned.
+
 From a script, `companion.state` answers `link`: `connected` once the
 firmware has answered on it, `waiting` until then. `companion.reconnect`
 reopens a link by hand.
