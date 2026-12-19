@@ -349,6 +349,13 @@ anything connected to it:
   the phone app reads them when it connects, so a reconnected node does not
   show an empty contact list until somebody runs `contacts`.
 
+- **A build change made while Play is still starting the bench waits** for
+  that start to finish, then brings the node up on its new build. A node
+  whose new build will not start is not left switched off: the message
+  names the node and the build, and its first tab offers **Start**.
+- **Giving a node a board keeps what it is.** A repeater moved onto a RAK
+  4631 stays a repeater; you only pick a role to change it.
+
 From a script, `companion.state` answers `link`: `connected` once the
 firmware has answered on it, `waiting` until then. `companion.reconnect`
 reopens a link by hand.
