@@ -23,6 +23,14 @@ from both. A **Breadboard** is a few nodes on a bench with no map, each pair
 of nodes joined by a link whose loss you set. New bench offers both, and up to
 four Fields can be open at once, each in its own tab.
 
+A Breadboard opens with every part in view; the zoom figure in the corner
+shows the whole board again after zooming or moving around. The drawing is
+kept with the session, so a window that reloads comes back to the same
+board rather than an empty one.
+
+A companion's **Messages** tab opens its chat when the companion is running
+and nothing else holds its port; **Open its chat** is there if it could not.
+
 **Start from › Clear the bench** takes every part off a Breadboard and leaves
 it open, empty; the close button on its tab puts it away. From a script these
 are `breadboard.do` with `bench.clear` and `bench.close`. A script that places
@@ -350,7 +358,10 @@ To run somebody's change before it is released:
    well and puts it on the companions.
 5. Press **Fetch and build**. MeshBench fetches that one commit into its
    firmware cache, builds it for this computer, and when the build is done,
-   restarts the chosen nodes on it. A build takes a minute or two.
+   restarts the chosen nodes on it. A build takes a minute or two. The
+   dialog stays open, *Starting … nodes on …*, until each node runs the new
+   build, so what is done next meets the build under test; a node that has
+   not started on it within two minutes is named.
 
 A ref that cannot be fetched shows git's own reason, such as *couldn't find
 remote ref*. A build that fails shows the last lines of the build, with **Copy
