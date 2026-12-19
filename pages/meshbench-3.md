@@ -443,8 +443,9 @@ From a script, `companion.state` answers `link`: `connected` once the
 firmware has answered on it, `waiting` until then. `companion.reconnect`
 reopens a link by hand. `companion.raw` puts bytes of a script's own choosing
 on the port, and `companion.raw_reply` gives the firmware's answer to them as
-`code`, `ok` and, for a refusal, `error` in words. `nodes.stats` gives each node's `Unsaved` and `Lost`
-lines.
+`code`, `ok` and, for a refusal, `error` in words. Each row of `nodes.stats`
+carries `unsaved` and `lost`, the region lines as the node's panel shows them,
+and `running_firmware` while a node runs a build other than the one pinned.
 
 ## The board's own screen
 
