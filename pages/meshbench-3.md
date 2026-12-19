@@ -367,9 +367,18 @@ anything connected to it:
   away. From a script, `firmware.set` with `apply: true` restarts the running
   nodes it pinned.
 
+- **Settings a restart would lose are shown.** MeshCore keeps region changes
+  in memory until `region save`. Typed at a node's Console tab, they show
+  above the console as not saved, with **Save on the node**; after a restart
+  as **Lost when … restarted**, with **Type them again and save**. On a
+  Breadboard, **Add to its start-up script** puts them, and `region save`,
+  into the lines the node is given every time it starts. **Change build**
+  says how many would be lost before you pick, with **Save first**.
+
 From a script, `companion.state` answers `link`: `connected` once the
 firmware has answered on it, `waiting` until then. `companion.reconnect`
-reopens a link by hand.
+reopens a link by hand. `nodes.stats` gives each node's `Unsaved` and `Lost`
+lines.
 
 ## The board's own screen
 
