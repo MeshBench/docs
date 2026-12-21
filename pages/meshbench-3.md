@@ -402,6 +402,100 @@ refuses with *has not crashed in a way the workbench knows a fix for* when the
 node's crash names no fix, and for a node that has not crashed at all. The
 node rows from `nodes.stats` carry the same `crash` field the Overview shows.
 
+### A build for a Linux board
+
+![A build's details in the firmware library, Linux program ticked: its arguments, the SPI device, GPIO chip and the four radio lines](images/v3-linux-build.png)
+
+A program built for a Linux board with an SX1262 on spidev, such as MeshCore's
+Linux port, runs as it is: MeshBench answers its radio and its clock, and it
+takes part in a run beside every other node. A Linux computer runs it
+directly; Windows and macOS run it in a small Linux virtual machine (see
+*On Windows and macOS* below).
+
+1. In System › Firmware, import the program as a build for this computer
+   (no board).
+2. Click it in the library to open its details, and tick **Linux program**.
+   The fields fill in from the first preset; **Start from** offers the others.
+3. Check **Arguments**, the program's command line. Names in braces are filled
+   in for each node: `{data}` is the node's own directory, `{freq_mhz}`,
+   `{sf}`, `{bw_khz}` and `{cr}` its radio (`{cr}` is the denominator, 5 for
+   4/5), and `{spidev}`, `{gpiochip}`, `{dio1}`, `{busy}`, `{nss}` and `{reset}`
+   the wiring below. **Environment** takes extra `KEY=value` lines.
+4. Set **SPI device** and **GPIO chip** to the paths the program opens, and
+   **DIO1**, **BUSY**, **NSS** and **RESET** to the lines it drives the radio
+   on, then press **Save**. *Runs as* now says *this machine, as a Linux
+   board*, or *a Linux VM on this computer* on Windows and macOS.
+5. Choose it for a node under Runs on, as any other build.
+
+Untick **Linux program** to make it an ordinary build for this computer again.
+The same setting is `firmware.update` with `linux`, and `firmware.details`
+answers it along with the presets. What it refuses:
+
+| It says | What happened |
+|---|---|
+| DIO1, BUSY, NSS and RESET need four different lines, none negative | two of the radio's lines share a number |
+| a Linux build needs the spidev and gpiochip paths it opens | a path is empty |
+| … is an image for a board, not a program for this computer, so it cannot be started as a Linux build | the build is for an emulated board |
+| a Linux build needs libmeshbench-preload.so, which comes with the chip model; fetch it under Setup | the chip model on this computer predates the library |
+
+#### On Windows and macOS
+
+![Setup's two rows for the Linux VM: its emulator, and the image, downloaded](images/v3-linux-vm-setup.png)
+
+![A Linux build's details on Windows or macOS: Runs as reads a Linux VM on this computer](images/v3-linux-vm-build.png)
+
+Windows and macOS cannot run a program built for Linux, so MeshBench starts a
+small Linux virtual machine for the bench the first time a Linux node needs
+one, and runs every Linux node in it. The program is the same, and so is its
+traffic: a run in the VM sends and hears at the same instants as the same run
+on a Linux computer. It is slower, most of all on a Mac, which has to emulate
+the guest's processor rather than run it.
+
+It needs two parts, both listed under System › This machine, where Setup
+marks them needed while a node on the bench runs a Linux build:
+
+1. **qemu-system-x86_64**, the emulator the VM runs in. The bundled installers
+   carry it; after the compact one, Setup downloads it. On Windows it uses the
+   Windows hypervisor where Hyper-V is turned on, and runs without it, more
+   slowly, where it is not.
+2. **linux-vm**, the VM's image, which is always a download. It is put together on this computer from
+   Ubuntu 26.04's own kernel and C library packages and the chip model's
+   preload library, so the program finds a recent C library whichever
+   distribution it was built on.
+
+Press **Download** on whichever is missing. Once both are here, *linux-preload* in the same
+list reads ready, and a Linux node starts as any other. `resource.fetch` with
+`kind: "toolchain"` does the same from a script, and `firmware.details`
+answers `linux_runs_in` with where such a build runs here.
+
+What it says when something is missing:
+
+| It says | What happened |
+|---|---|
+| qemu-system-x86_64 is not on this machine, and a build for a Linux board cannot start on this computer without it | the emulator has not been downloaded |
+| linux-vm is not on this machine, and a build for a Linux board cannot start on this computer without it | the image has not been downloaded |
+| no x86_64 emulator is published for Intel Macs | this is an Intel Mac |
+
+#### One node wired differently
+
+![A node's Device tab, Own wiring ticked: its own SPI device and radio lines](images/v3-node-linux.png)
+
+Two of one program on different radio hats need different SPI devices and
+lines. A node running a Linux build has a **Linux wiring** section in its
+Device tab (and the same control under Runs on, on the Breadboard):
+
+1. Tick **Own wiring**. The fields start from the build's.
+2. Change what differs for this node and press **Save**. It takes effect at
+   the node's next start, and a saved bench keeps it.
+
+Untick it to go back to the build's. The verb is `node.linux`, which also
+answers which of the two the node starts with. It refuses *… is not a Linux
+program: tick Linux program in that build's details first* for a node whose
+build is an ordinary one.
+
+MeshCore's Linux port reads a typed line's carriage return and line feed as two
+lines, so its console answers each command and then *Unknown command* once.
+
 ## Changing a node's build
 
 Changing a node's build stops it and starts the new one. What that does to
