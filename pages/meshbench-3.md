@@ -383,18 +383,19 @@ traffic: a run in the VM sends and hears at the same instants as the same run
 on a Linux computer. It is slower, most of all on a Mac, which has to emulate
 the guest's processor rather than run it.
 
-It needs two downloads, both under System › This machine, where Setup marks
-them needed while a node on the bench runs a Linux build:
+It needs two parts, both listed under System › This machine, where Setup
+marks them needed while a node on the bench runs a Linux build:
 
-1. **qemu-system-x86_64**, the emulator the VM runs in. On Windows it uses the
+1. **qemu-system-x86_64**, the emulator the VM runs in. The bundled installers
+   carry it; after the compact one, Setup downloads it. On Windows it uses the
    Windows hypervisor where Hyper-V is turned on, and runs without it, more
    slowly, where it is not.
-2. **linux-vm**, the VM's image. It is put together on this computer from
+2. **linux-vm**, the VM's image, which is always a download. It is put together on this computer from
    Ubuntu 26.04's own kernel and C library packages and the chip model's
    preload library, so the program finds a recent C library whichever
    distribution it was built on.
 
-Press **Download** on each. Once both are here, *linux-preload* in the same
+Press **Download** on whichever is missing. Once both are here, *linux-preload* in the same
 list reads ready, and a Linux node starts as any other. `resource.fetch` with
 `kind: "toolchain"` does the same from a script, and `firmware.details`
 answers `linux_runs_in` with where such a build runs here.
