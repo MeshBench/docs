@@ -334,6 +334,44 @@ refuses with *has not crashed in a way the workbench knows a fix for* when the
 node's crash names no fix, and for a node that has not crashed at all. The
 node rows from `nodes.stats` carry the same `crash` field the Overview shows.
 
+### A build for a Linux board
+
+![A build's details in the firmware library, Linux program ticked: its arguments, the SPI device, GPIO chip and the four radio lines](images/v3-linux-build.png)
+
+A program built for a Linux board with an SX1262 on spidev, such as MeshCore's
+Linux port, runs as it is: MeshBench answers its radio and its clock, and it
+takes part in a run beside every other node. It runs on a Linux computer.
+
+1. In System › Firmware, import the program as a build for this computer
+   (no board).
+2. Click it in the library to open its details, and tick **Linux program**.
+   The fields fill in from the first preset; **Start from** offers the others.
+3. Check **Arguments**, the program's command line. Names in braces are filled
+   in for each node: `{data}` is the node's own directory, `{freq_mhz}`,
+   `{sf}`, `{bw_khz}` and `{cr}` its radio (`{cr}` is the denominator, 5 for
+   4/5), and `{spidev}`, `{gpiochip}`, `{dio1}`, `{busy}`, `{nss}` and `{reset}`
+   the wiring below. **Environment** takes extra `KEY=value` lines.
+4. Set **SPI device** and **GPIO chip** to the paths the program opens, and
+   **DIO1**, **BUSY**, **NSS** and **RESET** to the lines it drives the radio
+   on, then press **Save**. *Runs as* now says *this machine, as a Linux
+   board*.
+5. Choose it for a node under Runs on, as any other build.
+
+Untick **Linux program** to make it an ordinary build for this computer again.
+The same setting is `firmware.update` with `linux`, and `firmware.details`
+answers it along with the presets. What it refuses:
+
+| It says | What happened |
+|---|---|
+| DIO1, BUSY, NSS and RESET need four different lines, none negative | two of the radio's lines share a number |
+| a Linux build needs the spidev and gpiochip paths it opens | a path is empty |
+| … is an image for a board, not a program for this computer, so it cannot be started as a Linux build | the build is for an emulated board |
+| a build for a Linux board runs only on a Linux computer for now | this computer is Windows or macOS |
+| a Linux build needs libmeshbench-preload.so, which comes with the chip model; fetch it under Setup | the chip model on this computer predates the library |
+
+MeshCore's Linux port reads a typed line's carriage return and line feed as two
+lines, so its console answers each command and then *Unknown command* once.
+
 ## The board's own screen
 
 ![An emulated Heltec V3 on a Breadboard, its display live in the Device tab](images/v3-device.png)
