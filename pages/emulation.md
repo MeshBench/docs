@@ -95,8 +95,8 @@ the radio is reached.
 
 ### SPIM3 and EasyDMA
 
-The nRF52840 has four SPI master instances; these boards use **SPIM3 at
-`0x4002F000`**. It is identifiable from its register offsets: `0x118` is
+The nRF52840 has four SPI master instances; MeshCore's builds drive the radio
+from **SPIM3 at `0x4002F000`**. It is identifiable from its register offsets: `0x118` is
 `EVENTS_END`, `0x304` and `0x308` are `INTENSET` and `INTENCLR`.
 
 SPIM has no byte-at-a-time data register. The firmware writes a buffer pointer
@@ -115,6 +115,24 @@ NSS is wired as what it physically is: a GPIO pin. On the RAK4631 that is
 
 These pin assignments are a property of the board and are recorded per board
 rather than per emulator.
+
+### Devices are wired by pin
+
+Which SPI controller drives the radio is the firmware's choice; which pins the
+radio is soldered to is the board's. Two firmwares for one board can drive the
+same SX1262 from different controllers: on the Heltec T114, MeshCore uses SPIM3
+and other firmware SPIM2, on the same pins.
+
+So each SPI device is attached by the pin its clock line is soldered to, from
+the board profile (`RadioSCK`, `PanelSCK`), and every controller carries a port
+that follows its own `PSEL.SCK`. When a firmware points a controller at a pin,
+that controller reaches the device on it, and the emulator log says so:
+
+    spi2.secondport: SCK on pin 19: the device wired there now answers this controller
+
+Until a controller is pointed anywhere, it reaches the device the board's own
+firmware drives from it. A board profile without the pins keeps one device per
+controller, as the board's own firmware uses them.
 
 ### SEVONPEND
 
@@ -138,12 +156,14 @@ against them, and with both reading zero it refuses every flash operation with
 `NRF_ERROR_FORBIDDEN`, so the filesystem never formats and nothing the firmware
 saves is written.
 
-**The filesystem's pages are kept outside the emulator.** Renode builds flash
-from the image at every start, so whenever the flash controller returns to
-read-only after a write or an erase, the region the firmware keeps its files in
-(the Adafruit core's InternalFS, 28 kB at `0xED000`) is written to the node's
-own directory, and loaded back over the image at the next start. Only that
-region is kept: anything written elsewhere in flash is rebuilt from the image.
+**The flash above the application is kept outside the emulator.** Renode
+builds flash from the image at every start, so whenever the flash controller
+returns to read-only after a write or an erase, every page from the end of the
+application to the bootloader at `0xF4000` is written to the node's own
+directory, and loaded back over the image at the next start. That covers the
+Adafruit core's InternalFS (28 kB at `0xED000`), where MeshCore keeps its
+files, and a store any other firmware keeps lower down. Flash below the end of
+the application is rebuilt from the image.
 
 The kept file is named for a hash of the image, so a different build starts with
 empty storage, as reflashing a board does. `wipe every node's memory` in the
@@ -158,6 +178,9 @@ node's stored state.
 | `CLOCK` | HFCLK and LFCLK start, waited on before anything proceeds |
 | `SAADC` | battery voltage |
 | `TWIM` | I2C, for displays and sensors on some boards |
+| `RTC1` | the four compare channels and the overflow event, which a timer driver counting RTC periods depends on |
+| `GPIO` `LATCH`, `DETECTMODE` | which pin raised GPIOTE's `PORT` event, for a firmware that waits on a pin that way |
+| `USBD` `SHORTS` | the end of a control transfer, for a USB stack that ends one through the shortcut |
 
 ### The CryptoCell
 
@@ -167,6 +190,15 @@ hash and AES engines with the DMA that feeds them: SHA-1, SHA-224 and SHA-256,
 and AES in ECB, CBC and CTR modes. A repeater on v1.17 or later boots and
 relays without the hash and AES engines, but hangs on the first login, which
 decrypts and checks a MAC.
+
+The random number generator is modelled, and `CLK_STATUS` reports the engines
+whose clocks are enabled.
+
+A modular public-key operation reads its operands at the operation's own
+length plus the engine's 64 extra bits, and never past the register they are
+in. That is the width Arm's driver gives the engine. The length of the
+following entry in the size table plays no part, so a firmware that leaves
+that entry unset gets the same answer as one that sets it.
 
 To check the model against a known answer, set `MESHBENCH_CC_TRACE` to a file
 path. Each operation is then written as one line: the path it took, the AES
@@ -192,8 +224,9 @@ read, write and erase completes immediately.
 A board's display is drawn in the [board view](board-view.html) when its
 controller is modelled. Under Renode there are two kinds.
 
-**SPI panels**, an ST7789 and an ST7735, share the radio's SPIM and are told
-apart by chip select, which is how they are wired in copper.
+**SPI panels**, an ST7789 and an ST7735, are attached by their clock pin, as
+the radio is. On a board where the panel shares the radio's SPI lines they are
+told apart by chip select, which is how they are wired in copper.
 
 **I2C displays**, an SSD1306 or an SH1106, are registered on the first TWIM at
 their address, `0x3C` on the RAK4631. A transfer to a registered address moves

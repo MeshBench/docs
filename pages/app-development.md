@@ -253,14 +253,25 @@ a loopback port or a local socket.
 
 ### Updating a board over Bluetooth
 
-An emulated nRF52 board takes a MeshCore update over Bluetooth, as a real one
-does from a phone's DFU app. The workbench plays the phone: it types
-`start ota` on the board's console, connects to the update service the board
-then advertises, sends the board into its bootloader, connects to that and
-sends the image. The bootloader checks the image against its init packet
-before it keeps it, then restarts into the new build. This runs the board
-maker's own bootloader, so the update is the same exchange a phone has with
-real hardware.
+An emulated nRF52 board takes an update over Bluetooth, as a real one does
+from a phone's DFU app: a new application, or a new bootloader and SoftDevice.
+The workbench plays the phone. It restarts the board into its bootloader's
+update mode the way an application asks to be, through the retained register
+the bootloader reads and a soft reset, so it works whatever the board is
+running. It then connects to the update service the bootloader advertises and
+sends each part of the package. The bootloader checks every part against its
+init packet before it keeps it. This runs the board's own bootloader, so the
+update is the same exchange a phone has with real hardware.
+
+Both of the protocols nRF52 bootloaders speak are spoken:
+
+- **Adafruit packages**, the legacy DFU of the Adafruit bootloader and its
+  forks, which every maker's bootloader MeshBench fetches speaks. MeshCore's
+  release `.zip` files are these, as are the packages adafruit-nrfutil makes.
+- **Nordic Secure DFU**, of Nordic's Secure Bootloader, which checks a
+  package's signature before it takes a byte of the image. Its packages are
+  the signed ones `nrfutil` makes, with the key the bootloader was built
+  with.
 
 ![A RAK4631 repeater part way through an update over Bluetooth](images/node-update-bluetooth.png)
 
@@ -274,10 +285,21 @@ real hardware.
    with it. That matters for an update: the package names the SoftDevice it
    needs, and the bootloader refuses it on any other.
 2. Start the node, or restart it if it was running. A board boots through
-   its bootloader only once the bootloader is on this computer.
+   its bootloader only once the bootloader is on this computer, and only
+   under a build linked for the same SoftDevice: a bootloader and its
+   SoftDevice are installed together, so no board runs one bootloader with
+   another's SoftDevice. A build linked at `0x26000` needs s140 6.1.1 and one
+   at `0x27000` s140 7.x. A build for another SoftDevice than the bootloader's
+   boots on its own, as on a board whose firmware installed its own
+   bootloader, and takes no update over Bluetooth.
 3. Download the update package for the build you want: the `.zip` MeshCore
    publishes beside each nRF52 release, such as
-   `RAK_4631_repeater-v1.18.0-81dbae5.zip`.
+   `RAK_4631_repeater-v1.18.0-81dbae5.zip`, or a package for the protocol the
+   board's bootloader speaks, which its Device tab names under **Takes
+   updates**. A package that replaces the bootloader or SoftDevice is taken
+   too: the bootloader copies it into place after a reset, which takes the
+   emulated board a few minutes, and a package carrying an application as
+   well sends it once the copy is done.
 4. On the node's **Connect** tab, press **Update over Bluetooth…** and choose
    the package. The card shows how much of the image the bootloader has
    confirmed, then **Updated over Bluetooth**.
@@ -335,9 +357,17 @@ and `total` are bytes of the image.
   Heltec T114, the Seeed XIAO nRF52840 and the SenseCAP Solar P1 have one.
   The Heltec T096 and Mesh Solar do not, because their maker publishes none;
   they boot straight into MeshCore.
+- `cannot be put into its bootloader from the bench` for a board MeshBench
+  cannot restart into update mode.
+- `'s bootloader offers no update over the air that MeshBench speaks` for a
+  bootloader that speaks neither protocol.
+- `this is a Nordic Secure DFU package, and ...'s bootloader takes legacy DFU
+  packages (adafruit-nrfutil's) only`, and `this is a legacy DFU package, and
+  ...'s bootloader takes Nordic Secure DFU packages (signed, nrfutil's) only`,
+  for a package made for the other protocol.
 - `is not an update package` for a file that is not a `.zip` with a
-  `manifest.json`, and `updates no application` for a bootloader or SoftDevice
-  package.
+  `manifest.json`, and `mixes legacy and Secure DFU init packets` for one
+  that carries both.
 - `is already connected over Bluetooth, or being updated` while another
   connection to the same board is up.
 - A step the bootloader refuses ends the update as `failed`, with the step and
@@ -346,7 +376,60 @@ and `total` are bytes of the image.
 
 The image travels at the emulated radio's pace, about a kilobyte a second of
 this computer's time, so a 430 kB build takes six minutes or so, longer than
-on a real board.
+on a real board. The workbench asks for a receipt every eight packets, which
+is as many as the transport of Nordic's SDK 11 bootloaders holds at once: the
+Heltec T114's own bootloader spends ten milliseconds on its LED for every
+packet, on the board as here, and a sender that lets more go between
+receipts finds it out of room part way, answering `10 03 06`.
+
+#### What the board holds beneath the application
+
+A bootloader and SoftDevice that an update installs stay on the board, as
+they do on copper: through resets and restarts, and when the node is pinned
+to another build. The node's **Device** tab says what the board holds, under
+**Beneath the application** (`node.bootloader`).
+
+![Device > Beneath the application: Nordic's Secure Bootloader, installed by an update](images/node-bootloader-secure.png)
+
+- **Bootloader**: the name the bootloader gives itself, or a fingerprint of
+  its code when it gives none.
+- **SoftDevice**: read from the SoftDevice's own record.
+- **Came from**: **The maker's** for the board's own bootloader file, or
+  **Installed by an update**.
+- **Takes updates**: **Over Bluetooth, as Adafruit packages** or **Over
+  Bluetooth, signed (Nordic Secure DFU)**: the package to make for it.
+
+![Device > Beneath the application: the Heltec T114's own bootloader](images/node-bootloader-maker.png)
+
+A build the node is pinned to starts behind whichever bootloader the board
+holds. MeshBench lays the build in flash as a programmer would and records it
+in the form that bootloader reads: an Adafruit bootloader's settings page, or
+for Nordic's Secure Bootloader the record `nrfutil settings generate` writes
+for a board programmed with a debugger. A build linked for another SoftDevice
+than the one the board holds boots on its own, and the row says so.
+
+To put the maker's bootloader back, press **Put the maker's back…**, then
+**Put it back** (`node.bootloader_restore`). The node restarts as a board
+reflashed with its factory image would, behind the maker's bootloader and
+SoftDevice, and keeps what its firmware stored. A bootloader update leaves no
+application behind it, on the board as here: the bootloader stages itself
+where the application was, and a restart finds the board as the update left
+it. Send the application again, or pin the node to another build, which
+MeshBench lays in flash afresh. A wipe (`node.wipe`) clears the bootloader
+too, back to the maker's.
+
+:::ways
+::gui
+The node's **Device** tab: **Beneath the application**.
+::socket
+```json
+{"id":1,"method":"node.bootloader","params":{"node":"Rep"}}
+{"id":2,"method":"node.bootloader_restore","params":{"node":"Rep"}}
+```
+:::
+
+**What it refuses, and why:** both are refused where the node is not running
+or is not an emulated nRF52 board.
 
 ### A board's own Wi-Fi
 
