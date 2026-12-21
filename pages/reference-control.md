@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 320 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 328 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -74,13 +74,13 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Project** - [`project.list`](#project-list) · [`project.new`](#project-new) · [`project.open`](#project-open) · [`project.save`](#project-save)
 
-**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.apply_fix`](#node-apply-fix) · [`node.boardview`](#node-boardview) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats)
+**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.apply_fix`](#node-apply-fix) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats)
 
 **Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
 **Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
 
-**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.build_ref`](#firmware-build-ref) · [`firmware.build_result`](#firmware-build-result) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.built_record`](#firmware-built-record) · [`firmware.choices`](#firmware-choices) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.import`](#firmware-import) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
+**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.build_ref`](#firmware-build-ref) · [`firmware.build_result`](#firmware-build-result) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.built_record`](#firmware-built-record) · [`firmware.choices`](#firmware-choices) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.import`](#firmware-import) · [`firmware.import_many`](#firmware-import-many) · [`firmware.inspect`](#firmware-inspect) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.reload`](#firmware-reload) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.watch`](#firmware-watch) · [`firmware.watching`](#firmware-watching) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
 
 **Console and fleet** - [`console.cli`](#console-cli) · [`console.read`](#console-read) · [`console.type`](#console-type) · [`fleet.replies`](#fleet-replies) · [`fleet.send`](#fleet-send)
 
@@ -575,6 +575,50 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 **Client** `wb.board_view(node)`
 
+### `node.bootloader`
+
+Say which bootloader and SoftDevice the board holds, and where they came from.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the emulated nRF52 node |
+
+**Answers** `node`, `bootloader`, `softdevice`, `from`, `fits`, `protocol`, `note`. `bootloader` is the bootloader by the name it gives itself, or a fingerprint when it gives none; `softdevice` is read from the SoftDevice's own record. `from` is `maker` for the board's own bootloader file, `update` for one an update installed, `none` when the board boots without one. A board keeps them when its application changes. `protocol` is how it takes an update over the air, `legacy` (the Adafruit bootloader and its forks) or `secure` (Nordic's Secure DFU), and `bluetooth.update` refuses a package made for the other. `fits` is false when the pinned build is linked for another SoftDevice, which then boots on its own; `note` says so. Refused where the node is not running or is not an emulated nRF52 board.
+
+**Example**
+
+```json
+{"id":1,"method":"node.bootloader","params":{"node":"West Lomond"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.bootloader()`
+
+### `node.bootloader_restore`
+
+Put the maker's bootloader and SoftDevice back on the board.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the emulated nRF52 node |
+
+**Answers** `node`, `restored`. Restarts the node around deleting what an update installed beneath the application, as reflashing the board's factory image powered down does, so it comes back behind the maker's bootloader. What the firmware stored is kept. Refused where the node is not running or is not an emulated nRF52 board.
+
+**Example**
+
+```json
+{"id":1,"method":"node.bootloader_restore","params":{"node":"West Lomond"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.restore_bootloader()`
+
 ### `node.card`
 
 Report or change what is in one node's card slot: whether a card is fitted, which file it is, and whether to erase it.
@@ -688,6 +732,29 @@ Read the last frames that reached one node, one by one: when, from whom, the sig
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.heard()`
+
+### `node.linux`
+
+Give one node its own command line and wiring for its Linux build, or read which it starts with.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the node |
+| `linux` | object | optional | this node's own {args, env, spidev, gpiochip, dio1, busy, nss, reset}, in the shape firmware.update takes; null or false goes back to the build's. Absent only reads |
+
+**Answers** `node`, `build`, `build_linux`, `own`, `runs`. `build_linux` is the launch the node's build carries (null when the build is not a Linux program), `own` the node's own, and `runs` the one its next start uses: its own where it has one and its build is a Linux program. Kept with the node, so a saved fixture carries it. A change takes effect at the node's next start. Refused for a node whose build is not a Linux program, and where the four lines are not distinct or a path is missing.
+
+**Example** - a second program on the other chip select
+
+```json
+{"id":1,"method":"node.linux","params":{"linux":{"args":"-d {data} lora_nss={nss}","busy":20,"dio1":16,"gpiochip":"/dev/gpiochip0","nss":7,"reset":18,"spidev":"/dev/spidev0.1"},"node":"Hat B"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.linux(launch=)`
 
 ### `node.output`
 
@@ -1464,16 +1531,16 @@ List the running boards with Bluetooth to connect to, and the workbench's link t
 
 ### `bluetooth.update`
 
-Update an nRF52 board's MeshCore over Bluetooth, as a phone's DFU app does: tell it to start its update service, restart it into its bootloader, and send the image.
+Update an nRF52 board over Bluetooth, as a phone's DFU app does: restart it into its bootloader's update mode and send the package, application, bootloader or SoftDevice.
 
 **Takes**
 
 | parameter | type | | what |
 |---|---|---|---|
-| `node` | string | required, primary | the board to update; refused when absent, when the node is not running, when it is not an nRF52 board (an ESP32 board updates over Wi-Fi, from the web page start ota opens), when it booted without its bootloader (fetch it with resource.fetch, kind bootloader, then restart the node), when MeshBench has no bootloader for its board yet, or when it is already connected over Bluetooth or being updated |
-| `path` | string | required | the update package: the .zip MeshCore publishes beside each nRF52 build, holding manifest.json, the image and its init packet; refused when it is not one, or updates no application |
+| `node` | string | required, primary | the board to update; refused when absent, when the node is not running, when it is not an nRF52 board (an ESP32 board updates over Wi-Fi, from the web page start ota opens), when MeshBench has no bootloader for its board yet, when it booted without its bootloader (fetch it with resource.fetch, kind bootloader, then restart the node), when its bootloader speaks neither update protocol MeshBench does, or when it is already connected over Bluetooth or being updated |
+| `path` | string | required | the update package: a .zip holding manifest.json and, for each part, its image and init packet - an application, a bootloader, a SoftDevice, or a SoftDevice and bootloader together. Refused when it is not one, and when it is made for the other update protocol than the board's bootloader takes (node.bootloader says which: legacy for the Adafruit bootloader and its forks, secure for Nordic's Secure DFU) |
 
-**Answers** `node`, `state`, `why`, `address`, `paired`, `sent`, `total`. It answers as soon as the update is started, with `state` updating and `total` the image's size in bytes. The workbench types `start ota` on the board's console, connects to the update service the board then advertises, sends it into its bootloader, connects to that and sends the image; `bluetooth.state` follows `sent` as the bootloader confirms what it received. The bootloader checks the image against its init packet before it keeps it, and `state` ends updated as the bootloader starts the new build, or failed with the step the bootloader refused and why. The bootloader jumps to the new build rather than resetting the chip, so the board's USB console is quiet until `board.reset`; the board keeps the new build through resets and restarts until it is pinned to another or wiped. `bluetooth.disconnect` stops it; a board stopped part way keeps its old build, because the bootloader only marks the new one valid once all of it is checked.
+**Answers** `node`, `state`, `why`, `address`, `paired`, `sent`, `total`. It answers as soon as the update is started, with `state` updating and `total` the package's size in bytes. The workbench restarts the board into its bootloader's update mode the way an application asks to be, through the retained register the bootloader reads and a soft reset, so it works whatever the board is running; it then connects to the update service the bootloader advertises and sends each part, in the order the bootloader needs them, with `bluetooth.state` following `sent` as the bootloader confirms what it received. Either protocol is spoken: the legacy one adafruit-nrfutil's packages use, and Nordic's Secure DFU, whose bootloader checks the package's signature before it takes a byte of the image. A part that replaces the bootloader or SoftDevice is copied into place by the bootloader after a reset, which takes the emulated board a few minutes; the next part waits for it. `state` ends updated once the bootloader has the last part, or failed with the step the bootloader refused and why. The board keeps what was installed through resets and restarts: an application until it is pinned to another or wiped, a bootloader and SoftDevice until `node.bootloader_restore` puts the maker's back. `bluetooth.disconnect` stops it. A bootloader with one bank erases the application before it receives the new one, as on the board, so an update stopped part way leaves the board waiting in its bootloader for another.
 
 **Example** - update a RAK4631 repeater to another release over Bluetooth
 
@@ -2447,7 +2514,7 @@ Report everything known about one build: where it is, what it is, and what has b
 | `role` | string | optional | which role, when one label carries more than one |
 | `board` | string | optional | which board; absent means a build for this machine |
 
-**Answers** `role`, `version`, `board`, `native`, `on_disk`, `path`, `settings_path`, `bytes`, `modified`, `in_use`, `kind`, `bootable`, `flash_mb`, `coproc_at_reset`, `card_required`, `dialect`, `notes`. Answered from the library, so a published build nobody has fetched is described too: `on_disk` is then false and `path` and `bytes` are empty. `in_use` counts the nodes pinned to it, `kind`, `bootable` and `flash_mb` are read from a board image and say nothing about a native build, `settings_path` is where its settings would be written whether any exist or not, and `modified` is absent for a build not on this machine. A label naming more than one build is refused rather than guessed at.
+**Answers** `role`, `version`, `board`, `native`, `on_disk`, `path`, `settings_path`, `bytes`, `modified`, `in_use`, `kind`, `bootable`, `flash_mb`, `coproc_at_reset`, `card_required`, `dialect`, `notes`, `linux`, `linux_presets`, `linux_placeholders`, `linux_runs_in`. Answered from the library, so a published build nobody has fetched is described too: `on_disk` is then false and `path` and `bytes` are empty. `in_use` counts the nodes pinned to it, `kind`, `bootable` and `flash_mb` are read from a board image and say nothing about a native build, `settings_path` is where its settings would be written whether any exist or not, and `modified` is absent for a build not on this machine. A label naming more than one build is refused rather than guessed at. For a build for this machine, `linux` is how it is started as a program for a Linux board (null when it is a MeshBench native build), `linux_presets` the starting points offered for one, `linux_placeholders` what its command line may name, and `linux_runs_in` where such a program runs here: `this computer` on Linux, `a Linux VM` on Windows and macOS, which start it in a small virtual machine fetched under Setup.
 
 **Example** - find out where a build lives and what is running it
 
@@ -2513,6 +2580,7 @@ Put somebody's own build into the library, which is how a change is tested again
 | `label` | string | optional | what the library will know it by and what a node pins; absent, it is stamped with a timestamp so a second import does not replace the first in place |
 | `version` | string | optional | an older name for `label`, read only when `label` is absent, because scripts written against it are already out in the world |
 | `dialect` | string | optional | the console vocabulary the image speaks: meshcore, absent included, for MeshCore's own; none for a firmware with no console; or the name of another. A node running a build that is not MeshCore's is not sent provisioning, which it would refuse line by line |
+| `source` | string | optional | the file the build came from, where path is a copy made of it (an Intel HEX or ELF image stored as a UF2); absent, it is path. Recorded with the build, and what firmware.watch watches |
 
 **Answers** `version`, `role`, `board`, `path`, `bytes`. `version` is the label the build was stored under, which is the timestamp when none was given and is what `firmware.set` then has to be handed.
 
@@ -2525,6 +2593,54 @@ Put somebody's own build into the library, which is how a change is tested again
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `wb.firmware.import_(path, role, board=None, label="")`
+
+### `firmware.import_many`
+
+Import several of somebody's own builds at once, each checked as firmware.inspect checks it, and optionally pin each to the nodes it fits.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `items` | array | required, primary | the files, each an object with its path and, optionally, the board, role and label to import it as; what is left out is what firmware.inspect would answer |
+| `pin` | bool | optional | pin each imported build to the nodes on the bench it fits: the nodes on its board running its application, or for a build for this machine the nodes not emulated |
+| `apply` | bool | optional | with pin, restart running nodes on the new build now rather than at their next start |
+| `watch` | bool | optional | watch each imported build's file and take it again when it changes, restarting the nodes running it, as firmware.watch does |
+
+**Answers** `imported`, `refused`, `rows`. Each row has the `file`, the `version` it was stored under (absent where it was refused), the `board` and `role`, `why` it was refused, and the nodes it was `pinned` to. A file that will not run as chosen is refused with the same reason firmware.inspect gives, and the others are imported regardless. Intel HEX and ARM ELF images are stored as the UF2 an nRF52 board starts from.
+
+**Example** - import a build and put the XIAO repeaters on it
+
+```json
+{"id":1,"method":"firmware.import_many","params":{"items":[{"board":"Seeed_XIAO_nRF52840","path":"/home/you/builds/xiao_repeater.hex","role":"simple_repeater"}],"pin":true}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.import_many(items, pin=False, apply=False)`
+
+### `firmware.inspect`
+
+Say what each of some firmware files is, what it would be imported as, whether it runs there, and which nodes on the bench it fits, without importing anything.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `paths` | array | optional, primary | files or folders; a folder is read for the build files in it, five levels down, at most 200 |
+| `items` | array | optional | files with a choice made for them, each an object with its path and, optionally, the board, role and label to judge it as, and skip: true for one left out of the import, which claims no node |
+
+**Answers** `rows`, `count`. Each row has the `path` and `file`; `facts`, read from the file's bytes (its `format`: uf2, bin, hex, elf, zip, exe or unknown, the `chip` it is built for, its `base` address and `image` size in flash, whether it is a `host` program and for which `os`, whether an ESP32 image carries its `partitions`, what an update `package` carries, and `what`, one line); the `board` it would go on, guessed from its name, the bench and the chip when not chosen, and every board in `boards` it starts on; the `role` and `label`; `runs`, and `why` not; and the `nodes` it fits. A node runs one build, so where two files fit the same node the first in the list has it, and the later one names it under `taken`, with the file that has it. Refused only where no path is given or no build file is found.
+
+**Example** - see what a build folder holds before importing it
+
+```json
+{"id":1,"method":"firmware.inspect","params":{"paths":["/home/you/MeshCore/.pio/build"]}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.inspect(*paths)`
 
 ### `firmware.installed`
 
@@ -2610,6 +2726,30 @@ Take the catalogue's answer when it lands and rebuild the library on it, because
 **Answers** `published`, `builds`. Handed the fetch's own list, not named parameters, and anything else is refused. `published` is how many builds the catalogue offered and `builds` how many rows the library holds once they are merged with what is on disk.
 
 **Client** none: the catalogue fetch landing its answer; wb.firmware.scan() asks for one
+
+### `firmware.reload`
+
+Take a build again from the file it was imported from, now, and restart every running node on it.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `version` | string | required, primary | the build's version or label |
+| `role` | string | optional | its role, where two builds share the label |
+| `board` | string | optional | its board, where two builds share the label |
+
+**Answers** `version`, `board`, `source`, `restarted`. `restarted` names the running nodes restarted on the new build; a node that is stopped takes it when it next starts. The board keeps what its firmware stored, as a board reflashed keeps its storage. The new file is judged as firmware.inspect judges it, and refused, leaving the build as it was, where it no longer runs on the build's board or on this computer. Refused for a build not imported from a file.
+
+**Example** - put the bench on the build just made
+
+```json
+{"id":1,"method":"firmware.reload","params":{"board":"Xiao_nrf52","version":"my-fix"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.reload(version, board=None)`
 
 ### `firmware.rescan`
 
@@ -2848,9 +2988,11 @@ Rename a build, move it to another board or role, or change how it is run.
 | `card_required` | bool | optional | this firmware will not get far without storage in the board's slot, so every node running it is given a card whatever it would otherwise have had |
 | `coproc_at_reset` | bool | optional | start this build's coprocessors enabled, which the part does not do - for a firmware that traps inside its own exception vector and cannot be seen past |
 | `dialect` | string | optional | the console vocabulary the build speaks: meshcore for MeshCore's own, none for no console, or another name; absent leaves it alone. Anything but meshcore means nodes running this build are not provisioned, and an experiment arm that pins settings onto one is refused |
+| `linux` | object | optional | run this build for this machine as an unmodified program for a Linux board with an SX1262, under virtual-sx1262's preload library: {args, env, spidev, gpiochip, dio1, busy, nss, reset}. args is its command line, with {data}, {freq_mhz}, {sf}, {bw_khz}, {cr}, {spidev}, {gpiochip}, {dio1}, {busy}, {nss} and {reset} filled in per node; env is extra KEY=value lines. null or false makes it a MeshBench native build again; refused on a board image, and where the four lines are not distinct or a path is missing. Linux computers only for now |
 | `notes` | string | optional | what the next person should know about this build |
+| `symbols` | string | optional | the ELF the image was built from, whose defmt format strings let the node's console show its binary log as the lines its author wrote; empty clears it. Refused for a file that is not an ELF |
 
-**Answers** `role`, `version`, `board`, `path`, `renamed`, `repinned`, `settings`. The build's identity after the change comes back, with `renamed` saying whether the file actually moved and `repinned` how many nodes were pointed at the new name, which happens on their behalf so none is left naming a build nothing answers to. `settings` holds `coproc_at_reset`, `card_required` and `notes` as they now stand. Refused for a build not on this machine, and refused while a node is running it.
+**Answers** `role`, `version`, `board`, `path`, `renamed`, `repinned`, `settings`. The build's identity after the change comes back, with `renamed` saying whether the file actually moved and `repinned` how many nodes were pointed at the new name, which happens on their behalf so none is left naming a build nothing answers to. `settings` holds `coproc_at_reset`, `card_required`, `dialect`, `notes` and `linux` as they now stand. Refused for a build not on this machine, and refused while a node is running it.
 
 **Example** - record what the next person should know about a build
 
@@ -2860,7 +3002,50 @@ Rename a build, move it to another board or role, or change how it is run.
 
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
-**Client** `wb.firmware.update(build, label=|new_role=|coproc_at_reset=|notes=)`
+**Client** `wb.firmware.update(build, label=|new_role=|coproc_at_reset=|notes=|linux=)`
+
+### `firmware.watch`
+
+Take a build again whenever the file it was imported from changes, and restart the nodes running it, so a firmware being built is on the bench as soon as its build finishes.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `version` | string | required, primary | the build's version or label |
+| `role` | string | optional | its role, where two builds share the label |
+| `board` | string | optional | its board, where two builds share the label; empty for a build for this machine |
+| `on` | bool | optional | false stops watching; absent or true starts |
+
+**Answers** `version`, `board`, `source`, `watching`. The file is looked at every two seconds. A change is taken once the file has stayed the same for one look, so a build being written is not taken half way, and only when its contents differ, so a build that touched its output without changing it restarts nothing. A change made while the workbench was closed is taken when it next opens. Refused for a build not imported from a file on this computer, and for one whose file has gone.
+
+**Example** - keep the bench on the build PlatformIO is writing
+
+```json
+{"id":1,"method":"firmware.watch","params":{"board":"Xiao_nrf52","role":"simple_repeater","version":"my-fix"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.watch(version, board=None, on=True)`
+
+### `firmware.watching`
+
+List the builds being watched, and the files they are taken from.
+
+**Takes** nothing.
+
+**Answers** `builds`, `count`. Each build has its `version`, `role`, `board`, the `source` file, and `source_sum`, the SHA-256 of that file as it was last taken.
+
+**Example** - see which builds reload themselves
+
+```json
+{"id":1,"method":"firmware.watching","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.watching()`
 
 ### `firmware.window`
 

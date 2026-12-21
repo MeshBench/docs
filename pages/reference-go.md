@@ -36,7 +36,7 @@ Every exported type in the Go client, its methods, and the shape of each call - 
 
 **Errors** · [ProtocolMismatch](#protocolmismatch) · [Refused](#refused) · [Timeout](#timeout) · [VersionMismatch](#versionmismatch)
 
-**Values** · [Aimed](#aimed) · [Antenna](#antenna) · [AntennaChange](#antennachange) · [Assertion](#assertion) · [BluetoothConnection](#bluetoothconnection) · [Build](#build) · [BuildChange](#buildchange) · [BuildDetails](#builddetails) · [BuildID](#buildid) · [CardChange](#cardchange) · [CardSlot](#cardslot) · [Check](#check) · [Checkpoint](#checkpoint) · [Choice](#choice) · [Describe](#describe) · [Event](#event) · [FirmwareState](#firmwarestate) · [Ground](#ground) · [Hello](#hello) · [ImportPreview](#importpreview) · [JobInfo](#jobinfo) · [Journal](#journal) · [JournalEntry](#journalentry) · [Match](#match) · [NameMatch](#namematch) · [Neighbour](#neighbour) · [NodeInfo](#nodeinfo) · [NodeStat](#nodestat) · [Notification](#notification) · [Placement](#placement) · [Provenance](#provenance) · [Report](#report) · [Restored](#restored) · [RoleNeed](#roleneed) · [Screen](#screen) · [Send](#send) · [Session](#session) · [Shot](#shot) · [SimState](#simstate) · [Subscription](#subscription) · [WiFi](#wifi)
+**Values** · [Aimed](#aimed) · [Antenna](#antenna) · [AntennaChange](#antennachange) · [Assertion](#assertion) · [BluetoothConnection](#bluetoothconnection) · [Bootloader](#bootloader) · [Build](#build) · [BuildChange](#buildchange) · [BuildDetails](#builddetails) · [BuildID](#buildid) · [CardChange](#cardchange) · [CardSlot](#cardslot) · [Check](#check) · [Checkpoint](#checkpoint) · [Choice](#choice) · [Describe](#describe) · [Event](#event) · [FileRow](#filerow) · [FirmwareState](#firmwarestate) · [Ground](#ground) · [Hello](#hello) · [ImportItem](#importitem) · [ImportPreview](#importpreview) · [Imported](#imported) · [JobInfo](#jobinfo) · [Journal](#journal) · [JournalEntry](#journalentry) · [Match](#match) · [NameMatch](#namematch) · [Neighbour](#neighbour) · [NodeInfo](#nodeinfo) · [NodeStat](#nodestat) · [Notification](#notification) · [Placement](#placement) · [Provenance](#provenance) · [Report](#report) · [Restored](#restored) · [RoleNeed](#roleneed) · [Screen](#screen) · [Send](#send) · [Session](#session) · [Shot](#shot) · [SimState](#simstate) · [Subscription](#subscription) · [Watched](#watched) · [WiFi](#wifi)
 
 **Options and functions** · [Option](#option) · [CodeOf](#codeof)
 
@@ -376,6 +376,10 @@ ApplyFix makes the fix this crashed board's row names under crash, and starts it
 
 One is known: a build that uses the floating point unit before its scheduler starts has the unit turned on at reset, a setting kept with the build. Refused for a node with no fix named.
 
+### `(n Node) Bootloader(ctx context.Context) (Bootloader, error)`
+
+Bootloader says which bootloader and SoftDevice the board holds, and where they came from. A board keeps them when its application changes.
+
 ### `(n Node) Build(ctx context.Context) (Build, bool, error)`
 
 SetFirmware changes what it runs.
@@ -416,6 +420,10 @@ Inject originates a packet without firmware.
 
 It exercises the radio model and the channel; what it does not exercise is relaying, which is a firmware behaviour and needs a firmware.
 
+### `(n Node) Linux(ctx context.Context, launch any) (map[string]any, error)`
+
+Linux reads, or with launch sets, this node's own command line and wiring for a build that is a program for a Linux board. A nil launch reads; pass false to go back to the build's. The answer carries build_linux, own and runs, the one its next start uses.
+
 ### `(n Node) Move(ctx context.Context, lat, lon float64) error`
 
 Move puts it somewhere else. The physics moves with it: cached losses for this node are forgotten.
@@ -447,6 +455,10 @@ Provisioning is what this node is told at boot, in the console's own words.
 ### `(n Node) Radio(ctx context.Context) (map[string]any, error)`
 
 Radio is what this node's radio is set to - the same thing the workbench shows under Radio: the frequency, spreading factor, bandwidth and the rest the model assumes, and, for a node that is running, what it reports back and where the two differ. The shape is left open because a repeater and a companion answer it differently, and both are worth having whole.
+
+### `(n Node) RestoreBootloader(ctx context.Context) error`
+
+RestoreBootloader restarts the node with the maker's bootloader and SoftDevice back, as reflashing the factory image does. What the firmware stored is kept.
 
 ### `(n Node) Running(ctx context.Context) (bool, error)`
 
@@ -646,6 +658,14 @@ Import takes a build from a path - the one way a locally built image gets into t
 
 label is what the library will know it by and what a node pins. Left empty it is a timestamp, so importing twice gives two builds rather than one that quietly replaced the other - which matters the moment you want to put the new one on a node and delete the old.
 
+### `(f Firmware) ImportMany(ctx context.Context, items []ImportItem, pin, apply bool) ([]Imported, error)`
+
+ImportMany imports several builds at once. pin puts each on the nodes it fits, and apply restarts the running ones on it now.
+
+### `(f Firmware) Inspect(ctx context.Context, paths ...string) ([]FileRow, error)`
+
+Inspect says what each file or folder of builds is, importing nothing: the dry run behind ImportMany.
+
 ### `(f Firmware) KeepBlank(ctx context.Context, role, version string) (map[string]any, error)`
 
 KeepBlank powers the blank board off and puts what was flashed onto it in the library. Empty role and version are read from the image and dated.
@@ -661,6 +681,10 @@ Needed is the roles this scenario has nodes for and no build pinned to, with wha
 ### `(f Firmware) OnDisk(ctx context.Context) ([]Build, error)`
 
 OnDisk is only the ones this machine actually holds, which is the only thing that decides what a node can run. A build that failed to download and one in daily use look identical from anywhere else.
+
+### `(f Firmware) Reload(ctx context.Context, version string, board Board) ([]string, error)`
+
+Reload takes a build again from its file now, and answers the running nodes it restarted.
 
 ### `(f Firmware) RemoveSource(ctx context.Context, id string) error`
 
@@ -713,6 +737,14 @@ Generous by default where a caller passes nothing: real firmware on a large netw
 Nodes here is the nodes that run firmware, which is not every node: an SDR observer and an emitter never boot one. It used to be every node, so a fixture holding either reported "56 of 58" until the timeout with no way to see which two.
 
 Which is why this names the stragglers rather than counting them. Ten minutes of "56 of 58" tells you nothing; two node names tell you whether a build is missing or a board is wedged.
+
+### `(f Firmware) Watch(ctx context.Context, version string, board Board, on bool) error`
+
+Watch takes a build again whenever the file it was imported from changes, and restarts the nodes running it; on false stops.
+
+### `(f Firmware) Watching(ctx context.Context) ([]Watched, error)`
+
+Watching lists the builds being watched.
 
 ### `(f Firmware) Window(ctx context.Context, id BuildID) error`
 
@@ -1255,6 +1287,26 @@ Sent  int `json:"sent"`
 Total int `json:"total"`
 ```
 
+### Bootloader
+
+Bootloader is what an emulated nRF52 board holds beneath its application.
+
+```go
+Node       string `json:"node"`
+Bootloader string `json:"bootloader"`
+SoftDevice string `json:"softdevice"`
+// From is "maker", "update" (an update installed it) or "none".
+From string `json:"from"`
+// Fits is false when the pinned build needs another SoftDevice and so
+// boots on its own.
+Fits bool `json:"fits"`
+// Protocol is the update protocol the bootloader takes over the air:
+// "legacy" (adafruit-nrfutil's packages), "secure" (Nordic Secure DFU)
+// or empty when the image says neither.
+Protocol string `json:"protocol"`
+Note     string `json:"note"`
+```
+
 ### Build
 
 Build is one firmware image, as the library sees it. Snapshot.
@@ -1306,6 +1358,10 @@ CardRequired  *bool
 // provisioning.
 Dialect *string
 Notes   *string
+// Linux starts a build for this machine as a program for a Linux board:
+// a map of args, env, spidev, gpiochip, dio1, busy, nss and reset, or
+// false to make it a MeshBench native build again. Nil leaves it alone.
+Linux any
 ```
 
 ### BuildDetails
@@ -1470,6 +1526,23 @@ Detail string   `json:"detail"`
 Class  Class    `json:"class"`
 ```
 
+### FileRow
+
+FileRow is one file as Inspect reads it: what it is, what it would be imported as, whether it runs there and why not, and the nodes it fits.
+
+```go
+Path   string         `json:"path"`
+File   string         `json:"file"`
+Facts  map[string]any `json:"facts"`
+Board  string         `json:"board"`
+Boards []string       `json:"boards"`
+Role   string         `json:"role"`
+Label  string         `json:"label"`
+Runs   bool           `json:"runs"`
+Why    string         `json:"why"`
+Nodes  []string       `json:"nodes"`
+```
+
 ### FirmwareState
 
 FirmwareState is how far a start has got. Snapshot.
@@ -1527,6 +1600,17 @@ Project string `json:"project"`
 Nodes   int    `json:"nodes"`
 ```
 
+### ImportItem
+
+ImportItem is one file for ImportMany; what is left empty is answered as Inspect answers it.
+
+```go
+Path  string `json:"path"`
+Board string `json:"board,omitempty"`
+Role  string `json:"role,omitempty"`
+Label string `json:"label,omitempty"`
+```
+
 ### ImportPreview
 
 ImportPreview is what a fetch found, before anything has been changed.
@@ -1541,6 +1625,19 @@ Uncertain         int `json:"uncertain"`
 ```
 
 - `(p ImportPreview) String() string`
+
+### Imported
+
+Imported is one file's outcome from ImportMany.
+
+```go
+File    string   `json:"file"`
+Version string   `json:"version"`
+Board   string   `json:"board"`
+Role    string   `json:"role"`
+Why     string   `json:"why"`
+Pinned  []string `json:"pinned"`
+```
 
 ### JobInfo
 
@@ -1845,6 +1942,18 @@ NotReproducibleWhy string `json:"not_reproducible_why"`
 ### Subscription
 
 Subscription is a live stream of notifications, on a connection of its own so it never interleaves with this workbench's request/response calls.
+
+### Watched
+
+Watched is a build being watched and the file it is taken from.
+
+```go
+Version   string `json:"version"`
+Role      string `json:"role"`
+Board     string `json:"board"`
+Source    string `json:"source"`
+SourceSum string `json:"source_sum"`
+```
 
 ### WiFi
 
