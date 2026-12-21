@@ -83,6 +83,94 @@ window: turn off *takes MeshCore's console commands*, or pass `dialect` to
 lines, which they would refuse one by one; see
 [running real firmware](firmware-integration.html#firmware-that-is-not-meshcore).
 
+### Browsing for your own builds
+
+**System > Firmware > Builds** has **Browse…**, for one file or several, and
+**Browse a folder…**, which reads every build under a folder five levels down,
+such as a PlatformIO `.pio/build`. Nothing is imported yet: each file is read
+first, from its bytes rather than its name, and shown as a row.
+
+![Browse a folder: each file read, its board and application, whether it runs, and the nodes it fits](images/firmware-import-table.png)
+
+1. Press **Browse…** or **Browse a folder…** and choose the files.
+2. Read each row. Under the file's name is what it is: a UF2 and the address
+   it starts at, which says the SoftDevice beneath it; a whole ESP32 flash
+   image and its chip; an Intel HEX or ELF image; an update package; or a
+   program for a computer. A file that will not run says why, in red.
+3. Check the **Board** and **Application**. Both are read from the file's name
+   where it follows MeshCore's naming, otherwise the board is the one most of
+   the bench's nodes of that chip are, and the application the one they all
+   run. Change either, and the row is judged again.
+4. **Nodes it fits** lists the bench's nodes on that board running that
+   application. A node runs one build, so where two files fit it, the first in
+   the table has it, and the later row says so.
+5. Untick any file to leave out, then press **Import**. **Pin to matching
+   nodes** pins each build to the nodes it fits, and **Restart them now**
+   restarts the running ones on it rather than at their next start.
+
+Intel HEX and ARM ELF images are stored as the UF2 an nRF52 board starts from,
+so they boot exactly as a published build does.
+
+:::ways
+::gui
+**System > Firmware > Builds**: **Browse…** and **Browse a folder…**.
+::socket
+```json
+{"id":1,"method":"firmware.inspect","params":{"paths":["/home/me/MeshCore/.pio/build"]}}
+{"id":2,"method":"firmware.import_many","params":{"items":[{"path":"/home/me/builds/xiao.hex","board":"Xiao_nrf52","role":"simple_repeater","label":"my-fix"}],"pin":true}}
+```
+::python
+```python
+rows = wb.firmware.inspect("/home/me/MeshCore/.pio/build")
+wb.firmware.import_many([{"path": r["path"]} for r in rows if r["runs"]], pin=True)
+```
+:::
+
+**What it refuses, and why:**
+
+- `an update package, which a running board takes over Bluetooth (Update over
+  Bluetooth) rather than a build to start from` for a DFU `.zip`.
+- `the application on its own, with no partition table: the release publishes
+  the whole flash beside it, named -merged.bin or .factory.bin` for an ESP32
+  application `.bin`.
+- `built for nRF52840, and this is an ESP32-S3 board`, and the same for any
+  other mismatch of chip and board.
+- `starts at 0x..., which is neither the start of flash nor above a SoftDevice
+  MeshBench has` for an nRF52 image linked elsewhere.
+- `a program for Windows, and this computer runs Linux`, or `built for arm64,
+  and this computer is x86-64`, for a program for another computer.
+- `choose the application it is: repeater, companion, room server or sensor`
+  where neither the name nor the bench says.
+
+### Auto-reload on change
+
+A build imported from a file can follow that file. Tick **Auto-reload on
+change** in the import table, or in the build's own details, and whenever the
+file changes the build is imported again and every running node on it
+restarts, so a build that has just finished compiling is on the bench without
+another step. **Reload now** does the same at once.
+
+![A build's details: where it came from, Auto-reload on change and Reload now](images/firmware-build-reload.png)
+
+The file is looked at every two seconds. A change is taken once the file has
+stayed the same for one look, so a build still being written is not taken, and
+only when its contents differ, so a build tool that rewrites an identical file
+restarts nothing. A change made while MeshBench was closed is taken when it
+next opens. The board keeps what its firmware stored, as a real board does when
+it is reflashed. A new file that no longer runs on the build's board is
+refused, and the build stays as it was.
+
+:::ways
+::gui
+The build's details in **System > Firmware > Builds**: **Auto-reload on
+change**, **Reload now**.
+::socket
+```json
+{"id":1,"method":"firmware.watch","params":{"version":"my-fix","board":"Xiao_nrf52"}}
+{"id":2,"method":"firmware.reload","params":{"version":"my-fix","board":"Xiao_nrf52"}}
+```
+:::
+
 ## Flashing a blank board
 
 **System > Firmware > Blank board** puts a board on the mesh as it comes out of
