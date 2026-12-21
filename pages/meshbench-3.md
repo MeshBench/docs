@@ -369,6 +369,23 @@ answers it along with the presets. What it refuses:
 | a build for a Linux board runs only on a Linux computer for now | this computer is Windows or macOS |
 | a Linux build needs libmeshbench-preload.so, which comes with the chip model; fetch it under Setup | the chip model on this computer predates the library |
 
+#### One node wired differently
+
+![A node's Device tab, Own wiring ticked: its own SPI device and radio lines](images/v3-node-linux.png)
+
+Two of one program on different radio hats need different SPI devices and
+lines. A node running a Linux build has a **Linux wiring** section in its
+Device tab (and the same control under Runs on, on the Breadboard):
+
+1. Tick **Own wiring**. The fields start from the build's.
+2. Change what differs for this node and press **Save**. It takes effect at
+   the node's next start, and a saved bench keeps it.
+
+Untick it to go back to the build's. The verb is `node.linux`, which also
+answers which of the two the node starts with. It refuses *… is not a Linux
+program: tick Linux program in that build's details first* for a node whose
+build is an ordinary one.
+
 MeshCore's Linux port reads a typed line's carriage return and line feed as two
 lines, so its console answers each command and then *Unknown command* once.
 
