@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 311 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 320 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -80,15 +80,15 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
 
-**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.choices`](#firmware-choices) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.import`](#firmware-import) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
+**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.build_ref`](#firmware-build-ref) · [`firmware.build_result`](#firmware-build-result) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.built_record`](#firmware-built-record) · [`firmware.choices`](#firmware-choices) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.import`](#firmware-import) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
 
 **Console and fleet** - [`console.cli`](#console-cli) · [`console.read`](#console-read) · [`console.type`](#console-type) · [`fleet.replies`](#fleet-replies) · [`fleet.send`](#fleet-send)
 
-**Companion** - [`companion.add_channel`](#companion-add-channel) · [`companion.advert`](#companion-advert) · [`companion.cli`](#companion-cli) · [`companion.configure`](#companion-configure) · [`companion.connect`](#companion-connect) · [`companion.disconnect`](#companion-disconnect) · [`companion.dm`](#companion-dm) · [`companion.raw`](#companion-raw) · [`companion.read`](#companion-read) · [`companion.refresh`](#companion-refresh) · [`companion.scope`](#companion-scope) · [`companion.send`](#companion-send) · [`companion.state`](#companion-state)
+**Companion** - [`companion.add_channel`](#companion-add-channel) · [`companion.advert`](#companion-advert) · [`companion.cli`](#companion-cli) · [`companion.configure`](#companion-configure) · [`companion.connect`](#companion-connect) · [`companion.disconnect`](#companion-disconnect) · [`companion.dm`](#companion-dm) · [`companion.raw`](#companion-raw) · [`companion.raw_reply`](#companion-raw-reply) · [`companion.read`](#companion-read) · [`companion.reconnect`](#companion-reconnect) · [`companion.refresh`](#companion-refresh) · [`companion.scope`](#companion-scope) · [`companion.send`](#companion-send) · [`companion.state`](#companion-state)
 
 **Serving to real clients** - [`bench.drop`](#bench-drop) · [`bench.refresh`](#bench-refresh) · [`bench.serve`](#bench-serve) · [`bench.stray`](#bench-stray) · [`radio.deliver`](#radio-deliver) · [`radio.preset`](#radio-preset) · [`sdr.serve`](#sdr-serve) · [`sdr.stop`](#sdr-stop) · [`usb.blank`](#usb-blank) · [`usb.blank.boards`](#usb-blank-boards) · [`usb.blank.finish`](#usb-blank-finish) · [`usb.blank.reset`](#usb-blank-reset) · [`usb.blank.state`](#usb-blank-state) · [`usb.plug`](#usb-plug) · [`usb.plugged`](#usb-plugged) · [`usb.state`](#usb-state)
 
-**Events, packets and capture** - [`capture.file`](#capture-file) · [`capture.stop`](#capture-stop) · [`capture.wireshark`](#capture-wireshark) · [`events.dump`](#events-dump) · [`events.recent`](#events-recent) · [`packet.close`](#packet-close) · [`packet.open`](#packet-open) · [`waterfall.capture`](#waterfall-capture)
+**Events, packets and capture** - [`capture.file`](#capture-file) · [`capture.stop`](#capture-stop) · [`capture.wireshark`](#capture-wireshark) · [`events.dump`](#events-dump) · [`events.recent`](#events-recent) · [`packet.close`](#packet-close) · [`packet.journey`](#packet-journey) · [`packet.open`](#packet-open) · [`waterfall.capture`](#waterfall-capture)
 
 **Links, budgets and profiles** - [`budget.for_selection`](#budget-for-selection) · [`link.pair`](#link-pair) · [`link.pair_set`](#link-pair-set) · [`link.pin`](#link-pin) · [`link.profile`](#link-profile) · [`link.profile_set`](#link-profile-set) · [`link.result`](#link-result) · [`link.unpin`](#link-unpin) · [`links.recompute`](#links-recompute) · [`links.set`](#links-set) · [`study.margin`](#study-margin)
 
@@ -102,7 +102,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **The radio model** - [`environ.failed`](#environ-failed) · [`environ.fetch`](#environ-fetch) · [`environ.fetched`](#environ-fetched) · [`environ.list`](#environ-list) · [`rf.environment`](#rf-environment) · [`rf.excess_loss`](#rf-excess-loss) · [`rf.mode`](#rf-mode) · [`rf.realism`](#rf-realism) · [`rf.toggle`](#rf-toggle)
 
-**Provisioning, schedule and assertions** - [`assert.add`](#assert-add) · [`assert.check`](#assert-check) · [`provisioning.apply`](#provisioning-apply) · [`provisioning.get`](#provisioning-get) · [`provisioning.set`](#provisioning-set) · [`run.needs`](#run-needs) · [`run.save`](#run-save) · [`schedule.add`](#schedule-add) · [`schedule.clear`](#schedule-clear)
+**Provisioning, schedule and assertions** - [`assert.add`](#assert-add) · [`assert.check`](#assert-check) · [`provisioning.apply`](#provisioning-apply) · [`provisioning.get`](#provisioning-get) · [`provisioning.set`](#provisioning-set) · [`run.needs`](#run-needs) · [`run.save`](#run-save) · [`schedule.add`](#schedule-add) · [`schedule.clear`](#schedule-clear) · [`test.clear`](#test-clear) · [`test.record`](#test-record) · [`test.results`](#test-results)
 
 **Machine resources** - [`gpu.set`](#gpu-set) · [`gpu.state`](#gpu-state) · [`job.cancel`](#job-cancel) · [`job.done`](#job-done) · [`job.list`](#job-list) · [`job.progress`](#job-progress) · [`resource.fetch`](#resource-fetch) · [`resource.fetched`](#resource-fetched) · [`resource.licence`](#resource-licence) · [`resource.licence.hide`](#resource-licence-hide) · [`resource.list`](#resource-list) · [`resource.remove`](#resource-remove) · [`setup.check`](#setup-check) · [`terrain.allow`](#terrain-allow) · [`terrain.cache`](#terrain-cache) · [`terrain.cache_dir`](#terrain-cache-dir) · [`terrain.cache_moved`](#terrain-cache-moved) · [`terrain.ground`](#terrain-ground) · [`terrain.prefetch`](#terrain-prefetch) · [`terrain.shade`](#terrain-shade) · [`terrain.shade_failed`](#terrain-shade-failed) · [`terrain.shade_set`](#terrain-shade-set) · [`update.allow`](#update-allow) · [`update.channel`](#update-channel) · [`update.check`](#update-check) · [`update.checked`](#update-checked) · [`update.download`](#update-download) · [`update.notes`](#update-notes) · [`update.reveal`](#update-reveal) · [`update.staged`](#update-staged) · [`update.status`](#update-status)
 
@@ -1385,7 +1385,7 @@ Recompute every node's counters now rather than at the next tick, and answer wit
 
 **Takes** nothing.
 
-**Answers** `nodes`, `stats`. `nodes` is how many rows there are and `stats` is the rows. Each row carries `airtime_ms`, cumulative over the run, and `duty_cycle_pct` over the run's whole length, the same numbers as the Scores panel; a node the engine has no score for has neither. An emulated board that reports its own clock carries `firmware_clock`, `{lockstep, ratio, behind}`: `ratio` is how fast the firmware's clock has run against the engine's, and `behind` marks a board running free far enough behind that its timers no longer mean what the firmware meant; a board that does not report it has none. A session with no engine built has no counters to report and answers with none, which is not a failure.
+**Answers** `nodes`, `stats`. `nodes` is how many rows there are and `stats` is the rows. Each row carries `airtime_ms`, cumulative over the run, and `duty_cycle_pct` over the run's whole length, the same numbers as the Scores panel; a node the engine has no score for has neither. An emulated board that reports its own clock carries `firmware_clock`, `{lockstep, ratio, behind}`: `ratio` is how fast the firmware's clock has run against the engine's, and `behind` marks a board running free far enough behind that its timers no longer mean what the firmware meant; a board that does not report it has none. A row carries `unsaved`, the region lines typed at that node and not yet saved with `region save`, and `lost`, those a restart has since thrown away; `running_firmware` names the build its process is still running where a different one has been pinned. Each is absent where there is nothing to say. A session with no engine built has no counters to report and answers with none, which is not a failure.
 
 **Example** - read every node's state and counters
 
@@ -1602,7 +1602,7 @@ The boards a node can run on under emulation, each with what it shows, what can 
 
 **Takes** nothing.
 
-**Answers** `boards`, `mppt_efficiency`. Each board names its `screen` and `lamps`, its `buttons` with their `button_pins` for board.press, and `power_measured`: true where the emulator reports the processor's work, so node.power answers from the hardware. `supply` is absent where the board's documentation has not been read for it; where present it says how many `slots` its holders take, whether they are `parallel`, and whether a panel wires to it directly (`solar`, up to `solar_max_v`). `charge_efficiency` is its own charger's, and `mppt_efficiency` what an added MPPT controller manages instead. Each board's wiring says how it is put together, where its profile records it: the USB chip a host meets and its ids, how DTR and RTS reach the reset, where the firmware's Serial goes, the radio's SPI bus and pins, the PSRAM, and which emulator runs it.
+**Answers** `boards`, `mppt_efficiency`. Each board names its `screen` and `lamps`, its `buttons` with their `button_pins` for board.press, and `power_measured`: true where the emulator reports the processor's work, so node.power answers from the hardware. `supply` is absent where the board's documentation has not been read for it; where present it says how many `slots` its holders take, whether they are `parallel`, and whether a panel wires to it directly (`solar`, up to `solar_max_v`). `charge_efficiency` is its own charger's, and `mppt_efficiency` what an added MPPT controller manages instead. Each board's wiring says how it is put together, where its profile records it: the USB chip a host meets and its ids, how DTR and RTS reach the reset, where the firmware's Serial goes, the radio's SPI bus and pins, the PSRAM, and which emulator runs it. `missing_tools` lists the emulator tools the board needs that this machine has not got (resource.fetch with kind toolchain gets them), empty when it can run here now.
 
 **Example** - list the boards to choose from
 
@@ -2272,7 +2272,7 @@ Compile a MeshCore checkout and put what comes out in the library, so one script
 | `role` | string | optional | build only this role; absent builds both `simple_repeater` and `companion_radio` from the one tree |
 | `label` | string | optional | what to call the result in the library and what a node then pins; absent names it after the checkout's git ref |
 
-**Answers** `building`, `source`, `job`. It answers as soon as the build has started, because a role takes a minute or two. Watch the job named in `job`; what came out lands in the library on its own, and a failure reaches the status line with the role and the reason rather than being returned here. The toolchain's own output is discarded.
+**Answers** `building`, `source`, `job`. It answers as soon as the build has started, because a role takes a minute or two. Watch the job named in `job`; what came out lands in the library on its own, and a failure reaches the status line with the role and the reason rather than being returned here. The toolchain's output goes to a log file; firmware.build_result gives its last lines and the file's path, and a failure also leaves the job marked failed.
 
 **Example** - build both roles from a working tree
 
@@ -2288,13 +2288,60 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 **The workbench's own callback. The socket refuses it.**
 
-Put the reason a build stopped where somebody will see it, the compiler's own output having gone nowhere.
+Record why a build stopped, with the toolchain's last lines and where its whole log is, so the job and firmware.build_result can show it.
 
 **Takes** nothing.
 
-**Answers** Handed the failing role and the error as one string. It answers nothing: the sentence goes to the status line.
+**Answers** Handed the failing role, the source, the reason, the last lines and the log file. It answers nothing; the reason also goes to the status line.
 
 **Client** none: the build worker telling the store it failed
+
+### `firmware.build_ref`
+
+Fetch a branch or a pull request of MeshCore, or of any fork of it, and build it as firmware.build builds a checkout, so testing somebody's change does not start with cloning it by hand.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `ref` | string | required, primary | a branch or tag, or a pull request written #123, pr 123 or pull/123; refused when absent |
+| `repo` | string | optional | owner/name on GitHub, a URL, or a folder on this computer holding a git repository; absent is meshcore-dev/MeshCore |
+| `role` | string | optional | build only this role; absent builds both simple_repeater and companion_radio |
+| `label` | string | optional | what to call the result in the library; absent is pr123 for a pull request, or the branch name with anything but letters, digits, dots, dashes and underscores made a dash |
+
+**Answers** `building`, `repo`, `ref`, `label`, `job`, `checkout`. It answers as soon as the fetch has started. The one commit goes into checkouts/ under the firmware cache, replacing an earlier fetch of the same ref, and is then built under the same job, `firmware-build`; a fetch that fails ends the job failed and firmware.build_result gives git's own words. Builds land in the library under `label`. `checkout` is where the commit was put. Until it is done, firmware.build_result answers `pending` with that checkout as its `source`.
+
+**Example** - build pull request 4110's repeater to put on a bench
+
+```json
+{"id":1,"method":"firmware.build_ref","params":{"ref":"#4110","repo":"meshcore-dev/MeshCore","role":"simple_repeater"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.build_ref(ref, repo=, role=, label=)`
+
+### `firmware.build_result`
+
+The last build's outcome: whether it worked, what it built or why it stopped, the toolchain's last lines and where the whole log is.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `full` | bool | optional | also answer the whole log as `text`, its last two megabytes where it is longer, for a window that cannot read the file |
+
+**Answers** `ok`, `source`, `built`, `role`, `reason`, `tail`, `log`. `ok` false with `reason` and `tail` for a build that failed; `ok` true with `built` for one that worked; `built` false and a `note` before anything has been built.
+
+**Example** - read why the last build failed
+
+```json
+{"id":1,"method":"firmware.build_result","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.build_result()`
 
 ### `firmware.builds`
 
@@ -2333,15 +2380,28 @@ Say what a finished build produced, so a build nothing has named is not a build 
 
 **Client** none: the build worker telling the store it finished
 
+### `firmware.built_record`
+
+**The workbench's own callback. The socket refuses it.**
+
+Record a build that worked, with its last lines and log, for firmware.build_result.
+
+**Takes** nothing.
+
+**Answers** Handed what was built, the source, the last lines and the log file. It answers nothing.
+
+**Client** none: the build worker telling the store what it built
+
 ### `firmware.choices`
 
-List the builds one node could change to: its role's builds for this computer, newest release first, then builds of somebody's own; and the newest of that role for each board that boots under emulation.
+List the builds one node could change to: its role's builds for this computer, newest release first, then builds of somebody's own; and the newest (or with older, every release) of that role for each board that boots under emulation.
 
 **Takes**
 
 | parameter | type | | what |
 |---|---|---|---|
 | `node` | string | required, primary | the node, by name; refused when absent, when no node has that name, or when the node runs no firmware |
+| `older` | bool | optional | every release of each board, newest first, rather than only the newest; from the catalogue as last read, so it answers at once |
 
 **Answers** `node`, `role`, `current`, `board`, `builds`, `board_builds`. `builds` has a row per build: `version`, `role`, `on_disk`, `bytes`, `current` (what the node runs now), `release` (a published tag rather than a branch or a label of somebody's own) and `newest` (the first release). A build not on disk is fetched with `firmware.download` before `node.set_firmware` pins it; asking downloads nothing. `board_builds` has a row per board known to boot under emulation that publishes a build of the role, the newest for each: `board`, `version`, `role`, `on_disk`, `bytes` and `own`, true for the board the node says it is (first, matched however its name was spelled on import). Pinning one runs the node in an emulator, which is slower and not reproducible from its seed.
 
@@ -2581,8 +2641,9 @@ Pin a build to nodes, which is what decides what each one starts and is the step
 | `node` | string | optional | pin this one node by name; absent means every node the role filter leaves |
 | `role` | string | optional | only nodes running under this role, pinned or implied by their kind; absent means all of them |
 | `board` | string | optional | the board the image is for, so a fleet of emulated nodes can be pinned in one call; absent leaves each node's board as it is, and an explicit empty string moves them back to a build for this machine. Unlike node.set_firmware, absent does not mean native here: clearing three hundred boards is not what a caller who only named a version asked for |
+| `apply` | bool | optional | restart the pinned nodes that are running, so they run the new build now; absent, a pin takes effect only when each node next starts |
 
-**Answers** `version`, `nodes`, `considered`, `mismatched`, `board`. `nodes` is how many were pinned, `considered` how many exist, which counts the ones that never run firmware, and `mismatched` how many were left alone because the build is for another role: a repeater build across a mesh with no `role` pins the repeaters and leaves the companions, and says which, rather than pinning all of them and starting half. With a `role` and no `node` it pins every node running that role, but marks every node in the fleet list as running the version whatever its role, so a call per role leaves the list reading as the last one: pass `node` to pin exactly one. `board` comes back only when it was passed, so a caller can tell a board left alone from one set to a host build.
+**Answers** `version`, `nodes`, `considered`, `mismatched`, `board`, `running_unchanged`, `restarted`, `note`. `nodes` is how many were pinned, `considered` how many exist, which counts the ones that never run firmware, and `mismatched` how many were left alone because the build is for another role: a repeater build across a mesh with no `role` pins the repeaters and leaves the companions, and says which, rather than pinning all of them and starting half. With a `role` and no `node` it pins every node running that role, but marks every node in the fleet list as running the version whatever its role, so a call per role leaves the list reading as the last one: pass `node` to pin exactly one. `board` comes back only when it was passed, so a caller can tell a board left alone from one set to a host build. Without apply, `running_unchanged` counts the pinned nodes still running their old build, and `note` says so; with apply, `restarted` counts the nodes being restarted onto it.
 
 **Example** - pin one node to the build it will start
 
@@ -3142,7 +3203,7 @@ Put bytes of the caller's own choosing on a node's companion port, for when what
 | `bytes` | array | required | the payload, one number per byte; anything in the array that is not a number is dropped, and an empty or absent array is refused |
 | `at_ms` | number | optional | an instant of simulated time to run this at instead of now: the call is held and runs when the engine reaches it, so it lands at the same instant on any machine. Refused unless it is after now. Without it, a call made while the clock is playing lands wherever the clock happens to be, and sim.state then says the run cannot be reproduced |
 
-**Answers** `sent_bytes`, `queued`, `at_ms`, `now_ms`. `sent_bytes` counts what was framed and written, which is the numbers that survived, not the length of the array as it was passed.
+**Answers** `sent_bytes`, `queued`, `at_ms`, `now_ms`. `sent_bytes` counts what was framed and written, which is the numbers that survived, not the length of the array as it was passed. The firmware's answer comes back once it has read the bytes, which is after the engine steps, so it is read with companion.raw_reply: poll it until `answered`.
 
 **Example** - hand the firmware three bytes and see what it makes of them
 
@@ -3153,6 +3214,28 @@ Put bytes of the caller's own choosing on a node's companion port, for when what
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.companion.raw(bytes)`
+
+### `companion.raw_reply`
+
+Read what the firmware answered to the last companion.raw on a node: the first response frame after the bytes, pushes passing by.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the connected node; refused when nothing is connected to it |
+
+**Answers** `answered`, `waiting`, `code`, `name`, `ok`, `error`, `bytes`. `answered` is false and `waiting` true until a response arrives; `waiting` is false with nothing answered when no companion.raw has been sent. Once answered: `code` is the response code and `name` its RESP_CODE_ name (ERR, OK, SELF_INFO and so on), `ok` is false only for ERR, `error` says the firmware's error code in words ("firmware rejected the command as unsupported" for ERR_CODE_UNSUPPORTED_CMD), and the code itself is the frame's second byte, and `bytes` is the whole frame. A run that is paused does not step, so nothing is answered until it plays.
+
+**Example** - see whether the firmware took the frame
+
+```json
+{"id":1,"method":"companion.raw_reply","params":{"node":"West Lomond"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.companion.raw(bytes)  (its answer)`
 
 ### `companion.read`
 
@@ -3176,6 +3259,28 @@ Mark which channel a client is looking at so its unread count clears, which is b
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.companion.messages(channel=)`
+
+### `companion.reconnect`
+
+Reopen a companion's app link, for one the firmware has stopped answering on; a build change already does this by itself.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the companion; connected afresh when nothing holds its port |
+
+**Answers** `reconnected`
+
+**Example** - reopen a link that has gone quiet
+
+```json
+{"id":1,"method":"companion.reconnect","params":{"node":"West Lomond"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.companion.reconnect()`
 
 ### `companion.refresh`
 
@@ -3719,6 +3824,31 @@ Put the open packet away, which is also what stops the per-tick rebuild that kee
 ```
 
 **Client** `wb.packets.close()`
+
+Planned, not written: no client defines `wb.packets` yet - opening one captured frame. Call the verb itself in the meantime.
+
+### `packet.journey`
+
+Say who relayed one message and in what order, who heard a copy and never sent one, and who heard none: the journey packet.open draws, as an answer.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | optional, primary | the node that sent it: the newest message it started itself is taken, never its relay of somebody else's |
+| `id` | number | optional | a transmission's id instead, as the Timeline and Events give it; any copy of the message names the whole message |
+
+**Answers** `id`, `origin`, `kind`, `route`, `transmissions`, `relayed_by`, `heard_not_relayed`, `never_heard`, `hops`. `relayed_by` is each node that put a copy back on the air, in the order it first did, the origin left out. `heard_not_relayed` heard at least one copy and sent none, which is where a region filter, a hop limit or a duplicate shows; `never_heard` was within reach of a copy and decoded none. `hops` has a row per transmission in time order: `by`, `at_ms`, `hops` (the path length on that copy), `packet` (its id), `heard`, `missed` and `why`, the engine's own reason for each miss. Refused with neither a node nor an id, where no engine is built, and where the message has left the event log.
+
+**Example** - see who carried R3's last flood
+
+```json
+{"id":1,"method":"packet.journey","params":{"node":"R3"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.packets.journey(node= | id=)`
 
 Planned, not written: no client defines `wb.packets` yet - opening one captured frame. Call the verb itself in the meantime.
 
@@ -5414,6 +5544,74 @@ Empty the schedule, which is what editing it amounts to: nothing removes a singl
 ```
 
 **Client** `wb.schedule.clear()`
+
+### `test.clear`
+
+Forget every recorded check, to start a new set of them on the same session.
+
+**Takes** nothing.
+
+**Answers** `cleared`. `cleared` is how many were forgotten. A results file already written beside a capture is left as it is.
+
+**Example** - start a new set of checks on the same session
+
+```json
+{"id":1,"method":"test.clear","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.tests.clear()`
+
+Planned, not written: no client defines `wb.tests` yet - a script's own checks, kept with the session and written beside a capture. Call the verb itself in the meantime.
+
+### `test.record`
+
+Keep one of a script's own checks with the session, pass or fail, so the verdict stays with the run and the capture it describes rather than only in the script's output.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `name` | string | required, primary | what was checked, as a reader should see it; refused when absent |
+| `pass` | bool | required | whether it passed; refused when absent |
+| `want` | string | optional | what was expected; a number or a list is kept as its JSON |
+| `got` | string | optional | what came back, kept the same way |
+| `note` | string | optional | anything else a reader needs, such as why a failure is expected |
+
+**Answers** `recorded`, `passed`, `failed`, `total`, `sidecar`, `sidecar_error`. The counts are of every result the session now holds. While a capture file is being written, every result so far is also written beside it as the capture's name with .results.json, rewritten at each record, and `sidecar` is that path; `sidecar_error` says why it could not be written. Each result is stamped with the run's simulated time.
+
+**Example** - record one check of a pull request
+
+```json
+{"id":1,"method":"test.record","params":{"got":"relayed","name":"R1 relays a flood scoped to the extra region","pass":true,"want":"relayed"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.tests.record(name, passed, want=, got=, note=)`
+
+Planned, not written: no client defines `wb.tests` yet - a script's own checks, kept with the session and written beside a capture. Call the verb itself in the meantime.
+
+### `test.results`
+
+List the checks scripts have recorded in this session, with how many passed and failed.
+
+**Takes** nothing.
+
+**Answers** `results`, `passed`, `failed`, `total`. `results` are in the order recorded, each with `name`, `pass`, `want`, `got`, `note` and `at_ms`.
+
+**Example** - read back every check recorded so far
+
+```json
+{"id":1,"method":"test.results","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.tests.results()`
+
+Planned, not written: no client defines `wb.tests` yet - a script's own checks, kept with the session and written beside a capture. Call the verb itself in the meantime.
 
 ## Machine resources
 

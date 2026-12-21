@@ -128,6 +128,11 @@ The file is pcapng, which Wireshark reads with the MeshCore dissector in
 `tools/dissector/`; `capture.wireshark` is the live stream the menu entry
 uses.
 
+**Each node has the same number in every capture of a bench:** its place on
+the bench, counting from one. The file says which number is which node in its
+own comment (Statistics > Capture File Properties in Wireshark, or
+`capinfos`). A node added after the capture began takes the next number.
+
 **Capture is started per session, not per run.** A sweep rebuilds the engine
 between runs and the capture survives that, but a restarted workbench has no
 capture until one is started again.

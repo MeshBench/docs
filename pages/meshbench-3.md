@@ -23,6 +23,20 @@ from both. A **Breadboard** is a few nodes on a bench with no map, each pair
 of nodes joined by a link whose loss you set. New bench offers both, and up to
 four Fields can be open at once, each in its own tab.
 
+A Breadboard opens with every part in view; the zoom figure in the corner
+shows the whole board again after zooming or moving around. The drawing is
+kept with the session, so a window that reloads comes back to the same
+board rather than an empty one.
+
+A companion's **Messages** tab opens its chat when the companion is running
+and nothing else holds its port; **Open its chat** is there if it could not.
+
+**Start from › Clear the bench** takes every part off a Breadboard and leaves
+it open, empty; the close button on its tab puts it away. From a script these
+are `breadboard.do` with `bench.clear` and `bench.close`. A script that places
+nodes with `breadboard.do nodes.place` adds them to the parts already drawn,
+and a name already on the bench is refused rather than placed twice.
+
 ## Running a node on a real board
 
 On a Breadboard, a node runs either on this computer, as MeshCore built for
@@ -265,6 +279,21 @@ under a Breadboard node's board show the same bar and the same reasons.
 listed in Events and jobs. The verb behind the notice is `run.needs`, which
 answers each missing piece with the verb that fetches it.
 
+### A board that needs an emulator first
+
+![A Breadboard node's board list: Heltec t114 marked Needs Renode first](images/v3-needs-renode.png)
+
+Each board in a node's board list says when the emulator it runs in is not on
+this computer: **Needs Renode first** for an nRF52 board, or the same for
+QEMU on an ESP32. Picking it still works, and the notice above lists the
+emulator with the board's image. The board's row in `board.profiles` carries
+the same thing as `missing_tools`.
+
+An nRF52 board also needs the peripheral models MeshBench ships beside the
+binary, in `renode-support`. A board whose models cannot be found does not
+start, and says *the Renode support files (the radio chip model and the
+board's peripherals) are not in* the folder it looked in. `MESHBENCH_RENODE_SUPPORT` points at another copy.
+
 ## Where firmware comes from
 
 ![System, Firmware, Sources: the sources down the side, a device and role chosen, and the builds for them](images/v3-sources.png)
@@ -307,6 +336,45 @@ The verbs are `firmware.sources`, `firmware.sources.check`,
 `firmware.source.add`, `firmware.source.remove`, `firmware.builds` and
 `firmware.source.fetch`.
 
+### Older releases, and release names
+
+A build list shows the releases a node is likely to want. **Show older
+releases** under **Change build** lists the rest (`firmware.choices` with
+`older`). A release can be named either way MeshCore tags it: `v1.9.0` and
+`repeater-v1.9.0` find the same build.
+
+### Testing a branch or pull request
+
+![Test a branch or pull request: the repository, the branch, and what to put it on](images/v3-test-branch.png)
+
+To run somebody's change before it is released:
+
+1. On a Breadboard, open **Start from** and choose **Test a branch or PR…**.
+2. Give the **Repository**: a GitHub owner/name, a URL, or a MeshCore
+   checkout on this computer. It starts as `meshcore-dev/MeshCore`.
+3. Give the **Branch**, or a pull request as `#123`.
+4. Choose what to put it on: every repeater on this bench, or a new chain of
+   five repeaters. **Build the companion too** builds the companion role as
+   well and puts it on the companions.
+5. Press **Fetch and build**. MeshBench fetches that one commit into its
+   firmware cache, builds it for this computer, and when the build is done,
+   restarts the chosen nodes on it. A build takes a minute or two. The
+   dialog stays open, *Starting … nodes on …*, until each node runs the new
+   build, so what is done next meets the build under test; a node that has
+   not started on it within two minutes is named.
+
+A ref that cannot be fetched shows git's own reason, such as *couldn't find
+remote ref*. A build that fails shows the last lines of the build, with **Copy
+full log** for the whole of it. The verb is `firmware.build_ref`, given `ref`
+and `repo`.
+
+### When a build fails
+
+A failed build keeps its job in Events and jobs, marked failed, with the
+reason. `firmware.build_result` answers the last build: `ok`, the `reason`,
+the last lines as `tail`, and with `full`, the whole log as `text`. While a
+build is running it answers `pending`.
+
 ### When a board keeps crashing
 
 ![A node's Overview: Heltec has crashed 29 times, the panic line, what it means, and the button that fixes it](images/node-crash.png)
@@ -334,6 +402,62 @@ refuses with *has not crashed in a way the workbench knows a fix for* when the
 node's crash names no fix, and for a node that has not crashed at all. The
 node rows from `nodes.stats` carry the same `crash` field the Overview shows.
 
+## Changing a node's build
+
+Changing a node's build stops it and starts the new one. What that does to
+anything connected to it:
+
+- **The app link reopens by itself.** A companion's Messages tab stays open
+  across the change. Until the new firmware answers, the tab says it has not
+  answered yet rather than showing an empty chat, and MeshBench repeats the
+  app's opening every second and a half of simulated time, up to six times,
+  for firmware that takes a while to start reading its port. **Reconnect**
+  does the same by hand. The conversation so far is kept.
+- **Contacts and channels are read again** as part of the opening, the way
+  the phone app reads them when it connects, so a reconnected node does not
+  show an empty contact list until somebody runs `contacts`.
+
+- **A build change made while Play is still starting the bench waits** for
+  that start to finish, then brings the node up on its new build. A node
+  whose new build will not start is not left switched off: the message
+  names the node and the build, and its first tab offers **Start**.
+- **Giving a node a board keeps what it is.** A repeater moved onto a RAK
+  4631 stays a repeater; you only pick a role to change it.
+
+- **Adding, removing or changing a link restarts nothing.** It takes effect
+  on the next packet, and settings typed at the nodes stay. Taking a part
+  off the bench still restarts it, and the status line says so.
+
+- **Pinning a build is not the same as running it.** System › Firmware pins a
+  build that each node starts with next time; running nodes carry on with the
+  old one, the status line says how many, and each says "still running …"
+  with **Restart now**. **Change build** on one node restarts it straight
+  away. From a script, `firmware.set` with `apply: true` restarts the running
+  nodes it pinned.
+
+- **Settings a restart would lose are shown.** MeshCore keeps region changes
+  in memory until `region save`. Typed at a node's Console tab, they show
+  above the console as not saved, with **Save on the node**; after a restart
+  as **Lost when … restarted**, with **Type them again and save**. On a
+  Breadboard, **Add to its start-up script** puts them, and `region save`,
+  into the lines the node is given every time it starts. **Change build**
+  says how many would be lost before you pick, with **Save first**.
+
+- **Each node's build is written under its name** on a Breadboard. A node on
+  a different build from the rest of the bench is in amber, with a diamond,
+  and its tooltip names the build the rest are on, so a bench left half on
+  an old build shows it.
+
+![Five repeaters, R3 on a different build from the other four](images/v3-build-labels.png)
+
+From a script, `companion.state` answers `link`: `connected` once the
+firmware has answered on it, `waiting` until then. `companion.reconnect`
+reopens a link by hand. `companion.raw` puts bytes of a script's own choosing
+on the port, and `companion.raw_reply` gives the firmware's answer to them as
+`code`, `ok` and, for a refusal, `error` in words. Each row of `nodes.stats`
+carries `unsaved` and `lost`, the region lines as the node's panel shows them,
+and `running_firmware` while a node runs a build other than the one pinned.
+
 ## The board's own screen
 
 ![An emulated Heltec V3 on a Breadboard, its display live in the Device tab](images/v3-device.png)
@@ -351,14 +475,35 @@ The verb is `board.screenshot`.
 
 ![The Events tab, searched for one node and paused, with the count of events held back](images/v3-events.png)
 
-The strip under the map has Timeline, Events, Packet, Log, Nodes and
-Scoreboard. **Events** lists what happened, newest first. The search box keeps
+The strip under the map has Timeline, Events, Packet, Log, Nodes, Scoreboard
+and Checks. **Events** lists what happened, newest first. The search box keeps
 only events that mention what is typed: a node, a packet type, a reason. The
 pause button holds the list still while the run goes on, and counts the events
 held back; **follow again** catches up. **Timeline** draws every transmission
 in the recent part of the run as a bar per node, with receptions as ticks.
 Clicking an event opens it in **Packet**: who sent it, who heard it, who missed
 it and why. The verbs are `events.recent` and `packet.open`.
+
+![Who relayed it: the advert R3 sent, and the nodes that passed it on, in order](images/v3-who-relayed.png)
+
+**Who relayed it**, on a node's Overview and beside an open packet, follows
+the last packet the node sent: which nodes passed it on, in the order they
+did, which heard it and stayed quiet, and which never heard it. **Read again**
+follows it further as the run goes on. The verb is `packet.journey`, given a
+`node` or a packet `id`.
+
+### Checks a script recorded
+
+![Checks recorded: one passed and one failed, with what was wanted and what came back](images/v3-checks.png)
+
+A script that tests something records its own verdicts with `test.record`:
+what was checked, whether it passed, and what was wanted and what came back.
+They are kept with the session and shown under **Checks recorded** on the
+Breadboard's panel when nothing is selected, and in the **Checks** tab under a
+Field's map. **Clear the results** starts a new set (`test.clear`). While a
+capture file is being written, every check so far is written beside it under
+the capture's name with `.results.json`, so the verdicts travel with the
+frames they are about. `test.results` lists them.
 
 ## Routes
 

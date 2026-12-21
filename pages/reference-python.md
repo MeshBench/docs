@@ -782,6 +782,23 @@ here is the thing that builds them together.
 Blocks until it is done - a MeshCore build is a minute or two per
 role - and returns what the library now holds that was built locally.
 
+### `Firmware.build_ref(ref: str, repo: str = 'meshcore-dev/MeshCore', role: Role | str = '', label: str = '', wait: timedelta = JOB_WAIT) -> list[Build]`
+
+Fetch a branch, or a pull request written `#123`, and build it.
+
+`repo` is owner/name on GitHub, a URL, or a folder on this computer.
+The one commit is fetched into the firmware cache and built as
+:meth:`build` builds a checkout; the result is labelled `pr123` or
+after the branch unless `label` is given. Blocks until it is done and
+returns the builds of that label.
+
+### `Firmware.build_result() -> dict[str, Any]`
+
+The last build's outcome: `ok`, what was `built` or the
+`reason` it stopped, the toolchain's last lines as `tail` and the
+whole `log` file. A failed build also fails its job, so `build`
+raises; this is where to read why.
+
 ### `Firmware.use_what_is_here() -> dict[Role, Build]`
 
 Pin every role that needs one to the newest build on this machine.
