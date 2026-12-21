@@ -274,7 +274,13 @@ real hardware.
    with it. That matters for an update: the package names the SoftDevice it
    needs, and the bootloader refuses it on any other.
 2. Start the node, or restart it if it was running. A board boots through
-   its bootloader only once the bootloader is on this computer.
+   its bootloader only once the bootloader is on this computer, and only
+   under a build linked for the same SoftDevice: a bootloader and its
+   SoftDevice are installed together, so no board runs one bootloader with
+   another's SoftDevice. A build linked at `0x26000` needs s140 6.1.1 and one
+   at `0x27000` s140 7.x. A build for another SoftDevice than the bootloader's
+   boots on its own, as on a board whose firmware installed its own
+   bootloader, and takes no update over Bluetooth.
 3. Download the update package for the build you want: the `.zip` MeshCore
    publishes beside each nRF52 release, such as
    `RAK_4631_repeater-v1.18.0-81dbae5.zip`.

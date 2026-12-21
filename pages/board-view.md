@@ -282,6 +282,30 @@ what is sent, which are different questions.
   `sync_msgs`, `set`, `time`.
   There is no `send`.
 
+### A console of binary records
+
+Most firmware prints text and reads text. A firmware that logs with defmt
+sends binary records instead, each opened by the bytes `0xFF 0x00`, and on
+such a port the command line takes only companion frames: a line is a
+`CMD_RUN_CLI_COMMAND` frame, and its answer comes back as
+`RESP_CODE_CLI_REPLY` frames. Text typed at it is not a frame and is dropped.
+
+MeshBench recognises the port from what the node says. Once a record has gone
+past, the console says so in a line of its own:
+
+    (this firmware logs binary records and takes commands as frames: its log is shown as text and what is typed here is sent framed)
+
+From then on the log is shown as text and each line typed in the box is sent
+as a frame. Provisioning, the fleet commands, experiment arms and the board
+probes send their lines the same way, so they reach the node too.
+
+![A console of binary records: the log as text, and ver, get name and advert answered](images/console-framed.png)
+
+The log is shown as far as the wire carries it. A defmt record sends the index
+of its format string, which is in the firmware's symbol table rather than on
+the wire, and the value of each argument. A string argument is shown whole; a
+line made of numbers alone has no text on the wire and is not shown.
+
 ### Talking to one node
 
 `msg`, `login`, `req_status` and `cmd` address one contact, by the name the

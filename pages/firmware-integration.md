@@ -134,6 +134,11 @@ saying why:
 # Deck runs wadamesh firmware, which does not take MeshCore's console commands: nothing is sent
 ```
 
+The dialect is what a firmware's command line understands, not how lines
+reach it. A firmware whose port carries binary log records takes its lines as
+frames, which MeshBench recognises and does by itself; see
+[a console of binary records](board-view.html#a-console-of-binary-records).
+
 The dialect is set in three places:
 
 - **In the firmware library**, the build's own window has a switch, *takes
