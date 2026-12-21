@@ -1,5 +1,11 @@
 # Debugging packet delivery
 
+> **This page describes the older window**, the one `meshbench workbench`
+> opens. Its views and menus are named differently in the MeshBench window,
+> where the same tools are under Full, Explain: Packet, Link budget and profile, Waterfall and Capture. The verbs, the numbers and what
+> they mean are the same in both. [MeshBench 3](meshbench-3.html) describes
+> the window the installer opens.
+
 The event log records a cause for every reception and every failure, so the
 question has an answer rather than a theory.
 

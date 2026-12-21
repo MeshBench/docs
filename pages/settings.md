@@ -1,5 +1,11 @@
 # Settings
 
+> **This page describes the older window**, the one `meshbench workbench`
+> opens. Its views and menus are named differently in the MeshBench window,
+> where the same tools are under Full, System. The verbs, the numbers and what
+> they mean are the same in both. [MeshBench 3](meshbench-3.html) describes
+> the window the installer opens.
+
 Everything that changes what a run does, grouped by what it affects.
 
 ![The Configuration window's overview: scope, links, randomness, and the run profile](images/settings-overview.png)

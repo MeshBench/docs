@@ -1,5 +1,11 @@
 # Testing a repeater
 
+> **This page describes the older window**, the one `meshbench workbench`
+> opens. Its views and menus are named differently in the MeshBench window,
+> where the same tools are under Full, Compare: Experiment and Load sweep. The verbs, the numbers and what
+> they mean are the same in both. [MeshBench 3](meshbench-3.html) describes
+> the window the installer opens.
+
 A worked example from an empty workbench to an answer about a real repeater:
 does adding it help, and what does it cost the network.
 

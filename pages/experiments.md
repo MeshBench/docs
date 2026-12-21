@@ -1,5 +1,11 @@
 # Running an experiment
 
+> **This page describes the older window**, the one `meshbench workbench`
+> opens. Its views and menus are named differently in the MeshBench window,
+> where the same tools are under Full, Compare, Experiment, and the Guided goal [Is my firmware change better?](guided.html#is-my-firmware-change-better). The verbs, the numbers and what
+> they mean are the same in both. [MeshBench 3](meshbench-3.html) describes
+> the window the installer opens.
+
 An experiment starts as a question: does my branch relay more than `dev` on
 this network, does raising the hop cap buy delivery or just airtime. The
 machinery exists to answer it credibly: a control arm as the baseline, one

@@ -9,9 +9,12 @@ downloads anything a run needs.
 ## Guided and Full
 
 **Guided** opens on the start screen: pick a goal and it walks you through it,
-or type what you want into the search box. **Full** shows every control,
-grouped by mode: Build, Run, Explain, Compare and Connect. The switch is at the
+or type what you want into the search box. [Guided](guided.html) has a section
+for each of the six goals. **Full** shows every control, grouped into six
+modes: Build, Run, Explain, Compare, Connect and System. The switch is at the
 top left, and System, Interface chooses which one the window opens in.
+
+![Full: the modes along the top, a mode's tools down the left, and the chosen tool on the right](images/v3-full.png)
 
 Every control runs a verb, and the verb is named beside it. A script reaches
 the same thing over the control socket.

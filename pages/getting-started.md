@@ -8,83 +8,94 @@ modelled.
 
 ## What you need
 
-Releases ship builds for Linux (AppImage), macOS (dmg) and Windows (zip);
-the notes below are for Linux, where MeshBench is developed. The
-[per-platform notes](https://github.com/MeshBench/meshbench/blob/main/docs/install.md)
-cover the macOS and Windows signing caveats.
-
-- **glibc 2.35 or newer**: Ubuntu 22.04, Debian 12, RHEL 9, or anything more
-  recent.
+- **Linux, macOS or Windows**, 64-bit. On Linux, glibc 2.35 or newer: Ubuntu
+  22.04, Debian 12, RHEL 9, or anything more recent.
 - **A display and a GPU.** The CPU path gives the same answers more slowly,
   so a machine without a usable GPU loses time rather than features.
 - **RAM**: about 500 MB for the application, plus roughly 10 MB per simulated
   node. The 378-node network wants about 4 GB free.
-- **Disk**: 200 MB for the bundle, and a cache under `~/.cache/meshbench`.
-  Budget about **1 GB for a first session**: the network the workbench opens
-  with covers Scotland and Ireland, and the ground under its links is roughly
-  500 MB of terrain that arrives on first launch. After that the cache grows
-  only with the firmware builds and map tiles you actually use.
-- **Bandwidth on the first run.** That terrain is fetched before you have done
-  anything else, so a metered connection is worth knowing about in advance.
-  Opening a smaller network first, or starting with `-fixture ""`, avoids it.
+- **Disk**: up to 200 MB for the application, and a cache that grows with the
+  firmware builds, terrain and map tiles a session uses. The largest shipped
+  network covers Scotland and Ireland, and the ground under its links is
+  roughly 500 MB of terrain.
+- **A connection on first use.** Firmware builds, terrain and board images
+  are fetched once and kept. MeshBench names each download and its size
+  before fetching it; see
+  [When something has not been downloaded](meshbench-3.html#when-something-has-not-been-downloaded).
 
-## Install and launch
+## Install
 
-1. Download `meshbench-linux-x86_64-bundled.tar.gz` from the
-   [download page](https://meshbench.github.io/download/), which picks the
-   right file for the machine you are reading on, or from the
-   [releases page](https://github.com/MeshBench/meshbench/releases).
-2. Unpack it anywhere you can write to.
-   ```console
-   tar xzf meshbench-linux-x86_64-bundled.tar.gz
-   cd meshbench
-   ```
-3. Run it.
-   ```console
-   ./meshbench workbench
-   ```
+The [download page](https://meshbench.github.io/download/) picks the right
+file for the machine it is read on. Every file is also on the
+[releases page](https://github.com/MeshBench/meshbench/releases).
 
-There is no installer, no root, and nothing to configure. Firmware builds and
-map tiles download on first use; the emulators sit beside the binary and are
-found automatically.
+| System | File | Then |
+|---|---|---|
+| Windows | `.msi` | Run it. MeshBench is in the Start menu. |
+| macOS | `.dmg` | Drag MeshBench to Applications and open it. |
+| Linux, Debian or Ubuntu | `.deb`, or `apt install meshbench` | MeshBench is in the desktop's launcher. |
+| Linux, anything else | `.AppImage` | Make it executable and run it. |
 
-Every asset comes in two forms, and the name says which. **bundled** carries
-QEMU and Renode with it, so an emulated board boots on first run - about
-118 MB, and the right answer for a one-off download. **compact** is the
-application alone, about a quarter of the size, and fetches the emulators
-through Configuration > Setup when you first want one.
+There is nothing to configure afterwards. Whatever a feature needs beyond the
+installer is fetched by MeshBench itself when the feature is first used.
 
-There is also `apt install meshbench` and `brew install --cask meshbench`,
-where the plain name is the compact build because a package manager
-re-downloads it every release; `meshbench-bundled` is the other one. The
-download page has the commands.
+Each installer comes in two forms, and the name says which. **bundled**
+carries the emulators with it, so an emulated board boots on first run.
+**compact** is the application alone, about a quarter of the size, and
+fetches an emulator when a board first needs one. With `apt` and
+`brew install --cask meshbench` the plain name is the compact build, because
+a package manager downloads it again at every release; `meshbench-bundled` is
+the other one.
 
-The first launch is the slow one. The workbench opens on a network spanning
-Scotland and Ireland and measures every link in it, which means fetching the
-terrain underneath: roughly 500 MB, before you have clicked anything. The
-status line names the download and prices it as it goes -
-`fetching terrain, 43 MB of about 499 MB` - so a percentage that barely moves
-early on is the megabytes arriving rather than a stall. The job can be stopped,
-and the measurement carries on over whatever has already landed.
+What draws the window differs by system, and matters only when it is missing:
 
-The workbench opens on the Plan view with a map. You are ready for
-[your first simulation](first-simulation.html).
+- **Windows** uses WebView2, which Windows 11 has and Windows 10 receives
+  through Windows Update.
+- **Linux** uses WebKitGTK 4.1. The `.deb` installs it as a dependency and
+  the AppImage carries its own. The plain `.tar.gz` and `.zip` archives carry
+  neither, and suit a machine that already has it.
+
+The [per-platform notes](https://github.com/MeshBench/meshbench/blob/main/docs/install.md)
+cover the macOS and Windows signing caveats.
+
+## Two programs
+
+The installer puts two programs side by side.
+
+**`meshbench3`** is the MeshBench window, and what the Start menu, the macOS
+application and the desktop launcher open. `meshbench3 -version` says which
+build it is.
+
+**`meshbench`** is the command line: headless runs, the tools, and what the
+Python, Go and Node clients launch. The [CLI reference](reference-cli.html)
+lists what it does. `meshbench workbench` opens the older window, which some
+pages of this manual still describe; each of those pages says so at its top.
+
+## The first launch
+
+![The start screen: six goals, and the shipped networks under them](images/v3-start.png)
+
+The window opens in **Guided**, on the start screen, with a small shipped
+network behind it. Nothing has been downloaded yet, so the chip in the top
+bar reads *56 nodes missing a build* rather than *Real firmware*.
+
+Pressing play, or starting a goal that needs the firmware, shows what is
+missing and how large it is. **Download and play** fetches it and starts the
+run. **Not now** changes nothing.
+
+You are ready for [your first simulation](first-simulation.html).
 
 ## Finding the manual again
 
-![The Help menu: Manual under READ, and the run's own answers under THIS RUN](images/help-menu.png)
-
-**Help > Manual** opens this site in your browser, from inside the
-application. Everything else in that menu is about the run in front of you:
-**What this run assumes** goes to the settings that decide how kind the model
-is being, **Licences** to what the application and everything it carries are
-licensed under, and **Setup** to what this machine has downloaded and what it
-has not.
+System, Help holds the keys, what every run assumes, and this manual, which
+it can keep a copy of on this computer. See
+[Help and the manual](meshbench-3.html#help-and-the-manual).
 
 ## Next
 
 - [Your first simulation](first-simulation.html): load a real network, boot
   the firmware, watch a flood.
+- [Guided](guided.html): the six goals on the start screen, step by step.
 - [What is real, and what is modelled](concepts.html): the mental model, and
   the project's terminology.
 - [Shipped networks](fixtures.html) if you want a bigger or more realistic
