@@ -340,7 +340,9 @@ node rows from `nodes.stats` carry the same `crash` field the Overview shows.
 
 A program built for a Linux board with an SX1262 on spidev, such as MeshCore's
 Linux port, runs as it is: MeshBench answers its radio and its clock, and it
-takes part in a run beside every other node. It runs on a Linux computer.
+takes part in a run beside every other node. A Linux computer runs it
+directly; Windows and macOS run it in a small Linux virtual machine (see
+*On Windows and macOS* below).
 
 1. In System › Firmware, import the program as a build for this computer
    (no board).
@@ -354,7 +356,7 @@ takes part in a run beside every other node. It runs on a Linux computer.
 4. Set **SPI device** and **GPIO chip** to the paths the program opens, and
    **DIO1**, **BUSY**, **NSS** and **RESET** to the lines it drives the radio
    on, then press **Save**. *Runs as* now says *this machine, as a Linux
-   board*.
+   board*, or *a Linux VM on this computer* on Windows and macOS.
 5. Choose it for a node under Runs on, as any other build.
 
 Untick **Linux program** to make it an ordinary build for this computer again.
@@ -366,8 +368,44 @@ answers it along with the presets. What it refuses:
 | DIO1, BUSY, NSS and RESET need four different lines, none negative | two of the radio's lines share a number |
 | a Linux build needs the spidev and gpiochip paths it opens | a path is empty |
 | … is an image for a board, not a program for this computer, so it cannot be started as a Linux build | the build is for an emulated board |
-| a build for a Linux board runs only on a Linux computer for now | this computer is Windows or macOS |
 | a Linux build needs libmeshbench-preload.so, which comes with the chip model; fetch it under Setup | the chip model on this computer predates the library |
+
+#### On Windows and macOS
+
+![Setup's two rows for the Linux VM: its emulator, and the image, downloaded](images/v3-linux-vm-setup.png)
+
+![A Linux build's details on Windows or macOS: Runs as reads a Linux VM on this computer](images/v3-linux-vm-build.png)
+
+Windows and macOS cannot run a program built for Linux, so MeshBench starts a
+small Linux virtual machine for the bench the first time a Linux node needs
+one, and runs every Linux node in it. The program is the same, and so is its
+traffic: a run in the VM sends and hears at the same instants as the same run
+on a Linux computer. It is slower, most of all on a Mac, which has to emulate
+the guest's processor rather than run it.
+
+It needs two downloads, both under System › This machine, where Setup marks
+them needed while a node on the bench runs a Linux build:
+
+1. **qemu-system-x86_64**, the emulator the VM runs in. On Windows it uses the
+   Windows hypervisor where Hyper-V is turned on, and runs without it, more
+   slowly, where it is not.
+2. **linux-vm**, the VM's image. It is put together on this computer from
+   Ubuntu 26.04's own kernel and C library packages and the chip model's
+   preload library, so the program finds a recent C library whichever
+   distribution it was built on.
+
+Press **Download** on each. Once both are here, *linux-preload* in the same
+list reads ready, and a Linux node starts as any other. `resource.fetch` with
+`kind: "toolchain"` does the same from a script, and `firmware.details`
+answers `linux_runs_in` with where such a build runs here.
+
+What it says when something is missing:
+
+| It says | What happened |
+|---|---|
+| qemu-system-x86_64 is not on this machine, and a build for a Linux board cannot start on this computer without it | the emulator has not been downloaded |
+| linux-vm is not on this machine, and a build for a Linux board cannot start on this computer without it | the image has not been downloaded |
+| no x86_64 emulator is published for Intel Macs | this is an Intel Mac |
 
 #### One node wired differently
 
