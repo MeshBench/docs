@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 336 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 335 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -92,7 +92,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Links, budgets and profiles** - [`budget.for_selection`](#budget-for-selection) · [`link.pair`](#link-pair) · [`link.pair_set`](#link-pair-set) · [`link.pin`](#link-pin) · [`link.profile`](#link-profile) · [`link.profile_set`](#link-profile-set) · [`link.result`](#link-result) · [`link.unpin`](#link-unpin) · [`links.recompute`](#links-recompute) · [`links.set`](#links-set) · [`study.margin`](#study-margin)
 
-**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`energy.enable`](#energy-enable) · [`energy.for_selection`](#energy-for-selection) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
+**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`energy.for_selection`](#energy-for-selection) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
 
 **Boundary, import and feeds** - [`boundary.accept`](#boundary-accept) · [`boundary.list`](#boundary-list) · [`boundary.load`](#boundary-load) · [`boundary.prune`](#boundary-prune) · [`boundary.remove`](#boundary-remove) · [`boundary.set`](#boundary-set) · [`feed.failed`](#feed-failed) · [`feed.next`](#feed-next) · [`feed.pull`](#feed-pull) · [`feed.set`](#feed-set) · [`feed.stop`](#feed-stop) · [`import.commit`](#import-commit) · [`import.describe`](#import-describe) · [`import.failed`](#import-failed) · [`import.fetch`](#import-fetch) · [`import.set`](#import-set) · [`import.set_source`](#import-set-source) · [`infer.apply`](#infer-apply) · [`infer.progress`](#infer-progress) · [`infer.result`](#infer-result) · [`infer.run`](#infer-run)
 
@@ -715,7 +715,7 @@ Run a year of sun and battery at one named node, at the duty cycle the run measu
 |---|---|---|---|
 | `node` | string | required, primary | the node to study; a name this network has not got, or none at all, is refused - and note that the call selects whatever it names and deselects everything else |
 
-**Answers** `node`, `duty_pct`, `worst_soc`, `worst_day`, `dead_days`, `autonomy_days`, `daily_min_soc`. Refused outright unless MESHBENCH_ENERGY is set or energy.enable has switched the model on: the solar model is not trusted yet, and a plausible worst-day figure from an untrusted model is worse than none. Answers the year: the duty cycle it was run at, the worst state of charge as a fraction and the day of the year it falls on, the dead days, the days of autonomy a full pack gives, and each day's lowest charge from 1 January. The same year goes into the snapshot and the status line. With no run behind it the duty cycle is zero, which sizes the site against a node that never transmits.
+**Answers** `node`, `duty_pct`, `worst_soc`, `worst_day`, `dead_days`, `autonomy_days`, `daily_min_soc`, `weather_year`. Answers the year: the duty cycle it was run at, the worst state of charge as a fraction and the day of the year it falls on, the dead days, the days of autonomy a full pack gives, and each day's lowest charge from 1 January. The same year goes into the snapshot and the status line. With no run behind it the duty cycle is zero, which sizes the site against a node that never transmits.
 
 **Example** - ask whether one repeater's pack survives December
 
@@ -4115,7 +4115,7 @@ Say who relayed one message and in what order, who heard a copy and never sent o
 | `node` | string | optional, primary | the node that sent it: the newest message it started itself is taken, never its relay of somebody else's |
 | `id` | number | optional | a transmission's id instead, as the Timeline and Events give it; any copy of the message names the whole message |
 
-**Answers** `id`, `origin`, `kind`, `route`, `transmissions`, `relayed_by`, `heard_not_relayed`, `never_heard`, `hops`. `relayed_by` is each node that put a copy back on the air, in the order it first did, the origin left out. `heard_not_relayed` heard at least one copy and sent none, which is where a region filter, a hop limit or a duplicate shows; `never_heard` was within reach of a copy and decoded none. `hops` has a row per transmission in time order: `by`, `at_ms`, `hops` (the path length on that copy), `packet` (its id), `heard`, `missed` and `why`, the engine's own reason for each miss. Refused with neither a node nor an id, where no engine is built, and where the message has left the event log.
+**Answers** `id`, `origin`, `kind`, `route`, `transmissions`, `relayed_by`, `heard_not_relayed`, `not_relayed_why`, `never_heard`, `hops`. `relayed_by` is each node that put a copy back on the air, in the order it first did, the origin left out. `heard_not_relayed` heard at least one copy and sent none, which is where a region filter, a hop limit or a duplicate shows, and `not_relayed_why` says of each by name what is known to have ruled a relay out - the kind of node it is, a set route, a region it is not in - or that its firmware does not say; `never_heard` was within reach of a copy and decoded none. `hops` has a row per transmission in time order: `by`, `at_ms`, `hops` (the path length on that copy), `packet` (its id), `heard`, `missed` and `why`, the engine's own reason for each miss. Refused with neither a node nor an id, where no engine is built, and where the message has left the event log.
 
 **Example** - see who carried R3's last flood
 
@@ -4546,37 +4546,13 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 Planned, not written: no client defines `wb.study` yet - coverage, planning and the study margin. Call the verb itself in the meantime.
 
-### `energy.enable`
-
-Switch the unfinished energy model on or off for this session, the same as setting MESHBENCH_ENERGY, for a window that has said what is unfinished about it and been told to go ahead.
-
-**Takes**
-
-| parameter | type | | what |
-|---|---|---|---|
-| `on` | bool | optional, primary | true to allow the energy verbs, false to refuse them again; absent asks without changing anything |
-
-**Answers** `on`. on is whether the energy verbs now run, which is true whatever this call said while MESHBENCH_ENERGY is set in the environment.
-
-**Example** - read a site's year despite the caveat
-
-```json
-{"id":1,"method":"energy.enable","params":{"on":true}}
-```
-
-Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
-
-**Client** `wb.study.energy_enable(on)`
-
-Planned, not written: no client defines `wb.study` yet - coverage, planning and the study margin. Call the verb itself in the meantime.
-
 ### `energy.for_selection`
 
 Run the same year of sun and battery at whichever node is selected, for the panel that has a selection and no name.
 
 **Takes** nothing.
 
-**Answers** `node`. Refused outright unless MESHBENCH_ENERGY is set or energy.enable has switched the model on, and refused again with nothing selected. The year goes into the snapshot and onto the status line rather than into this answer, and the duty cycle it is run at is the one the run measured, which is zero where no run has happened yet.
+**Answers** `node`. Refused with nothing selected. The year goes into the snapshot and onto the status line rather than into this answer, and the duty cycle it is run at is the one the run measured, which is zero where no run has happened yet.
 
 **Example** - size the selected site's panel and pack
 
@@ -4601,7 +4577,7 @@ Search for the paths a message could take between two nodes - the two named, or 
 | `from` | string | optional | the node the message starts at; name it with to, or name neither to plan between the selection |
 | `to` | string | optional | the node it is for |
 
-**Answers** `from`, `to`, `gap`. Named ends leave the selection alone, which is how a panel asks without the inspector following the selection away from it. Without them it takes its ends from the selection, and refuses where fewer than two nodes are selected; it refuses one end named without the other, a node that does not exist, and the same node at both ends. The routes arrive later through an internal callback; until then the routes part says which pair is being searched and that it is still busy, and a search that fails says why there and in the status line, so a reader waits on the search it asked for rather than on whatever the status line last said. `gap` is there at once, before the search ends, when no chain of links that close joins the two today: `a` and `b` are the nodes nearest each other across the break and `km` is how far apart they stand.
+**Answers** `from`, `to`, `gap`. Named ends leave the selection alone, which is how a panel asks without the inspector following the selection away from it. Without them it takes its ends from the selection, and refuses where fewer than two nodes are selected; it refuses one end named without the other, a node that does not exist, and the same node at both ends. The routes arrive later through an internal callback; until then the routes part says which pair is being searched and that it is still busy, the best comes first with `Why` it is first - fewest new masts, then fewest hops, then the shortest longest hop - and each new mast in `Masts` carries where it would stand and the node nearest it; nodes already here are joined only where a measured link closes, and only repeaters carry a route on; and a search that fails says why there and in the status line, so a reader waits on the search it asked for rather than on whatever the status line last said. `gap` is there at once, before the search ends, when no chain of links that close joins the two today: `a` and `b` are the nodes nearest each other across the break and `km` is how far apart they stand.
 
 **Example** - why a message gets from one end to the other
 
@@ -4631,7 +4607,7 @@ Take a finished route search onto the world, which is the only place the paths b
 
 **The workbench's own callback. The socket refuses it.**
 
-Take a fetched year of weather back onto the store's goroutine and put it under the node's panel, or say why there is none and keep the stated months.
+Take a fetched year of weather back onto the store's goroutine and put it under the node's panel, or say why there is none and keep the average months.
 
 **Takes** nothing.
 
@@ -4650,7 +4626,7 @@ Run a year of sun and battery at one node on its own battery and panel: at the a
 | `node` | string | required, primary | the node whose site, battery and panel are used |
 | `duty_pct` | number | optional | the share of the time spent transmitting, in percent - an arm's duty_pct from experiment.results for that node; absent, the year runs at the draw this run measured instead |
 
-**Answers** `node`, `duty_pct`, `soc`, `worst_soc`, `worst_day`, `dead_days`, `weather_year`, `draw_ma`, `measured_by`. Refused unless the energy model is switched on (MESHBENCH_ENERGY or energy.enable). Without duty_pct the year runs at draw_ma, the node's average current over the run so far, and is refused until the run has played a minute; measured_by says whether that came from the board's emulated hardware or from airtime, or is duty when a duty cycle was named. soc is the lowest charge of each of the 365 days from 1 January. weather_year is the measured year the panel ran on, or 0 for the stated Scottish months - node.power fetches it.
+**Answers** `node`, `duty_pct`, `soc`, `worst_soc`, `worst_day`, `dead_days`, `weather_year`, `draw_ma`, `measured_by`. Without duty_pct the year runs at draw_ma, the node's average current over the run so far, and is refused until the run has played a minute; measured_by says whether that came from the board's emulated hardware or from airtime, or is duty when a duty cycle was named. soc is the lowest charge of each of the 365 days from 1 January. weather_year is the measured year the panel ran on, or 0 for the stated Scottish months - node.power fetches it.
 
 **Example** - one repeater's year at the filter build's measured duty
 
@@ -5747,7 +5723,7 @@ Say what the open run would have to download before it could start - a node's bu
 
 **Takes** nothing.
 
-**Answers** `needs`, `ready`. One row per missing piece, with the nodes waiting on it and the verb and params that fetch it; ready is true when there is nothing to fetch. A SoftDevice is only known once the image it serves is on disk, so after fetching an nRF52 image, ask again. A row of kind permission is a board nobody has watched start here: its verb allows it. Nothing is downloaded or allowed by asking.
+**Answers** `needs`, `ready`. One row per missing piece, with the nodes waiting on it and the verb and params that fetch it; ready is true when there is nothing to fetch. A SoftDevice is only known once the image it serves is on disk, so after fetching an nRF52 image, ask again. A row of kind permission is a board nobody has watched start here: its verb allows it. `instead`, where there is one, is a build already here that node.set_firmware_only could put those nodes on, for one that is published nowhere. Nothing is downloaded or allowed by asking.
 
 **Example** - check a run can start before pressing Play
 

@@ -71,6 +71,9 @@ where there is a way on, has the button for it. The ones met most often:
 | *settings not saved, so this will be forgotten when MeshBench closes* | make room on the disk, or make the settings folder writable |
 | *port 5000 is not free on this computer* | choose another, or leave it out to have one picked |
 | *no node is running firmware, so there is nothing to send to* | press **Play** first |
+| *The background map cannot be reached* | nothing, unless the map is wanted: nodes, links and results do not need it. **Try again** fetches it |
+| *MeshBench is not allowed to write in …* | save it somewhere else |
+| *… did not start within 90 seconds* | **Start them again**, or **Show me why** |
 | *Nobody sends yet, so a run would measure nothing* | add a companion under **Who sends** |
 
 A setting typed at a console that the firmware holds in memory only, such as a
@@ -222,6 +225,28 @@ is when it goes flat. A node that has run less than a minute is refused with
 "… has not run long enough to measure what it draws: play at least a minute
 first". The verb is `power.year`, which answers `draw_ma` and `measured_by`.
 
+![A year at one node on the map: lowest charge, days flat, and the weather used](images/v3-year-at-node.png)
+
+A node on the map has the same study for itself. Select it, open **Power** and
+press **Run the year** under **A year at this node**. It uses the share of time
+the run measured the node transmitting, and says so when it has sent nothing.
+The first time, it fetches the measured sunshine for the node's place, which
+needs a connection. The verb is `node.energy`; `node.power` is what fetches the
+weather.
+
+The line under the chart names the weather used:
+
+- **Measured sunshine**, one real year for the node's place, from Open-Meteo.
+- **Average months for central Scotland**, 2005 to 2023, when the measured year
+  could not be fetched. A node far from there needs the measured year.
+
+With the average months, the light on a south-facing panel is within 8% of the
+European Commission's PVGIS in every month. The battery comes out a little
+kinder than PVGIS has it: a 10 W panel on a 60 Wh battery, drawing 6 Wh a day,
+is flat on 2.5% of January days here and 4.9% there. Shade from hills and trees,
+and snow on the panel, are not counted, so take the answer as a best case and
+leave some room.
+
 ## The data recorder
 
 ![The data recorder: a relay's current by part, stacked, with every channel the node publishes listed on the left](images/v3-recorder.png)
@@ -315,6 +340,12 @@ If a download fails, its row says why in plain words and the notice offers
 
 The **Download** buttons in System › Firmware, in the firmware chip's list and
 under a Breadboard node's board show the same bar and the same reasons.
+
+A build that is published nowhere, such as somebody's own build named in a
+network they sent, never arrives. The notice says it is not published for this
+computer, and **Use …, already here** puts the waiting nodes on the newest build
+of that kind this computer has, then carries on. The verb is
+`node.set_firmware_only`.
 
 **Stop waiting** closes the notice and leaves the downloads running; they are
 listed in Events and jobs. The verb behind the notice is `run.needs`, which
@@ -412,7 +443,8 @@ and `repo`.
 ### When a build fails
 
 A failed build keeps its job in Events and jobs, marked failed, with the
-reason. `firmware.build_result` answers the last build: `ok`, the `reason`,
+reason. Where the compiler stopped at a line, the reason names it, as in
+*src/Mesh.cpp, line 742, does not compile*. `firmware.build_result` answers the last build: `ok`, the `reason`,
 the last lines as `tail`, and with `full`, the whole log as `text`. While a
 build is running it answers `pending`.
 
@@ -631,6 +663,24 @@ did, which heard it and stayed quiet, and which never heard it. **Read again**
 follows it further as the run goes on. The verb is `packet.journey`, given a
 `node` or a packet `id`.
 
+Beside each node that heard it and stayed quiet is what kept it from relaying:
+
+| It says | What it means |
+|---|---|
+| *a companion, and companions leave relaying to repeaters* | the same is said of a room server |
+| *it only listens* | an observer or an emitter runs no firmware that relays |
+| *it was sent along a set route, and only the nodes named in it relay* | the message was not flooded |
+| *sent to region #north, and it is in no region* | give the repeater the region, or clear the sender's **Scope** |
+| *it heard it only just now, and may still* | repeaters wait their turn; press **Read again** |
+| *its firmware does not say why* | nothing known about the node or the message rules a relay out |
+
+The firmware reports no reason itself, so these are worked out from the node and
+the message. `packet.journey` answers them as `not_relayed_why`.
+
+A companion's **Scope**, under **Messages**, is the region its messages are sent
+to. It offers the regions nodes on this network are in, and takes any other.
+Empty is no region.
+
 ### Checks a script recorded
 
 ![Checks recorded: one passed and one failed, with what was wanted and what came back](images/v3-checks.png)
@@ -669,7 +719,21 @@ Selecting two nodes on the map, Shift-clicking the second, shows the same
 routes there. A pair with no path says
 where the way between them breaks: the nearest two nodes either side of the
 gap, and how far apart they are. It then looks for places new masts would join
-them, and says if there are none. The verb is
+them, and says if there are none.
+
+Nodes already on the map are joined only where the map draws a link that closes,
+and only repeaters carry a route on: a companion or a room server can end one.
+The first route says why it is best: it needs the fewest new masts, or of those
+that need the same, has the fewest hops, or then the shortest longest hop.
+
+![A route that needs one new mast: where it would stand, and the button that puts a repeater there](images/v3-route-new-mast.png)
+
+A route that needs a new mast says where it would stand, how high the ground is
+there and which node is nearest. **Put a repeater there** adds it to the map on
+a 15 m mast, sending at 22 dBm. Once its links are measured, **Find routes**
+again shows the route over it. The verb is `nodes.place`.
+
+The verb behind the search is
 `plan.routes`, given `from` and `to`, or without them, the first and last
 selected nodes.
 
