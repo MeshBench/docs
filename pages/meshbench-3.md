@@ -58,7 +58,7 @@ closing, the next start offers it: **Bring it back** opens it, still unsaved,
 
 ## When something goes wrong
 
-A failure stays on the screen until it is closed. Each says what happened, and
+A failure stays in a strip along the foot of the window until it is closed. With more than one, the newest shows and **2 more** opens the rest. Each says what happened, and
 where there is a way on, has the button for it. The ones met most often:
 
 | It says | What to do |
