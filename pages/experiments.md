@@ -1,11 +1,5 @@
 # Running an experiment
 
-> **This page describes the older window**, the one `meshbench workbench`
-> opens. Its views and menus are named differently in the MeshBench window,
-> where the same tools are under Full, Compare, Experiment, and the Guided goal [Is my firmware change better?](guided.html#is-my-firmware-change-better). The verbs, the numbers and what
-> they mean are the same in both. [MeshBench 3](meshbench-3.html) describes
-> the window the installer opens.
-
 An experiment starts as a question: does my branch relay more than `dev` on
 this network, does raising the hop cap buy delivery or just airtime. The
 machinery exists to answer it credibly: a control arm as the baseline, one
@@ -19,8 +13,8 @@ against the same network, with the results tabulated side by side.
 
 1. **Load the network.** A [shipped `-strict` fixture](fixtures.html) is the
    usual arena. Everything below holds it constant, so pick it first.
-2. **Open the Bench view.** Sweep, Runs, Experiment log, Matrix, Timelines and
-   Configuration, and no map: an experiment is read, not sited.
+2. **Open Full, Compare, Experiment.** It has three tabs: **Set up**,
+   **Results** and **Runs**.
 3. **Set the constants.** `experiment.base` holds what every arm shares, most
    importantly the firmware versions for the roles you are *not* varying. A
    freshly imported node carries no firmware reference at all, which resolves to
@@ -50,16 +44,19 @@ against the same network, with the results tabulated side by side.
    in neither. Two arms that deliver identically can still differ in what their
    firmware read from the chip, and this is where that shows.
 
-![The Bench view: the sweep definition, past runs, the experiment log and per-node timelines](images/view-bench.png)
+![Compare, Experiment, Set up: two builds compared, the senders, seeds and run length](images/v3-experiment.png)
 
-The numbered steps above are the Bench view's **Sweep** panel, top to
-bottom; **define** stores the matrix and **run it** starts it.
+The button at the foot of **Set up** says how many runs it will make and how
+much simulated time they cover.
 
 :::ways
 ::gui
-Everything is on the **Sweep** panel in the order listed above. The **Runs**
-panel fills as each cell completes, and **Results** tabulates the arms side
-by side.
+On **Set up**: tick the builds under **What changes between runs** and press
+**Use this build**, or **Compare these** with several ticked. **Try a setting
+at several values** multiplies the arms by that setting. Add companions under
+**Who sends**, set the seeds and the length of each run, and press **Run**. The
+**Runs** tab fills as each finishes, and **Results** sets the arms side by
+side. A run nobody sends in is refused, since it would measure nothing.
 ::socket
 ```json
 {"id":1,"method":"experiment.senders","params":{"senders":["Abernethy Repeater","Largo Law","Cluny Clay","West Lomond"]}}

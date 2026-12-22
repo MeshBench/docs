@@ -1,34 +1,24 @@
 # Testing a repeater
 
-> **This page describes the older window**, the one `meshbench workbench`
-> opens. Its views and menus are named differently in the MeshBench window,
-> where the same tools are under Full, Compare: Experiment and Load sweep. The verbs, the numbers and what
-> they mean are the same in both. [MeshBench 3](meshbench-3.html) describes
-> the window the installer opens.
-
 A worked example from an empty workbench to an answer about a real repeater:
 does adding it help, and what does it cost the network.
 
 ## 1. Load a network
 
-**File**, then **Open a saved network**, and choose `fixture-scotland-strict`. 161 real nodes
-from ScotMesh with the transport regions the real ones hold.
-
-The view switcher along the top selects what kind of work you are doing. Start
-in **Plan**.
-
-![The view switcher](images/crop-viewbar.png)
+From the menu at the top left, **Open**, and choose **Scotland strict**, listed
+under **Shipped with MeshBench**: 161 nodes with the transport regions the
+real ones hold. Then switch to **Full**.
 
 ## 2. Place the repeater
 
 :::ways
 ::gui
-In **Plan**, choose the *place* tool on the map's toolbar and click where the
-site is - it puts down a repeater unless another kind is chosen. Then set its
-height and transmit power in the Inspector: height above ground matters more
-than power on almost every link.
+Right-click the map where the site is and choose **Place a node here**, name it
+and leave its kind as a repeater. Click it, and its **Overview** opens at the right, with its name, antenna, gain and height.
+Height above ground matters more than power on almost every link.
 
-![The map toolbar](images/crop-place-tool.png)
+A position, height or power that cannot be is refused, and the message says
+what is wrong with it.
 ::socket
 ```json
 {"id":1,"method":"nodes.place","params":{
@@ -68,17 +58,15 @@ reports no error while doing so.
 
 :::ways
 ::gui
-The **Fleet** panel sets regions for every node of a kind at once - type them
-space-separated and press **set regions**. For a node placed by hand, the
-**Provisioning** panel's *define a region from the study area* toggle covers
-the common case at the next firmware start. One specific node is a job for the
-socket or a client; its window's Settings tab shows what it holds.
+**Run**, **Change many nodes** has **Regions on every node**: type them
+separated by spaces and press **Give every node these**. A running node is told
+straight away. For one node, use the socket or a client.
 
 Either spelling is accepted here: MeshBench strips a leading `#` where the
 console needs the bare name, so `sco` and `#sco` set the same region. The
 `#` only ever matters on a packet's scope.
 
-![The Fleet panel's regions controls](images/crop-fleet-regions.png)
+![Run, Change many nodes: a command for every node, and the regions they all hold](images/v3-change-many.png)
 ::socket
 ```json
 {"id":2,"method":"nodes.regions","params":{"node":"Test Site","regions":["sco"]}}
@@ -97,18 +85,22 @@ _, err := wb.Call(ctx, "nodes.regions", map[string]any{
 :::
 
 The node's *default scope* - what it sends on when nothing says otherwise - is
-a separate setting, applied at import or through the provisioning panel, not by
-this verb.
+a separate setting, applied at import or by the provisioning verbs, not by
+this one.
 
 ## 4. Start firmware and watch it
 
-**Simulation**, then **Start firmware on every node**. Every node launches a real MeshCore build,
-and is told its name, position, clock and regions. The count in the status bar
-reaches the node total when they are all up.
+Press **Play**. The firmware starts before the clock moves: every node runs a
+real MeshCore build, and is told its name, position, clock and regions. **Real
+firmware** in the top bar counts the nodes that are up.
 
-Press play. In **Run**, the Events panel lists every transmission, reception and
-miss with a cause, so "it did not arrive" and "it arrived 3 dB under the
-demodulator floor" are different lines.
+The **Events** tab under the map lists every transmission, reception and miss
+with a cause, so "it did not arrive" and "it arrived 3 dB under the demodulator
+floor" are different lines.
+
+Placing, moving, deleting or changing a node starts the run again from the
+beginning, with the firmware back up. **Undo** beside the message puts back
+what was deleted.
 
 ## 5. Ask the node what it believes
 
@@ -117,11 +109,11 @@ the quickest way to check configuration actually landed:
 
 :::ways
 ::gui
-Double-click the node (or find it in the **Nodes** panel) to open its own
-window, on the **Console** tab. Type the command and press Enter; the reply
-arrives when the engine next steps.
+Click the node and open its **Console** tab. Type the command and press Enter;
+the reply arrives when the clock next moves, so press Play if the run is
+paused.
 
-![A repeater's console: the command, and the node's own answer](images/node-console.png)
+![A node's console in the window](images/v3-console.png)
 ::socket
 ```json
 {"id":3,"method":"console.type","params":{"node":"Test Site","command":"get repeat"}}
@@ -144,14 +136,18 @@ Useful commands: `get name`, `get repeat`, `get flood.max`, `get path.hash.mode`
 ## 6. Measure the difference it makes
 
 The question is comparative, so run it as a sweep with the site present in one
-arm and absent in the other. In **Bench**, set the senders first: `spread`
-rather than adjacent, so they contend with the mesh rather than with each other.
+arm and absent in the other. **Compare**, **Experiment** varies builds and
+settings; for a site, run the experiment, **Save** the network without the
+site under another name, and run the same experiment there. Choose senders
+spread across the map rather than next to each other, so they contend with the
+mesh rather than with themselves.
 
-![The senders panel](images/crop-senders.png)
+![Compare, Experiment, Set up](images/v3-experiment.png)
 
-Then start it, and watch each run complete.
+**Compare**, **Load sweep** asks how the mesh holds up instead: one node sends
+every 2 s, 1 s, 500 ms and 250 ms, six times over.
 
-![Runs completing](images/crop-runs.png)
+![Compare, Load sweep](images/v3-load-sweep.png)
 
 ## 7. Read the result
 
@@ -191,6 +187,13 @@ for testing a driver against it. `delivered` is false when the node has no
 firmware or its chip does not read that kind.
 
 :::ways
+::gui
+**Connect**, **Fault injection**, **A radio receives a bad packet**. Pick the
+node, pick a packet from the run or **Paste bytes instead**, choose **Fine**,
+**Bad checksum**, **Bad header** or **No checksum**, and press **Deliver it**.
+The two timing kinds are for scripts.
+
+![Connect, Fault injection: a packet handed to one node's radio with a bad checksum](images/v3-faults.png)
 ::socket
 ```json
 {"id":4,"method":"radio.deliver","params":{"node":"Test Site","hex":"1500348b2db7","as":"no_crc"}}

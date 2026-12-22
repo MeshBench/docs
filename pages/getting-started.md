@@ -19,8 +19,9 @@ modelled.
   network covers Scotland and Ireland, and the ground under its links is
   roughly 500 MB of terrain.
 - **A connection on first use.** Firmware builds, terrain and board images
-  are fetched once and kept. MeshBench names each download and its size
-  before fetching it; see
+  are fetched once and kept. MeshBench names each build and board image and
+  its size before fetching it; terrain is fetched only once it is allowed, in
+  Settings, Map and ground. See
   [When something has not been downloaded](meshbench-3.html#when-something-has-not-been-downloaded).
 
 ## Install
@@ -53,7 +54,8 @@ What draws the window differs by system, and matters only when it is missing:
   through Windows Update.
 - **Linux** uses WebKitGTK 4.1. The `.deb` installs it as a dependency and
   the AppImage carries its own. The plain `.tar.gz` and `.zip` archives carry
-  neither, and suit a machine that already has it.
+  neither. Start them with `start-meshbench.sh`, which opens MeshBench or names
+  the libraries this computer lacks and the command that installs them.
 
 The [per-platform notes](https://github.com/MeshBench/meshbench/blob/main/docs/install.md)
 cover the macOS and Windows signing caveats.
@@ -145,3 +147,14 @@ step, described with each platform's caveats in the
 [install notes](https://github.com/MeshBench/meshbench/blob/main/docs/install.md).
 Emulated boards are Linux-first; the native firmware path, which every
 study and CI gate uses, has no platform-specific parts.
+
+## Where files are kept
+
+| | Linux | what is in it |
+|---|---|---|
+| Settings | `~/.config/meshbench` | preferences, saved networks and boards, and unsaved work being kept |
+| Downloads | `~/.cache/meshbench` | firmware, terrain, map tiles, emulators |
+| The window's own | `~/.cache/meshbench3`, `~/.local/share/meshbench3` | what the web view that draws the window keeps |
+
+Removing the package leaves these, so installing again finds everything where
+it was. Delete them to start afresh; saved networks go with the first.

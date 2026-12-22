@@ -9,7 +9,7 @@ meshbench dev -from ~/src/MeshCore
 ```
 
 ```
-building simple_repeater from /home/alex/src/MeshCore
+building simple_repeater from /home/me/src/MeshCore
 simple_repeater local-fix-relay-suppression (native)   0.6 MB
   in the workbench's firmware library
   assigned to every simple_repeater node

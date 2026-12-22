@@ -267,6 +267,11 @@ that board do that thing.
 | `Ebyte_EoRa-S3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
 | `Heltec_E290` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | |
 | `heltec_tracker_v2` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
+| `Tbeam_SX1262` | ESP32 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
+| `Station_G3_ESP32` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
+| `LilyGo_TBeam_1W` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
+| `Heltec_Wireless_Paper` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
+| `Heltec_E213` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
 | `Station_G2` | ESP32-S3 | - | | | | | | | | |
 | `Heltec_v2` | ESP32 | - | | | | | | | | |
 
@@ -294,6 +299,13 @@ failed. The `Heltec_E290` runs and floods, but its e-paper panel is not drawn.
 The `heltec_tracker_v2`'s front-end module is switched by the radio rather than
 by a GPIO, and its `fem` column has not been measured. The `power` column has
 not been measured for either board.
+
+A board with a wiring but no passing check is still offered: Play says nobody
+has seen it run, and **Run it anyway** starts it (`sim.unverified_wiring`).
+
+Meshtastic's own nRF52 images start on all six nRF52 boards above. A fresh one
+has no region set, and sends nothing until it is given one, as on the real
+board.
 
 **Measured one board at a time on an idle machine.** Several emulators at once
 will make a twelve core machine fall behind the wall clock, and a board that is

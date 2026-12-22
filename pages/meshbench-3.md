@@ -40,6 +40,43 @@ are `breadboard.do` with `bench.clear` and `bench.close`. A script that places
 nodes with `breadboard.do nodes.place` adds them to the parts already drawn,
 and a name already on the bench is refused rather than placed twice.
 
+## Saving, undoing and getting work back
+
+**Save** is in the menu at the top left, and a dot on the tab marks a network
+with unsaved changes. A save that fails says why and offers **Save it somewhere
+else**.
+
+Deleting nodes, clearing the bench and putting a template on it can be undone:
+the message that says it happened has **Undo** (`nodes.undelete`). Starting a
+run again, and saving over another network, ask first.
+
+![The question at the start: bring back your last work?](images/v3-recover.png)
+
+What is not saved is kept every few seconds. If MeshBench stops without
+closing, the next start offers it: **Bring it back** opens it, still unsaved,
+**Not now** offers it again next time, and **Discard it** lets it go.
+
+## When something goes wrong
+
+A failure stays on the screen until it is closed. Each says what happened, and
+where there is a way on, has the button for it. The ones met most often:
+
+| It says | What to do |
+|---|---|
+| *lat is 560, which is outside -90 to 90*, and the same for a power, height or gain | correct the value; nothing was changed |
+| *a node needs a name*, or *there is already a node called …* | type another name |
+| *it is cut short: 310 of its 512 blocks are here, so download it again* | the firmware file did not arrive whole |
+| *… is damaged and cannot be read*, or *stops part way through* | the saved network was cut short when it was copied; use another copy |
+| *the defaults are in use, and the old file is kept as …* | the settings could not be read; nothing is lost |
+| *settings not saved, so this will be forgotten when MeshBench closes* | make room on the disk, or make the settings folder writable |
+| *port 5000 is not free on this computer* | choose another, or leave it out to have one picked |
+| *no node is running firmware, so there is nothing to send to* | press **Play** first |
+| *Nobody sends yet, so a run would measure nothing* | add a companion under **Who sends** |
+
+A setting typed at a console that the firmware holds in memory only, such as a
+region, is listed on the node as **not saved**, with **Save on the node**. On a
+Breadboard, **Add to its start-up script** types it at every start.
+
 ## Running a node on a real board
 
 On a Breadboard, a node runs either on this computer, as MeshCore built for
@@ -398,6 +435,10 @@ off. To run it:
 2. Press **Turn floating point on at reset and restart** (`node.apply_fix`).
    The board stops, the setting is saved with its build, and it starts again.
 
+For a crash with no known fix, the Overview offers **Go back to** the build the
+node ran before (`node.previous_firmware`), where there was one, and **Copy the
+report**, which has the panic line and the console's last lines.
+
 The setting stays with the build, so every node running that build starts the
 same way. To turn it off again, open the build in the firmware library and
 untick it (`firmware.update` with `coproc_at_reset` off). `node.apply_fix`
@@ -602,6 +643,19 @@ capture file is being written, every check so far is written beside it under
 the capture's name with `.results.json`, so the verdicts travel with the
 frames they are about. `test.results` lists them.
 
+### Traffic, and when a run passes
+
+![Run, Schedule and checks: two companions sending on a timer, and a pass condition](images/v3-schedule.png)
+
+**Run**, **Schedule and checks** has a node send at a stated time, once or
+repeating, and lists what must be true for the run to pass. Traffic starts from
+the nodes' own firmware: **Send an advert** on a node's Overview asks its
+firmware for one. A message carries the run's own time, shown in
+UTC, so the same run has the same messages.
+
+**Run**, **Events and jobs** lists long work, such as measuring links or a
+download, with a button that stops it.
+
 ## Routes
 
 ![Explain, Routes: the paths between two nodes, best first, and the same routes drawn on the map](images/v3-routes.png)
@@ -611,9 +665,14 @@ from two lists, best first, with the hops each passes through and its longest
 hop. **Draw them on the map** shows them on the map without changing what is
 selected, so the panel stays open; hovering a route on the map draws it alone.
 Selecting two nodes on the map, Shift-clicking the second, shows the same
-routes there. A pair with no path, even with new masts, says so. The verb is
+routes there. A pair with no path says
+where the way between them breaks: the nearest two nodes either side of the
+gap, and how far apart they are. It then looks for places new masts would join
+them, and says if there are none. The verb is
 `plan.routes`, given `from` and `to`, or without them, the first and last
 selected nodes.
+
+![Explain, Routes: no links join the two, with the nearest pair and the distance between](images/v3-route-gap.png)
 
 ## Setting up an experiment
 
