@@ -1,68 +1,118 @@
 # The firmware library
 
-Every build MeshBench knows about, whether it is on this machine or merely
-published, and what each node is running.
+**Settings > Firmware** shows what the open network runs, whether anything
+newer is out, and every build there is for each board, published or already on
+this computer.
 
-![The firmware library: every build, its role, size and how many nodes run it](images/firmware-library.png)
+![The Firmware page: what the network runs at the top, then every build for a RAK 4631](images/firmware-library.png)
 
-Three parts of it, in reading order.
+## What the network runs
 
-**Filters and search.** `on disk only` hides everything that would need a
-download, `boards only` hides the host builds, `native only` does the reverse.
-The search box matches role, version or board, because those are the three
-things people actually look for: they type `1.17`, or `companion`, or the board
-on the desk.
+**On your network** has one line for each build in use: how many nodes run it,
+its version, and where it stands (`firmware.fleet`).
 
-**The key.** `native` in green is a build compiled for this machine.
-`board` in orange is emulated hardware: the image people flash, run unmodified
-inside an emulator. The count beside it is how many builds the catalogue knows.
-
-**Storage, and the button that saves an afternoon.** `wipe every node's
-memory` deletes the persisted per-node state. Nodes keep their identity and
-preferences between runs, as hardware does, and that is a trap when comparing
-two firmware builds: **saved preferences beat a compiled default**, so a node
-that has run before loads its old value and never reaches the changed one. Both
-arms of a comparison then return identical numbers and the change looks inert.
-Identities regenerate from the run seed, so a wipe costs nothing but the next
-boot.
-
-## Columns
-
-| column | meaning |
+| the line says | what the button does |
 |---|---|
-| role | the MeshCore application: `simple_repeater`, `companion_radio`, `simple_room_server` |
-| version | a per-role release tag, `repeater-v1.17.0`, not a bare `v1.17.0` |
-| board | `native` for a host build, or the board an emulated image is for |
-| on disk | size if it is here, or a `download` button if it is not |
-| in use by | how many nodes in the current scenario run it |
+| The newest release | nothing to do |
+| v1.19.0 is out | **Update 8** downloads it, sets those nodes to it and restarts the running ones |
+| Not downloaded, so these cannot start | **Download** fetches the build they are set to |
+| Not on this computer, and nobody publishes it | **Use v1.19.0** sets them to a build that can be had |
+| Your own build | nothing: a build from a file has no newer release |
 
-**A board image's role carries its transport.** Upstream publishes a companion
-once per way of talking to it, so one board has a `companion_radio_usb` and a
-`companion_radio_ble` and they are different images for the same application.
-The role column says which, because picking the wrong one gives a node that
-boots, runs and cannot be reached: a build listening on Bluetooth answers
-nothing on the serial port.
+**Update all** does every line that has something newer. Pressing the version
+opens the builds for that board.
 
-Native builds have no such split. The host binary is reached over a pseudo
-terminal whatever it is, so its role is the bare `companion_radio`.
+**Check for new releases** asks every [source](#sources) what it has published
+(`firmware.sources.check`). MeshBench asks at no other time, and the page says
+when it last did.
 
-**Versions are per role.** Upstream tags one role at a time and so do the native
-builds, so `companion-v1.17.0` and `repeater-v1.17.0` are different releases.
-Asking for a bare `v1.17.0` resolves nothing and reports "no native builds
-published", which points at the release rather than at the string that caused it.
+## Finding a build
 
-## Assigning firmware
+Pick a device down the side. **This computer** is MeshCore built for the
+computer itself: a whole network can run it, and a run repeats exactly. Under
+it are the boards with builds already here, with how many, and then the rest.
+**Every device** shows them all together, and **Show … it cannot run** adds
+the boards MeshBench does not emulate, whose builds are for flashing onto a
+real one.
 
-`use for role` sets every node of that role to that build. It never changes what
-a node *is*: a companion asked to run a repeater build would be a different node
-type, so the button is scoped to the role and says so.
+Each line is one publisher's build of one program, newest first. Two releases
+show, and **more releases** opens the older ones.
 
-For an emulated board image the same button applies, with one thing worth
-knowing before pressing it: **every node it lands on becomes its own emulator**,
-running in real time and costing about a core. The tooltip says how many nodes
-that would be. Eight saturate a twelve-core machine, and past that nothing
-reports an error - boots stretch and simulated time falls behind the wall clock,
-which reads as a mesh that has gone quiet.
+![The builds for a RAK 4631, filtered to Bluetooth companions](images/firmware-filters.png)
+
+| filter | what it keeps |
+|---|---|
+| Search | a board, a publisher or a version, on every device at once |
+| Source | one publisher, or **Your own builds** |
+| Repeater, Companion, Room server | that program |
+| Other | everything else: sensors, observers, forwarders and modems |
+| Connects by | for a companion: USB, Bluetooth or Wi-Fi |
+| Downloaded | only what is on this computer |
+
+**A companion is published once for each way of talking to it**, and they are
+different images for the same program. A Bluetooth companion says nothing on
+the serial port, so a node on the wrong one boots, runs and cannot be reached.
+Some projects publish one companion with more than one way in: ZephCore's for
+the Heltec V4 answers over USB and over Bluetooth. **Connects by** lists a build
+by what its name says.
+A companion for this computer has no such split.
+
+:::ways
+::gui
+**Settings > Firmware > Builds**: the device list and the filters.
+::socket
+```json
+{"id":1,"method":"firmware.devices","params":{"role":"repeater"}}
+{"id":2,"method":"firmware.shelf","params":{"device":"RAK_4631","role":"companion","variant":"ble"}}
+```
+::python
+```python
+for line in wb.firmware.shelf(device="RAK_4631", role="companion", variant="ble"):
+    print(line["source_name"], line["builds"][0]["label"])
+```
+:::
+
+## Putting it on nodes
+
+1. Press **Download** on the build. The file is held to the checksum its
+   publisher gives, where there is one.
+2. Press **Use on…**. The nodes of that role are listed with what each runs
+   now.
+3. Tick the nodes and press **Use on … nodes** (`firmware.set` with `nodes`).
+   The running ones restart on it.
+
+![Use on…: the repeaters, what each runs, and the button that sets them](images/firmware-use-on.png)
+
+For a build for this computer every node starts ticked. For a board's build
+none does, because **each node becomes its own emulator**, running at about
+real time and costing about a processor core. One or two at a time is what a
+computer keeps up with. Past that nothing reports an error: simulated time
+falls behind the clock on the wall, which reads as a mesh gone quiet.
+
+A build never changes what a node is. A companion is not offered a repeater's
+build, and the panel says when no node of that role is on the network.
+
+**Details** on a downloaded build shows its file, removes it from this
+computer, and holds what MeshBench has been told about it.
+
+### What a node remembers
+
+Nodes keep their identity and preferences between runs, as hardware does, and
+**a saved preference beats a compiled default**. A node that has run before
+loads its old value and never reaches the one a new build changed, so both arms
+of a comparison return the same numbers. `node.wipe` puts one node back to
+factory, and `firmware.wipe` does every one of them. Identities come from
+the run's seed, so a wipe costs nothing but the next boot.
+
+## Sources
+
+**Sources** lists where builds come from, with how many each has and how many
+run here. MeshCore's own releases, the builds for this computer, and four
+projects come with MeshBench: jhuebert, EasySkyMesh, wadamesh and ZephCore,
+which is MeshCore on Zephyr instead of Arduino. **Add a source…** takes a
+GitHub owner and name, or a folder; [where firmware comes
+from](meshbench-3.html#where-firmware-comes-from) has the steps and what it
+refuses.
 
 ## Getting a build in from outside
 
@@ -85,8 +135,8 @@ lines, which they would refuse one by one; see
 
 ### Browsing for your own builds
 
-**System > Firmware > Builds** has **Browse…**, for one file or several, and
-**Browse a folder…**, which reads every build under a folder five levels down,
+**Add your own**, at the top of **Settings > Firmware**, has **Browse…**, for
+one file or several, and **Browse a folder…**, which reads every build under a folder five levels down,
 such as a PlatformIO `.pio/build`. Nothing is imported yet: each file is read
 first, from its bytes rather than its name, and shown as a row.
 
@@ -113,7 +163,7 @@ so they boot exactly as a published build does.
 
 :::ways
 ::gui
-**System > Firmware > Builds**: **Browse…** and **Browse a folder…**.
+**Settings > Firmware > Add your own**: **Browse…** and **Browse a folder…**.
 ::socket
 ```json
 {"id":1,"method":"firmware.inspect","params":{"paths":["/home/me/MeshCore/.pio/build"]}}
@@ -162,7 +212,7 @@ refused, and the build stays as it was.
 
 :::ways
 ::gui
-The build's details in **System > Firmware > Builds**: **Auto-reload on
+The build's details in **Settings > Firmware > Builds**: **Auto-reload on
 change**, **Reload now**.
 ::socket
 ```json
@@ -171,9 +221,33 @@ change**, **Reload now**.
 ```
 :::
 
+## Checking a board
+
+**Board checks** is what each board was last seen to do under one build, booted
+in its emulator (`board.matrix`). **Check** runs one board, and takes a few
+minutes (`board.probe`). Checks run one at a time, because several emulators at
+once make a board late, and a late board looks like a broken one.
+
+![The board checks: a row for each board and a tick for each thing it did](images/board-checks.png)
+
+| column | what a tick means |
+|---|---|
+| Published | the build exists for this board, and its download is intact |
+| Starts | the firmware started and stayed up |
+| Radio, Sends | it put its own advert on the air |
+| Hears | it received another node |
+| Passes on | it forwarded somebody else's packet |
+| Amplifier | the front-end module was switched in while it sent |
+| Console | it answered a command typed at it |
+| After idle | it still answered after 15 seconds of nothing |
+
+Hovering over a cell gives what was seen. A board with no amplifier has a dash,
+and a dot is something not checked. A board marked *check again* was checked
+under another emulator than the one here, so its row is worth running again.
+
 ## Flashing a blank board
 
-**System > Firmware > Blank board** puts a board on the mesh as it comes out of
+**Settings > Firmware > Blank board** puts a board on the mesh as it comes out of
 the box and plugs it into this computer over USB, so a web flasher writes
 MeshCore onto it as it would onto real hardware. What was written then goes into
 the library as a build for that board.

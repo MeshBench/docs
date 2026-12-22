@@ -133,7 +133,7 @@ pairing, its range and its timing are not the board's.
 
 | It says | What happened |
 |---|---|
-| … companion is on its own Bluetooth, and the workbench is not connected to it: connect to it first … | the board runs the Bluetooth companion build, whose serial port carries only a console, so a phone would reach nothing; connect the workbench to the board with its PIN first |
+| … companion is on its own Bluetooth, and the workbench is not connected to it: connect to it first … | the board runs a Bluetooth companion build, whose serial port carries only a console, so a phone would reach nothing; connect the workbench to the board with its PIN first |
 | this computer's Bluetooth already carries …, and it carries one node at a time: stop serving that one first | one node is on the computer's Bluetooth at a time |
 | this computer has no Bluetooth adapter that can advertise | Linux found no adapter offering both a GATT server and advertising |
 | this computer's Bluetooth service (BlueZ) is not running | Linux: the `bluetooth` service is stopped |
@@ -168,18 +168,27 @@ the Bluetooth endpoint.
 
 ### A board's own Bluetooth
 
-An emulated board running MeshCore's Bluetooth companion build
-(`companion_radio_ble`) has Bluetooth of its own, on the nRF52 boards such as
-the RAK4631 and the ESP32 ones such as the Heltec V3 and the T-Beam, and the workbench connects
-to it as a phone would. This runs MeshCore's own Bluetooth transport: the board advertises,
-accepts the connection, checks the PIN, encrypts the link and carries the
-companion protocol over its serial service. Nothing needs a Bluetooth adapter,
-on any system, because the workbench plays the phone in software.
+An emulated board whose build has Bluetooth offers it, and the workbench connects
+to it as a phone would. This runs the firmware's own Bluetooth transport: the
+board advertises, accepts the connection, checks the PIN, encrypts the link and
+carries the companion protocol over its serial service. Nothing needs a
+Bluetooth adapter, on any system, because the workbench plays the phone in
+software.
+
+| Board | Which builds have it |
+|---|---|
+| nRF52, such as the RAK4631 | every build: the radio is part of the chip, and a repeater advertises when it is told to start an update |
+| ESP32, such as the Heltec V3 and the T-Beam | every build with a Bluetooth controller MeshBench recognises, whatever the build is called |
+
+MeshCore's own is `companion_radio_ble`. A build that carries Bluetooth beside
+USB under another name has it too: ZephCore's companions, which are built on
+Zephyr rather than Arduino, are published as one `companion_radio`.
 
 ![Connect > Network: a board with Bluetooth, before connecting](images/network-bluetooth.png)
 
 1. Put a board with Bluetooth on the bench, such as the RAK4631 or the
-   Heltec V3, choose the `companion_radio_ble` build for it, and press Play.
+   Heltec V3, choose a companion build with Bluetooth for it, such as
+   `companion_radio_ble`, and press Play.
 2. Open **Connect > Network**, or the node's **Connect** tab. Each running
    board with Bluetooth has a card.
 3. Type the six-digit PIN the board shows on its screen and press **Connect**.
@@ -187,7 +196,7 @@ on any system, because the workbench plays the phone in software.
    says **Connecting…**, then **Pairing…**, then **Connected over Bluetooth**.
 4. Connect an app to the node from its **Connect** tab, over Wi-Fi (TCP), USB
    or a serial port. Its frames now travel over the Bluetooth link, so the app
-   talks to MeshCore's Bluetooth companion exactly as a phone app does.
+   talks to the board's Bluetooth companion as a phone app does.
 
 ![Connect > Network: the same board, connected and paired](images/network-bluetooth-connected.png)
 
@@ -195,6 +204,13 @@ on any system, because the workbench plays the phone in software.
 advertising again.
 
 ![Connect > Network: a Heltec V3, its Bluetooth connected, its Wi-Fi off](images/network-bluetooth-esp32.png)
+
+**How it pairs.** The workbench asks first for the older passkey pairing, which
+MeshCore's builds use. A board that accepts only LE Secure Connections refuses
+or hangs up; the workbench then connects again and pairs that way, with the same
+PIN. The card stays on **Pairing…** throughout. ZephCore's companions are of the
+second kind. With no PIN given, the workbench connects without pairing, and a
+board that requires a pairing refuses its serial service.
 
 An ESP32 board has a Wi-Fi card under its Bluetooth one. The two are separate
 radios, and a board can use both at once.
@@ -224,21 +240,25 @@ _, err := wb.Call(ctx, "bluetooth.connect", map[string]any{"node": "BLE Test", "
 
 **What it refuses, and why:**
 
-- On an ESP32 board, a build whose Bluetooth controller the workbench cannot
-  find is refused when the run starts, with `this build's Bluetooth controller
-  is not one MeshBench knows: it was built on a framework MeshBench has no
-  signatures for`. Espressif's controller is closed and is not run; the
-  workbench plays it instead, and finds where the build calls it by
-  signature. The signatures cover arduino-esp32 2.0.17, which MeshCore's ESP32
-  builds use.
+- On an ESP32 board, a build published as a Bluetooth one
+  (`companion_radio_ble`) whose controller the workbench cannot find is refused
+  when the run starts, with `this build's Bluetooth controller is not one
+  MeshBench knows: it was built on a framework MeshBench has no signatures
+  for`. Espressif's controller is closed and is not run; the workbench plays it
+  instead, and finds where the build calls it by signature. The signatures cover
+  arduino-esp32 2.0.17, which MeshCore's ESP32 builds use, and on the ESP32-S3
+  the Zephyr that ZephCore 1.19.1 is built on.
 - `has no Bluetooth to connect to: it runs a build without it` for a node whose
-  build has none.
+  build has none, or an ESP32 build of any other name whose controller is not
+  recognised.
 - `is already connected, or connecting; bluetooth.disconnect it first` for a
   second connection to the same board.
 - `the PIN is six digits` for anything else in the PIN field.
 - `wrong PIN - it does not match the one on the board's screen` when the board
   rejects the PIN during pairing. The card shows the reason and offers the PIN
   field again.
+- `the board refused pairing because it was asked too often - wait a moment and
+  connect again` after repeated wrong PINs, on a board that counts them.
 - A board that stops or restarts ends its link as `failed`, with the link lost.
 
 On an nRF52 board the link runs on the emulated radio's own timing, so it is
@@ -413,6 +433,11 @@ where the application was, and a restart finds the board as the update left
 it. Send the application again, or pin the node to another build, which
 MeshBench lays in flash afresh. A wipe (`node.wipe`) clears the bootloader
 too, back to the maker's.
+
+An update that stops part way leaves the board the same: no firmware, waiting
+in its bootloader, as a real one does. The Device tab says *An update has
+cleared the board's firmware and nothing has followed it*, and either way back
+works. A node changed to another board starts on that board's own bootloader.
 
 :::ways
 ::gui

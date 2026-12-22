@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 335 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 337 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -74,13 +74,13 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Project** - [`project.copy`](#project-copy) · [`project.list`](#project-list) · [`project.new`](#project-new) · [`project.open`](#project-open) · [`project.save`](#project-save)
 
-**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.apply_fix`](#node-apply-fix) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
+**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
 
 **Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
 **Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
 
-**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.build_ref`](#firmware-build-ref) · [`firmware.build_result`](#firmware-build-result) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.built_record`](#firmware-built-record) · [`firmware.choices`](#firmware-choices) · [`firmware.comeback`](#firmware-comeback) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.import`](#firmware-import) · [`firmware.import_many`](#firmware-import-many) · [`firmware.inspect`](#firmware-inspect) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.reload`](#firmware-reload) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.watch`](#firmware-watch) · [`firmware.watching`](#firmware-watching) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
+**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.build_ref`](#firmware-build-ref) · [`firmware.build_result`](#firmware-build-result) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.built_record`](#firmware-built-record) · [`firmware.choices`](#firmware-choices) · [`firmware.comeback`](#firmware-comeback) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.devices`](#firmware-devices) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.fleet`](#firmware-fleet) · [`firmware.import`](#firmware-import) · [`firmware.import_many`](#firmware-import-many) · [`firmware.inspect`](#firmware-inspect) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.reload`](#firmware-reload) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.shelf`](#firmware-shelf) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.watch`](#firmware-watch) · [`firmware.watching`](#firmware-watching) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
 
 **Console and fleet** - [`console.cli`](#console-cli) · [`console.read`](#console-read) · [`console.type`](#console-type) · [`fleet.replies`](#fleet-replies) · [`fleet.send`](#fleet-send)
 
@@ -244,7 +244,7 @@ Every command this workbench has been driven with, newest last, and when the pro
 
 **Takes** nothing.
 
-**Answers** `started_ms`, `count`, `entries`. Each entry is a sequence number, a wall-clock time, the verb, how many nodes there were when it ran, a short rendering of its argument, and the error where it was refused, because a refusal is part of how a session got here. The polls, the interface-only verbs and the workers' own callbacks are left out, and only the last few hundred commands are kept. `started_ms` is when this process started, which is how a driver tells the session it has been talking to all along from one that has been restarted under it.
+**Answers** `started_ms`, `count`, `entries`. Each entry is a sequence number, a wall-clock time, the verb, how many nodes there were when it ran, a short rendering of its argument, its parameters whole in `call` so that it can be run again, and the error where it was refused, because a refusal is part of how a session got here. The polls, the interface-only verbs and the workers' own callbacks are left out, and only the last few hundred commands are kept. `started_ms` is when this process started, which is how a driver tells the session it has been talking to all along from one that has been restarted under it.
 
 **Example** - ask how this session got here
 
@@ -543,28 +543,6 @@ Report what one node's antenna is and which way it points.
 ```
 
 **Client** `node.antenna`
-
-### `node.apply_fix`
-
-Make the fix a crashed emulated board's row names under crash.fix - today one: a build that uses the floating point unit before its scheduler starts has the unit turned on at reset - then start the board again.
-
-**Takes**
-
-| parameter | type | | what |
-|---|---|---|---|
-| `node` | string | required, primary | the crashed node; refused when absent, unknown, or when its row names no fix |
-
-**Answers** `node`, `fix`, `restarted`. `fix` is the fix made, as the row named it (coproc_at_reset). The setting is kept with the build, so every node running it starts that way from now on; firmware.update turns it off again. Refused, saying so, for a node that has not crashed in a way the workbench knows a fix for.
-
-**Example** - start a fork's build that crashed with a Coprocessor exception with its floating point unit on
-
-```json
-{"id":1,"method":"node.apply_fix","params":{"node":"Heltec"}}
-```
-
-Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
-
-**Client** `node.apply_fix()`
 
 ### `node.boardview`
 
@@ -2605,7 +2583,7 @@ Report everything known about one build: where it is, what it is, and what has b
 | `role` | string | optional | which role, when one label carries more than one |
 | `board` | string | optional | which board; absent means a build for this machine |
 
-**Answers** `role`, `version`, `board`, `native`, `on_disk`, `path`, `settings_path`, `bytes`, `modified`, `in_use`, `kind`, `bootable`, `flash_mb`, `coproc_at_reset`, `card_required`, `dialect`, `notes`, `linux`, `linux_presets`, `linux_placeholders`, `linux_runs_in`. Answered from the library, so a published build nobody has fetched is described too: `on_disk` is then false and `path` and `bytes` are empty. `in_use` counts the nodes pinned to it, `kind`, `bootable` and `flash_mb` are read from a board image and say nothing about a native build, `settings_path` is where its settings would be written whether any exist or not, and `modified` is absent for a build not on this machine. A label naming more than one build is refused rather than guessed at. For a build for this machine, `linux` is how it is started as a program for a Linux board (null when it is a MeshBench native build), `linux_presets` the starting points offered for one, `linux_placeholders` what its command line may name, and `linux_runs_in` where such a program runs here: `this computer` on Linux, `a Linux VM` on Windows and macOS, which start it in a small virtual machine fetched under Setup.
+**Answers** `role`, `version`, `board`, `native`, `on_disk`, `path`, `settings_path`, `bytes`, `modified`, `in_use`, `kind`, `bootable`, `flash_mb`, `card_required`, `dialect`, `notes`, `linux`, `linux_presets`, `linux_placeholders`, `linux_runs_in`. Answered from the library, so a published build nobody has fetched is described too: `on_disk` is then false and `path` and `bytes` are empty. `in_use` counts the nodes pinned to it, `kind`, `bootable` and `flash_mb` are read from a board image and say nothing about a native build, `settings_path` is where its settings would be written whether any exist or not, and `modified` is absent for a build not on this machine. A label naming more than one build is refused rather than guessed at. For a build for this machine, `linux` is how it is started as a program for a Linux board (null when it is a MeshBench native build), `linux_presets` the starting points offered for one, `linux_placeholders` what its command line may name, and `linux_runs_in` where such a program runs here: `this computer` on Linux, `a Linux VM` on Windows and macOS, which start it in a small virtual machine fetched under Setup.
 
 **Example** - find out where a build lives and what is running it
 
@@ -2616,6 +2594,31 @@ Report everything known about one build: where it is, what it is, and what has b
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `wb.firmware.details(build)`
+
+### `firmware.devices`
+
+List every device a build exists for, this computer first, with how many builds are published for it, how many are here and how many nodes run one.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `source` | string | optional | one publisher's builds, by its id in firmware.sources, or `yours` for the ones no source offers; absent is everybody's |
+| `role` | string | optional | one application: simple_repeater, companion_radio, simple_room_server or sensor, or its short name; `other` is everything but the first three; absent is all of them |
+| `variant` | string | optional | builds with this in their variant: ble, usb, observer; ble finds ble_ps too |
+| `on_disk` | bool | optional | only the builds already on this computer |
+
+**Answers** `devices`, `count`. Each device has `device`, `runs_here`, `builds`, `on_disk` and `in_use`. This computer is `this computer`. `runs_here` is false for a board MeshBench does not emulate, whose builds only real hardware can run. Read from what the sources last answered, so it costs no network. With a filter, only the devices with a build that matches are listed, this computer always among them, and the counts are of the matching builds.
+
+**Example** - see which boards there is firmware for
+
+```json
+{"id":1,"method":"firmware.devices","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.devices(source=|role=|variant=|on_disk=)`
 
 ### `firmware.download`
 
@@ -2656,6 +2659,24 @@ Report that bringing the mesh up failed, and cancel a play that was waiting on i
 **Answers** Answers with nothing: it is a report, and what it changes is the status line and whether a waiting play is still waiting.
 
 **Client** none: the firmware starter reporting a failure
+
+### `firmware.fleet`
+
+Say what the open network's nodes run, one group per application, board and build, with whether that build is here and the newer release from the same publisher if there is one.
+
+**Takes** nothing.
+
+**Answers** `groups`, `count`. Each group has `role`, `board` (empty for a build for this computer), `version`, `nodes` by name, `on_disk` and, where the build is known, the `source` that publishes it (`yours` for one of somebody's own); `fetch` is the verb and params that download a build that is missing. `newer`, only where the publisher has a later release, has `version`, `role`, `released`, `bytes`, `on_disk` and its own `fetch`. A build of somebody's own is never behind anything. To move a group, fetch the newer build and pin it with firmware.set, naming the group's `nodes`.
+
+**Example** - see whether any node is behind the newest release
+
+```json
+{"id":1,"method":"firmware.fleet","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.fleet()`
 
 ### `firmware.import`
 
@@ -2870,6 +2891,7 @@ Pin a build to nodes, which is what decides what each one starts and is the step
 |---|---|---|---|
 | `version` | string | required, primary | the version or imported label to pin; refused when absent. Where the build's role can be known - it is on disk, published, or named role-first like repeater-v1.17.1 - nodes of another role are not pinned to it and are counted in `mismatched`; a label nothing answers to is only found out at the next start |
 | `node` | string | optional | pin this one node by name; absent means every node the role filter leaves |
+| `nodes` | array | optional | pin these nodes, a list of names, and no others; absent means every node the other filters leave |
 | `role` | string | optional | only nodes running under this role, pinned or implied by their kind; absent means all of them |
 | `board` | string | optional | the board the image is for, so a fleet of emulated nodes can be pinned in one call; absent leaves each node's board as it is, and an explicit empty string moves them back to a build for this machine. Unlike node.set_firmware, absent does not mean native here: clearing three hundred boards is not what a caller who only named a version asked for |
 | `apply` | bool | optional | restart the pinned nodes that are running, so they run the new build now; absent, a pin takes effect only when each node next starts |
@@ -2883,6 +2905,32 @@ Pin a build to nodes, which is what decides what each one starts and is the step
 ```
 
 **Client** `wb.firmware.use(version, role=|node=)`
+
+### `firmware.shelf`
+
+List the builds for one device as a line per publisher and program, newest first, each saying whether it is here and what would fetch it: what the sources offer and what the library holds, joined.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `device` | string | optional | a board, by MeshBench's name or a publisher's, or 'this computer'; absent is every device |
+| `source` | string | optional | one publisher's builds, by its id in firmware.sources, or `yours` for the ones no source offers; absent is everybody's |
+| `role` | string | optional | one application: simple_repeater, companion_radio, simple_room_server or sensor, or its short name; `other` is everything but the first three; absent is all of them |
+| `variant` | string | optional | builds with this in their variant: ble, usb, observer; ble finds ble_ps too |
+| `on_disk` | bool | optional | only the builds already on this computer |
+
+**Answers** `device`, `lines`, `count`. Each line has `source`, `source_name`, `role`, `variant` (ble, usb, bridge_espnow...), `device` and `builds`. A build has `version` as published, `label` and `role` as the library files it - what a node pins - `board`, `released`, `pre`, `newest` for the line's newest release, `bytes`, `on_disk`, `in_use`, `runs`, `why` when it cannot run here, and `fetch`, the verb and params that download it, where it is not here and can be. Builds no source offers are the line whose source is `yours`. A board nothing is published for is refused; a filter that leaves nothing answers no lines.
+
+**Example** - see MeshCore's own repeaters for a Heltec V3
+
+```json
+{"id":1,"method":"firmware.shelf","params":{"device":"Heltec_v3","role":"repeater","source":"meshcore"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.shelf(device, source=|role=|variant=|on_disk=)`
 
 ### `firmware.source.add`
 
@@ -2917,6 +2965,7 @@ Fetch one build from a source and put it in the library under its label, ready f
 |---|---|---|---|
 | `source` | string | required | the source's id |
 | `file` | string | required | the build's file name, as firmware.builds lists it |
+| `version` | string | optional | which release's, where one file name is in several, as every build for this computer is; absent is the newest |
 
 **Answers** `fetching`, `label`, `role`, `device`, `job`. Refused for a build that runs only on real hardware, with the reason firmware.builds gives. The download runs as a job and is checked against the digest GitHub published, where it published one; a build from a folder is copied straight in. Once it lands it is in firmware.library as `role` `label` for `device`, and a node can pin it.
 
@@ -2928,7 +2977,7 @@ Fetch one build from a source and put it in the library under its label, ready f
 
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
-**Client** `wb.firmware.fetch(source, file)`
+**Client** `wb.firmware.fetch(source, file, version=)`
 
 ### `firmware.source.fetched`
 
@@ -3077,13 +3126,12 @@ Rename a build, move it to another board or role, or change how it is run.
 | `new_role` | string | optional | run it as this role instead; unchanged when absent |
 | `new_board` | string | optional | move it to this board instead; unchanged when absent |
 | `card_required` | bool | optional | this firmware will not get far without storage in the board's slot, so every node running it is given a card whatever it would otherwise have had |
-| `coproc_at_reset` | bool | optional | start this build's coprocessors enabled, which the part does not do - for a firmware that traps inside its own exception vector and cannot be seen past |
 | `dialect` | string | optional | the console vocabulary the build speaks: meshcore for MeshCore's own, none for no console, or another name; absent leaves it alone. Anything but meshcore means nodes running this build are not provisioned, and an experiment arm that pins settings onto one is refused |
 | `linux` | object | optional | run this build for this machine as an unmodified program for a Linux board with an SX1262, under virtual-sx1262's preload library: {args, env, spidev, gpiochip, dio1, busy, nss, reset}. args is its command line, with {data}, {freq_mhz}, {sf}, {bw_khz}, {cr}, {spidev}, {gpiochip}, {dio1}, {busy}, {nss} and {reset} filled in per node; env is extra KEY=value lines. null or false makes it a MeshBench native build again; refused on a board image, and where the four lines are not distinct or a path is missing. Linux computers only for now |
 | `notes` | string | optional | what the next person should know about this build |
 | `symbols` | string | optional | the ELF the image was built from, whose defmt format strings let the node's console show its binary log as the lines its author wrote; empty clears it. Refused for a file that is not an ELF |
 
-**Answers** `role`, `version`, `board`, `path`, `renamed`, `repinned`, `settings`. The build's identity after the change comes back, with `renamed` saying whether the file actually moved and `repinned` how many nodes were pointed at the new name, which happens on their behalf so none is left naming a build nothing answers to. `settings` holds `coproc_at_reset`, `card_required`, `dialect`, `notes` and `linux` as they now stand. Refused for a build not on this machine, and refused while a node is running it.
+**Answers** `role`, `version`, `board`, `path`, `renamed`, `repinned`, `settings`. The build's identity after the change comes back, with `renamed` saying whether the file actually moved and `repinned` how many nodes were pointed at the new name, which happens on their behalf so none is left naming a build nothing answers to. `settings` holds `card_required`, `dialect`, `notes` and `linux` as they now stand. Refused for a build not on this machine, and refused while a node is running it.
 
 **Example** - record what the next person should know about a build
 
@@ -3093,7 +3141,7 @@ Rename a build, move it to another board or role, or change how it is run.
 
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
-**Client** `wb.firmware.update(build, label=|new_role=|coproc_at_reset=|notes=|linux=)`
+**Client** `wb.firmware.update(build, label=|new_role=|notes=|linux=)`
 
 ### `firmware.watch`
 
@@ -5723,7 +5771,7 @@ Say what the open run would have to download before it could start - a node's bu
 
 **Takes** nothing.
 
-**Answers** `needs`, `ready`. One row per missing piece, with the nodes waiting on it and the verb and params that fetch it; ready is true when there is nothing to fetch. A SoftDevice is only known once the image it serves is on disk, so after fetching an nRF52 image, ask again. A row of kind permission is a board nobody has watched start here: its verb allows it. `instead`, where there is one, is a build already here that node.set_firmware_only could put those nodes on, for one that is published nowhere. Nothing is downloaded or allowed by asking.
+**Answers** `needs`, `ready`. One row per missing piece, with the nodes waiting on it and the verb and params that fetch it; ready is true when nothing the run cannot start without is missing. A row with `update` true is an emulator that is here in an older copy than this build expects: the run starts without it, and the verb replaces it. A SoftDevice is only known once the image it serves is on disk, so after fetching an nRF52 image, ask again. A row of kind permission is a board nobody has watched start here: its verb allows it. `instead`, where there is one, is a build already here that node.set_firmware_only could put those nodes on, for one that is published nowhere. Nothing is downloaded or allowed by asking.
 
 **Example** - check a run can start before pressing Play
 
@@ -6063,7 +6111,7 @@ Say what this machine already holds of everything downloaded at runtime, what it
 
 **Takes** nothing.
 
-**Answers** `rows`, `resources`. `rows` is a count, kept for the callers that were already reading it; `resources` is the rows themselves, each carrying its kind, name, version, state, size and path, why it is in the state it is in, and whether it can be fetched, carries terms, fills itself as the map is used, or is `removable`: true only for MeshBench's own copy in its cache, never for a tool used from beside the binary or a path a setting names. A provider whose directory cannot be read contributes one row saying so rather than emptying the list.
+**Answers** `rows`, `resources`. `rows` is a count, kept for the callers that were already reading it; `resources` is the rows themselves, each carrying its kind, name, version, state, size and path, why it is in the state it is in, whether the copy here is `outdated` and which release was `installed`, the emulated `boards` that need it, and whether it can be fetched, carries terms, fills itself as the map is used, or is `removable`: true only for MeshBench's own copy in its cache, never for a tool used from beside the binary or a path a setting names. A provider whose directory cannot be read contributes one row saying so rather than emptying the list.
 
 **Example** - see what this machine already holds
 

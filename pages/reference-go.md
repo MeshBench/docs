@@ -36,7 +36,7 @@ Every exported type in the Go client, its methods, and the shape of each call - 
 
 **Errors** · [ProtocolMismatch](#protocolmismatch) · [Refused](#refused) · [Timeout](#timeout) · [VersionMismatch](#versionmismatch)
 
-**Values** · [Aimed](#aimed) · [Antenna](#antenna) · [AntennaChange](#antennachange) · [Assertion](#assertion) · [BluetoothConnection](#bluetoothconnection) · [Bootloader](#bootloader) · [Build](#build) · [BuildChange](#buildchange) · [BuildDetails](#builddetails) · [BuildID](#buildid) · [CardChange](#cardchange) · [CardSlot](#cardslot) · [Check](#check) · [Checkpoint](#checkpoint) · [Choice](#choice) · [Describe](#describe) · [Event](#event) · [FileRow](#filerow) · [FirmwareState](#firmwarestate) · [Ground](#ground) · [Hello](#hello) · [ImportItem](#importitem) · [ImportPreview](#importpreview) · [Imported](#imported) · [JobInfo](#jobinfo) · [Journal](#journal) · [JournalEntry](#journalentry) · [Match](#match) · [NameMatch](#namematch) · [Neighbour](#neighbour) · [NodeInfo](#nodeinfo) · [NodeStat](#nodestat) · [Notification](#notification) · [Placement](#placement) · [Provenance](#provenance) · [Report](#report) · [Restored](#restored) · [RoleNeed](#roleneed) · [Screen](#screen) · [Send](#send) · [Session](#session) · [Shot](#shot) · [SimState](#simstate) · [Subscription](#subscription) · [Watched](#watched) · [WiFi](#wifi)
+**Values** · [Aimed](#aimed) · [Antenna](#antenna) · [AntennaChange](#antennachange) · [Assertion](#assertion) · [BluetoothConnection](#bluetoothconnection) · [Bootloader](#bootloader) · [Build](#build) · [BuildChange](#buildchange) · [BuildDetails](#builddetails) · [BuildFilter](#buildfilter) · [BuildID](#buildid) · [CardChange](#cardchange) · [CardSlot](#cardslot) · [Check](#check) · [Checkpoint](#checkpoint) · [Choice](#choice) · [Describe](#describe) · [Event](#event) · [FileRow](#filerow) · [FirmwareState](#firmwarestate) · [Ground](#ground) · [Hello](#hello) · [ImportItem](#importitem) · [ImportPreview](#importpreview) · [Imported](#imported) · [JobInfo](#jobinfo) · [Journal](#journal) · [JournalEntry](#journalentry) · [Match](#match) · [NameMatch](#namematch) · [Neighbour](#neighbour) · [NodeInfo](#nodeinfo) · [NodeStat](#nodestat) · [Notification](#notification) · [Placement](#placement) · [Provenance](#provenance) · [Report](#report) · [Restored](#restored) · [RoleNeed](#roleneed) · [Screen](#screen) · [Send](#send) · [Session](#session) · [Shot](#shot) · [SimState](#simstate) · [Subscription](#subscription) · [Watched](#watched) · [WiFi](#wifi)
 
 **Options and functions** · [Option](#option) · [CodeOf](#codeof)
 
@@ -370,12 +370,6 @@ The bearing between two placed nodes is exact, so this is a better answer than r
 
 Antenna reports what this node stands under and which way it points.
 
-### `(n Node) ApplyFix(ctx context.Context) (string, error)`
-
-ApplyFix makes the fix this crashed board's row names under crash, and starts it again. It returns the fix made.
-
-One is known: a build that uses the floating point unit before its scheduler starts has the unit turned on at reset, a setting kept with the build. Refused for a node with no fix named.
-
 ### `(n Node) Bootloader(ctx context.Context) (Bootloader, error)`
 
 Bootloader says which bootloader and SoftDevice the board holds, and where they came from. A board keeps them when its application changes.
@@ -640,17 +634,25 @@ By path, and the workbench refuses any path outside the firmware cache. A build 
 
 Details is everything known about one build: where it is, what it is, and what has been decided about it.
 
+### `(f Firmware) Devices(ctx context.Context, by BuildFilter) ([]map[string]any, error)`
+
+Devices is every device a build exists for, this computer first.
+
 ### `(f Firmware) Download(ctx context.Context, role, version string, board Board) error`
 
 Download fetches one. It returns once the download has been asked for, not once it has landed: wait on the job. role is a plain string here and a Role everywhere else, deliberately: this one may be spelt as a published release asset spells it ("repeater"), which the workbench turns into the application name, as it does at every verb.
 
-### `(f Firmware) Fetch(ctx context.Context, source, file string) error`
+### `(f Firmware) Fetch(ctx context.Context, source, file, version string) error`
 
-Fetch puts one source's build in the library. It returns once the fetch has started: wait on the job.
+Fetch puts one source's build in the library. It returns once the fetch has started: wait on the job. version says which release, where several have a file of that name; empty is the newest.
 
 ### `(f Firmware) Find(ctx context.Context, version string, board Board) (Build, error)`
 
 Find is one build by version, and by board where the version alone is ambiguous - which it is for every board image, because "wadamesh" is not a build until it is wadamesh for a particular piece of hardware.
+
+### `(f Firmware) Fleet(ctx context.Context) ([]map[string]any, error)`
+
+Fleet is what the network's nodes run, a group per build, with the newer release where there is one.
 
 ### `(f Firmware) Import(ctx context.Context, path string, role Role, board Board, label string) (Build, error)`
 
@@ -693,6 +695,10 @@ RemoveSource takes away a source that was added. A listed one stays.
 ### `(f Firmware) Scan(ctx context.Context) error`
 
 Scan asks the catalogue what is published, which is how a build nobody has downloaded becomes offerable.
+
+### `(f Firmware) Shelf(ctx context.Context, device string, by BuildFilter) ([]map[string]any, error)`
+
+Shelf is the builds for a device ("" for all, "this computer" for builds that run on it), a line per publisher and program, newest first, published and downloaded together.
 
 ### `(f Firmware) SourceBuilds(ctx context.Context, device, role string, flashOnly bool) ([]map[string]any, error)`
 
@@ -1030,8 +1036,8 @@ Board is a hardware profile this build knows about.
 - `BoardRAK3112` - `"RAK_3112"` · RAK_3112: ESP32-S3, SX1262, by RAKwireless.
 - `BoardRAK4631` - `"RAK_4631"` · RAK_4631: nRF52840, SX1262, by RAKwireless.
 - `BoardSenseCapSolar` - `"SenseCap_Solar"` · SenseCap_Solar: nRF52840, SX1262, by Seeed.
-- `BoardStationG2` - `"Station_G2"` · Station_G2: ESP32-S3, SX1262, by LILYGO.
-- `BoardStationG3ESP32` - `"Station_G3_ESP32"` · Station_G3_ESP32: ESP32-S3, SX1262, by LILYGO.
+- `BoardStationG2` - `"Station_G2"` · Station_G2: ESP32-S3, SX1262, by B&Q Consulting.
+- `BoardStationG3ESP32` - `"Station_G3_ESP32"` · Station_G3_ESP32: ESP32-S3, SX1262, by B&Q Consulting.
 - `BoardTbeamSX1262` - `"Tbeam_SX1262"` · Tbeam_SX1262: ESP32, SX1262, by LILYGO.
 - `BoardXiaoS3` - `"Xiao_S3"` · Xiao_S3: ESP32-S3, SX1262, by Seeed.
 - `BoardXiaoS3WIO` - `"Xiao_S3_WIO"` · Xiao_S3_WIO: ESP32-S3, SX1262, by Seeed.
@@ -1351,8 +1357,7 @@ BuildChange is what to change about a build. Every field left at its zero value 
 Label    string
 NewRole  Role
 NewBoard Board
-CoprocAtReset *bool
-CardRequired  *bool
+CardRequired *bool
 // Dialect is the console vocabulary the build speaks: "meshcore", "none",
 // or another name. A node running anything but MeshCore's is not sent
 // provisioning.
@@ -1392,9 +1397,8 @@ InUse        int    `json:"in_use"`
 Kind     string `json:"kind"`
 Bootable bool   `json:"bootable"`
 FlashMB  int    `json:"flash_mb"`
-// CoprocAtReset, CardRequired and Notes are kept beside the image, so
+// CardRequired and Notes are kept beside the image, so
 // they follow this build rather than the board it runs on.
-CoprocAtReset bool `json:"coproc_at_reset"`
 // CardRequired says this firmware will not get far without storage in the
 // board's slot, so every node running it is given a card whatever its own
 // slot was set to.
@@ -1406,6 +1410,15 @@ Notes   string `json:"notes"`
 ```
 
 - `(b BuildDetails) Describe() string` - Describe is how this build is named where a person will read it.
+
+### BuildFilter
+
+BuildFilter narrows Devices and Shelf; every part that is set has to hold. Variant is how a companion connects or what else its name adds: ble, usb.
+
+```go
+Source, Role, Variant string
+OnDisk                bool
+```
 
 ### BuildID
 

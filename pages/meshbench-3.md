@@ -104,8 +104,9 @@ running at about real time.
 
 The build it runs is the newest one already on this computer for that board
 and role; with none, the newest official release, which is offered as a
-download. A companion runs the usb build: the Bluetooth build waits for a
-phone that an emulator cannot give it. Templates and saved boards that name a
+download. A companion runs the usb build: the Bluetooth build
+answers nothing until the workbench is [connected to
+it](app-development.html#a-board-x27-s-own-bluetooth). Templates and saved boards that name a
 board ask the same way, so a T-Deck template offers the T-Deck image rather
 than running on this computer. Declined, the node stays on this computer and
 says so. A board with no published build for the role is refused with "no
@@ -139,7 +140,7 @@ next starts. The verb is `emu.lockstep`.
 
 An ESP32 board in step runs at about 0.4 times real time. MeshCore's ESP32
 build never sleeps, so the emulator executes every instruction of every
-millisecond. **System › Simulation › ESP32 clock › Half speed** runs it at 125
+millisecond. **Settings › Simulation › ESP32 clock › Half speed** runs it at 125
 million instructions a second instead of 250, which takes about half as long:
 a Heltec V3 runs at about 0.7 times real time. The choice is remembered, and
 a board picks it up when it next starts. The verb is `emu.esp32_half_speed`.
@@ -338,7 +339,7 @@ If a download fails, its row says why in plain words and the notice offers
 | GitHub is limiting how often this computer may ask | too many requests from this address; what is already downloaded keeps working, and it lets more through within the hour |
 | this computer's disk is full; make some room and try again | the file did not fit |
 
-The **Download** buttons in System › Firmware, in the firmware chip's list and
+The **Download** buttons in Settings › Firmware, in the firmware chip's list and
 under a Breadboard node's board show the same bar and the same reasons.
 
 A build that is published nowhere, such as somebody's own build named in a
@@ -368,29 +369,30 @@ board's peripherals) are not in* the folder it looked in. `MESHBENCH_RENODE_SUPP
 
 ## Where firmware comes from
 
-![System, Firmware, Sources: the sources down the side, a device and role chosen, and the builds for them](images/v3-sources.png)
+![Settings, Firmware, Sources: each source, how many builds it has and how many run here](images/v3-sources.png)
 
-System › Firmware › **Sources** lists where builds come from: MeshCore's own
-releases, the native builds for this computer, three forks (jhuebert,
-EasySkyMesh and wadamesh) and any you add. It starts from the device:
+Settings › Firmware › **Sources** lists where builds come from: MeshCore's own
+releases, the builds for this computer, four projects (jhuebert, EasySkyMesh,
+wadamesh and ZephCore) and any you add.
 
-1. Press **Check every source**. MeshBench asks GitHub what each one has
-   published; it asks at no other time. A folder needs no check, because it
-   is read each time it is shown.
-2. Choose a **Device** and a role. The list shows every source's builds for
-   it, newest first, each with how it would run here: *Emulated* on that
-   board, *This computer*, or *Flash only*.
-3. Click a build for its file, size, the name it takes in the library and the
-   checksum it is held to. **Fetch it** downloads it, checks it and puts it in
-   the library; a folder's build is copied in with **Put in the library**.
-4. Choose it for a node under Runs on, or from a Breadboard part's build list.
+1. Press **Check for new releases**, or **Check** beside one source. MeshBench
+   asks GitHub what each one has published; it asks at no other time. A folder
+   needs no check, because it is read each time it is shown.
+2. Press **See builds** beside a source for its builds alone, or **Builds** for
+   every source's together, then choose a device down the side.
+   [The firmware library](firmware-library.html#finding-a-build) has the
+   filters.
+3. Press **Download**. The file is held to the checksum its publisher gives
+   and put in the library.
+4. Press **Use on…** to put it on nodes, choose it for a node under Runs on, or
+   pick it from a Breadboard part's build list.
 
-**Flash-only too** adds the builds only real hardware can run, each saying
-why: *an over-the-air update package, not a whole image*; *an nRF52 board
+A build only real hardware can run says *Real hardware only*, and why on
+hover: *an over-the-air update package, not a whole image*; *an nRF52 board
 runs its .uf2 image here*; *the application alone, without the bootloader it
 needs to start*; or that the board is not emulated yet.
 
-**+ Add a source…** takes a GitHub owner/name, such as `someone/MeshCore`, or a
+**Add a source…** takes a GitHub owner/name, such as `someone/MeshCore`, or a
 folder of builds. A PlatformIO checkout works as it is: its `.pio/build`
 folders are read by environment name. What it refuses:
 
@@ -405,8 +407,8 @@ folders are read by environment name. What it refuses:
 | … runs only on real hardware: … | a flash-only build cannot be fetched into the library |
 
 The verbs are `firmware.sources`, `firmware.sources.check`,
-`firmware.source.add`, `firmware.source.remove`, `firmware.builds` and
-`firmware.source.fetch`.
+`firmware.source.add`, `firmware.source.remove`, `firmware.shelf`,
+`firmware.builds` and `firmware.source.fetch`.
 
 ### Older releases, and release names
 
@@ -459,25 +461,17 @@ many times, and the line the board printed, such as
 `Guru Meditation Error: Core 0 panic'ed (Coprocessor exception).` The
 board's **Console** tab has the whole report, with the backtrace.
 
-For one crash MeshBench knows the fix. A build that uses the floating point
-unit while it is starting, before anything has turned the unit on, stops
-there with a *Coprocessor exception*: the emulated chip starts with the unit
-off. To run it:
+A release build often has its log turned off, and prints nothing when it stops.
+Where an ESP32 board restarts three times in a row with less than a minute
+between, the Overview says **has restarted itself** and how
+often. An nRF52 board prints nothing at a start either, so one that restarts in
+silence is not noticed.
 
-1. Open the node's **Overview**.
-2. Press **Turn floating point on at reset and restart** (`node.apply_fix`).
-   The board stops, the setting is saved with its build, and it starts again.
-
-For a crash with no known fix, the Overview offers **Go back to** the build the
+The Overview offers **Go back to** the build the
 node ran before (`node.previous_firmware`), where there was one, and **Copy the
 report**, which has the panic line and the console's last lines.
 
-The setting stays with the build, so every node running that build starts the
-same way. To turn it off again, open the build in the firmware library and
-untick it (`firmware.update` with `coproc_at_reset` off). `node.apply_fix`
-refuses with *has not crashed in a way the workbench knows a fix for* when the
-node's crash names no fix, and for a node that has not crashed at all. The
-node rows from `nodes.stats` carry the same `crash` field the Overview shows.
+The node rows from `nodes.stats` carry the same `crash` field the Overview shows.
 
 ### A build for a Linux board
 
@@ -489,7 +483,7 @@ takes part in a run beside every other node. A Linux computer runs it
 directly; Windows and macOS run it in a small Linux virtual machine (see
 *On Windows and macOS* below).
 
-1. In System › Firmware, import the program as a build for this computer
+1. In Settings › Firmware, import the program as a build for this computer
    (no board).
 2. Click it in the library to open its details, and tick **Linux program**.
    The fields fill in from the first preset; **Start from** offers the others.
@@ -528,7 +522,7 @@ traffic: a run in the VM sends and hears at the same instants as the same run
 on a Linux computer. It is slower, most of all on a Mac, which has to emulate
 the guest's processor rather than run it.
 
-It needs two parts, both listed under System › This machine, where Setup
+It needs two parts, both listed under Settings › This computer, where Setup
 marks them needed while a node on the bench runs a Linux build:
 
 1. **qemu-system-x86_64**, the emulator the VM runs in. The bundled installers
@@ -599,7 +593,7 @@ anything connected to it:
   on the next packet, and settings typed at the nodes stay. Taking a part
   off the bench still restarts it, and the status line says so.
 
-- **Pinning a build is not the same as running it.** System › Firmware pins a
+- **Pinning a build is not the same as running it.** Settings › Firmware pins a
   build that each node starts with next time; running nodes carry on with the
   old one, the status line says how many, and each says "still running …"
   with **Restart now**. **Change build** on one node restarts it straight

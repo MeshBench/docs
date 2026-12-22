@@ -4,6 +4,12 @@ One board, and whether it is behaving like the board its profile says it is.
 
 ![The board view: the panel and its parts on the left, the radio table in the middle, the console along the bottom](images/board-view.png)
 
+This page describes the board view of the older window, opened by
+`meshbench workbench`. In MeshBench 3 the same board is on the node's
+[Device tab](meshbench-3.html): its screen, its buttons and how it is wired. The
+tables that compare the profile with the chip are in the older window only, and
+`node.boardview` opens the Device tab in a window of its own.
+
 The Hardware tab in a node's own window draws a board so somebody can recognise
 it and press its buttons. That is what an operator and an application developer
 need. The board view asks a different question, for the person who already knows
@@ -309,7 +315,7 @@ with each value in place, numbers, byte arrays and enums included.
 
 ![A defmt log read whole: timestamp, level and line](images/console-defmt.png)
 
-1. Open **System > Firmware > Builds** and click the build the node runs.
+1. Open **Settings > Firmware > Builds** and click the build the node runs.
 2. Under **Symbols**, press **Choose ELF…** and choose the ELF the image was
    built from: for a Rust firmware, the file under
    `target/thumbv7em-none-eabihf/release/` that the image was made from.
@@ -324,7 +330,7 @@ line made of numbers alone has no text on the wire and is not shown.
 
 :::ways
 ::gui
-The build's details in **System > Firmware > Builds**: **Symbols**, **Choose
+The build's details in **Settings > Firmware > Builds**: **Symbols**, **Choose
 ELF…**.
 ::socket
 ```json

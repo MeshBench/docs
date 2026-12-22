@@ -66,15 +66,19 @@ binary people flash rather than a re-implementation of what it should do.
 
 ## The chip model
 
-`radioserver` presents the SX1262 interface and turns transmit commands into
-waveforms for the channel. It runs as a separate process and is shared by all
-three ways of running firmware:
+`virtual-sx1262` presents the SX1262 interface and turns transmit commands into
+waveforms for the channel. It is a library rather than a process of its own,
+and is shared by all three ways of running firmware:
 
-| firmware | connection to the chip model |
+| firmware | where the chip model runs |
 |---|---|
-| native build | linked in process, no socket |
-| QEMU | Unix domain socket |
-| Renode | TCP |
+| native build | inside the node's program |
+| QEMU | inside the emulator, loaded by its SX1262 device |
+| Renode | inside the emulator, loaded by its SX1262 peripheral |
+
+Each byte the firmware clocks reaches the chip without leaving the process. The
+one connection each node keeps is to the radio channel, which carries what the
+chip transmits and hears.
 
 One model rather than three means the radio behaves the same whichever way a
 node is run.
@@ -181,6 +185,7 @@ node's stored state.
 | `RTC1` | the four compare channels and the overflow event, which a timer driver counting RTC periods depends on |
 | `GPIO` `LATCH`, `DETECTMODE` | which pin raised GPIOTE's `PORT` event, for a firmware that waits on a pin that way |
 | `USBD` `SHORTS` | the end of a control transfer, for a USB stack that ends one through the shortcut |
+| SX1262 over SPIM | the radio |
 
 ### The CryptoCell
 
@@ -244,7 +249,6 @@ one-bit frame, and an SH1106 is drawn from column 2, where its glass starts.
 On a RAK4631 the published v1.17.1 repeater draws MeshCore's own boot screen:
 the logo, the version line and `< Repeater >`. The same frame is what
 `board.screen` returns.
-| SX1262 over SPIM | the radio |
 
 ## Which boards have been run
 
@@ -252,28 +256,35 @@ Every row is a measurement rather than a claim: the firmware is the released
 image from MeshCore's own releases, and a blank cell means nobody has watched
 that board do that thing.
 
-| Board | MCU | Emulator | build | boot | radio | tx | rx | flood | fem | power |
-|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `Generic_E22_sx1262` | ESP32 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| `Heltec_t114` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `Heltec_t096` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ |
-| `RAK_4631` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `Xiao_nrf52` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `Heltec_mesh_solar` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `SenseCap_Solar` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `Xiao_S3_WIO` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ? |
-| `Heltec_v3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `LilyGo_TDeck` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `Ebyte_EoRa-S3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `Heltec_E290` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | |
-| `heltec_tracker_v2` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
-| `Tbeam_SX1262` | ESP32 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
-| `Station_G3_ESP32` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
-| `LilyGo_TBeam_1W` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
-| `Heltec_Wireless_Paper` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
-| `Heltec_E213` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
-| `Station_G2` | ESP32-S3 | - | | | | | | | | |
-| `Heltec_v2` | ESP32 | - | | | | | | | | |
+| Board | MCU | Emulator | build | boot | radio | tx | rx | flood | fem | console | power |
+|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| `Ebyte_EoRa-S3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Generic_E22_sx1262` | ESP32 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `Heltec_E213` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_E290` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_mesh_solar` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_t096` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ |
+| `Heltec_t114` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `heltec_tracker_v2` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_v3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `heltec_v4` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_Wireless_Paper` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_Wireless_Tracker` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_WSL3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `LilyGo_T3S3_sx1262` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `LilyGo_TBeam_1W` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `LilyGo_TDeck` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `RAK_3112` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `RAK_4631` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `SenseCap_Solar` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Station_G2` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Station_G3_ESP32` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Tbeam_SX1262` | ESP32 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Xiao_nrf52` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Xiao_S3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Xiao_S3_WIO` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_v2` | ESP32 | - | | | | | | | | | |
+
 
 ✓ passed  ✗ failed  – not applicable  ? not measurable yet  blank not attempted
 
@@ -287,6 +298,7 @@ What the columns ask for:
 | rx | it heard another node |
 | flood | it forwarded somebody else's packet, judged at the board itself |
 | fem | a front-end module was switched in |
+| console | it answered `clock` typed at its own console |
 | power | it still answered after being left idle |
 
 `flood` is the column worth reading closely, because it is the one that says
@@ -294,11 +306,10 @@ the board is a working member of a mesh rather than a node that talks to
 itself. It is judged at the board: the packet has to arrive, be recognised as
 somebody else's, and go back out.
 
-`Station_G2` and `Heltec_v2` have never been attempted rather than tried and
-failed. The `Heltec_E290` runs and floods, but its e-paper panel is not drawn.
+`Heltec_v2` cannot be run: its radio is an SX1276, and the chip modelled here is
+an SX1262. The `Heltec_E290` runs and floods, but its e-paper panel is not drawn.
 The `heltec_tracker_v2`'s front-end module is switched by the radio rather than
-by a GPIO, and its `fem` column has not been measured. The `power` column has
-not been measured for either board.
+by a GPIO, so its `fem` column does not apply.
 
 A board with a wiring but no passing check is still offered: Play says nobody
 has seen it run, and **Run it anyway** starts it (`sim.unverified_wiring`).
@@ -306,6 +317,11 @@ has seen it run, and **Run it anyway** starts it (`sim.unverified_wiring`).
 Meshtastic's own nRF52 images start on all six nRF52 boards above. A fresh one
 has no region set, and sends nothing until it is given one, as on the real
 board.
+
+The table is measured with MeshCore v1.19.0, on MeshBench's builds of Renode and
+of QEMU (`-26`), on 22 December 2026. The `Heltec_t096`'s front-end module is
+switched by a pin the emulator does not report, so its `fem` cell cannot be
+measured.
 
 **Measured one board at a time on an idle machine.** Several emulators at once
 will make a twelve core machine fall behind the wall clock, and a board that is

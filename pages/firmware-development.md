@@ -125,9 +125,11 @@ debug`.
 
 :::ways
 ::gui
-Open the node's row menu in the Nodes panel and choose **Debug this node**. The
-entry is there only while the node is running. The status line shows the
-command to attach with.
+Open the node, then **Device › Debugger**, with everything shown rather than
+the guided view. On a native node the switch is **Let a debugger attach**; on an
+emulated board it is **Hold at start for a debugger**, which restarts the board
+and waits. It can be used only while the node runs. The command to attach with
+appears beneath it, with **Copy**.
 ::socket
 ```json
 {"id":1,"method":"node.debug","params":{"node":"West Lomond"}}
@@ -152,7 +154,10 @@ its clock. `{"node": ..., "off": true}` stops debugging.
 A native node is an ordinary process on this machine, and the debugger attaches
 to it by its process ID:
 
-    gdb -p 2104750 ~/.cache/meshbench/firmware/native/.../meshcore-simple_repeater-linux-amd64
+    gdb -p 2104750 "/home/me/.cache/meshbench/firmware/native/.../meshcore-simple_repeater-linux-amd64"
+
+On a Mac the command is `lldb -p` and the process ID, because macOS has `lldb`,
+with Xcode's command line tools, and no `gdb`.
 
 The answer has `pid`, `binary` and `symbols`: `debug` when the binary carries
 DWARF, `symbols` when it has a symbol table only, `stripped` when it has

@@ -490,15 +490,6 @@ Restart this node with the maker's bootloader and SoftDevice back,
 as reflashing the factory image does. What the firmware stored is
 kept.
 
-### `Node.apply_fix() -> str`
-
-Make the fix this crashed board's row names under `crash`, and
-start it again. Returns the fix made.
-
-One is known: a build that uses the floating point unit before its
-scheduler starts has the unit turned on at reset, a setting kept with
-the build. Refused for a node with no fix named.
-
 ### `Node.linux(launch=None) -> dict`
 
 Read, or with `launch` set, this node's own command line and
@@ -796,7 +787,7 @@ Takes a Build or a bare label. A label alone is refused when it names
 more than one build - the same image imported for two boards, say -
 because acting on the wrong one is a rename of somebody else's image.
 
-### `Firmware.update(build: Build | str, *, board: Board | str = '', role: Role | str = '', label: str | None = None, new_role: Role | str | None = None, new_board: Board | str | None = None, coproc_at_reset: bool | None = None, card_required: bool | None = None, dialect: str | None = None, notes: str | None = None, linux: dict | bool | None = None) -> BuildDetails`
+### `Firmware.update(build: Build | str, *, board: Board | str = '', role: Role | str = '', label: str | None = None, new_role: Role | str | None = None, new_board: Board | str | None = None, card_required: bool | None = None, dialect: str | None = None, notes: str | None = None, linux: dict | bool | None = None) -> BuildDetails`
 
 Rename a build, move it to another board or role, or change how it
 is run.
@@ -1484,7 +1475,6 @@ expected.
 - `kind: str`
 - `bootable: bool`
 - `flash_mb: int`
-- `coproc_at_reset: bool`
 - `card_required: bool`
 - `dialect: str`
 - `notes: str`

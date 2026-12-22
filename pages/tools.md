@@ -1,7 +1,7 @@
 # External tools
 
 MeshBench runs real MeshCore firmware. Native builds run as ordinary processes;
-emulated boards need an emulator and a radio server beside them. This is what it
+emulated boards need an emulator and the radio chip model it loads. This is what it
 looks for, where, and why each version is pinned.
 
 ## Where tools are looked for
@@ -28,11 +28,21 @@ downloads after the fact.
 |---|---|---|
 | `qemu-system-xtensa` | `MESHBENCH_QEMU` | emulated ESP32 nodes |
 | `renode` | `MESHBENCH_RENODE` | emulated nRF52 nodes |
-| `radioserver` | `MESHBENCH_RADIO_SERVER` | both, and nothing else |
+| `virtual-sx1262` | `MESHBENCH_RADIO_LIB` | every emulated node, ESP32 or nRF52 |
 | native firmware | `MESHBENCH_NATIVE` | every native node |
 
-`radioserver` is the one **every** emulated node needs, ESP32 or nRF52, and it
-is looked up before either emulator.
+`virtual-sx1262` is the radio chip, a shared library the emulator loads:
+`libvirtualsx1262.so` on Linux, `.dylib` on macOS and `.dll` on Windows. Every
+emulated node needs it, so a machine with both emulators and no chip model
+starts no board at all.
+
+Renode also reads its board descriptions and peripheral models from a
+directory called `renode-support`, which every release carries beside the
+program. `MESHBENCH_RENODE_SUPPORT` names another one.
+
+On Windows and macOS, a build for a Linux board runs in a small virtual
+machine, which needs two more: `qemu-system-x86_64` (`MESHBENCH_LINUX_VM_QEMU`)
+and `linux-vm`, its image (`MESHBENCH_LINUX_VM_IMAGE`).
 
 `MESHBENCH_NATIVE` may name a **directory** holding one build per role, which
 is what a scenario mixing roles needs. Naming a single binary overrides every
@@ -63,31 +73,36 @@ which points at the release rather than at the string.
 releases at run time and cached, because they change every release and bundling
 them dates the installer.
 
-## What a release bundle ships
+## What a release carries
 
-```
-meshbench                     the application
-qemu-system-xtensa            beside it, or symlinked
-renode                        beside it, or symlinked
-radioserver                   beside it
-```
+Every download comes in two forms, and its name says which.
 
-A **symlink** is correct for QEMU and a copy is not: it resolves its own path to
-find its data files, so a bare copy of the binary will not run. The Windows zip
-cannot carry a symlink at all, so nothing is linked there and the lookup
-searches the emulators' own unpacked layouts - `qemu/bin/` and the versioned
-`renode_*-portable/` - instead.
+| | bundled | compact |
+|---|---|---|
+| MeshBench: the window and the command line | yes | yes |
+| `virtual-sx1262`, the chip model | yes | yes |
+| `renode-support` | yes | yes |
+| `qemu-system-xtensa` and `renode` | yes | fetched when first needed |
+| `qemu-system-x86_64`, for a Linux board's build | yes, on Windows and macOS | fetched when first needed |
 
-The AppImage and the `.deb` carry the application and `radioserver` but not the
-emulators: those are 110 MB against a 26 MB AppImage. The tarball is the
-batteries-included download for anyone who wants them.
+This holds for every format: the installers, the AppImage, the `.deb` and the
+archives. A compact install that has fetched the emulators does everything a
+bundled one does. Settings › Resources lists each tool, says where the one in
+use was found, and fetches those that are missing (`resource.fetch`).
+
+The emulators keep the directories they unpack into, and the lookup searches
+those as well as the program's own directory: `qemu/bin/` and the versioned
+`renode*-portable/`. A Windows zip cannot carry a symbolic link, so nothing
+depends on one.
 
 ## What is checked, and when
 
 A missing tool is reported **before** a run rather than during one, and the
-error names all four search locations. "`qemu-system-xtensa` not found" on its
-own sends people to their package manager for a build that will not work.
+error names the tool, which boards stop without it, where to download it and
+the variable that points at another copy. "`qemu-system-xtensa` not found" on
+its own sends people to their package manager for a build that will not work.
 
-The firmware library only offers boards with verified emulation wiring, so a
-board that appears in the picker is one whose image has been watched booting.
-That list is deliberately short.
+The firmware library offers builds for every board with a wiring profile. Where
+no check of a board has passed, Play says that nobody has seen it run, and
+**Run it anyway** starts it. [Which boards have been
+run](emulation.html#which-boards-have-been-run) has the measured list.

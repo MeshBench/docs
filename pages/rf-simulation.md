@@ -101,9 +101,11 @@ under different models are not comparable.
 
 ## Switching
 
-Configuration → **RF Simulation**, or the `rf.mode` verb. It applies on a
+**Settings › Simulation › Reception physics**: **Fast** is calculated, **Full
+chain** is waveform. The verb is `rf.mode`. It applies on a
 whole-transmission boundary, so a run can be switched while it plays without
-cutting a frame in half. The status bar names the active mode.
+cutting a frame in half. The bar at the top of the window names the active
+mode, and pressing it there switches too.
 
 ## Where to go next
 
