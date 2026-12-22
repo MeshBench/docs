@@ -307,10 +307,11 @@ If a download fails, its row says why in plain words and the notice offers
 
 | It says | What happened |
 |---|---|
-| the connection dropped part-way through | the file stopped arriving; trying again usually works |
-| GitHub did not answer in time | the connection is slow or down |
-| this computer could not reach GitHub | no network, or GitHub's address could not be looked up |
-| GitHub's API allowance for this address is used up | sixty unsigned requests an hour; set `GITHUB_TOKEN` to raise it |
+| the connection dropped part-way through; trying again usually works | the file stopped arriving |
+| this computer could not reach GitHub; is it offline? | no network, or a slow or broken one |
+| something other than GitHub answered; does this network have a sign-in page? | a hotel or office network is waiting for somebody to sign in |
+| GitHub is limiting how often this computer may ask | too many requests from this address; what is already downloaded keeps working, and it lets more through within the hour |
+| this computer's disk is full; make some room and try again | the file did not fit |
 
 The **Download** buttons in System › Firmware, in the firmware chip's list and
 under a Breadboard node's board show the same bar and the same reasons.

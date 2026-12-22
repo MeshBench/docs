@@ -20,8 +20,8 @@ modelled.
   roughly 500 MB of terrain.
 - **A connection on first use.** Firmware builds, terrain and board images
   are fetched once and kept. MeshBench names each build and board image and
-  its size before fetching it; terrain is fetched only once it is allowed, in
-  Settings, Map and ground. See
+  its size before fetching it; terrain is fetched as the links of a network are
+  measured, unless Settings, Map and ground is set to **Flat ground only**. See
   [When something has not been downloaded](meshbench-3.html#when-something-has-not-been-downloaded).
 
 ## Install
