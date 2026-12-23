@@ -1,23 +1,65 @@
 # What gets downloaded
 
-MeshBench fetches things it needs and keeps them. The **Resources** page, under
-File, is where those live: what is on the disk, how much of it there is, what
-terms it arrived under, and how to remove it.
+MeshBench fetches things it needs and keeps them. **Settings > Resources** is
+where those live: what is on the disk, how much of it there is, what terms it
+arrived under, and how to remove it.
+
+![The Resources page: emulators and bootloaders, each with its version, size and buttons](images/resources.png)
 
 It exists because the caches are larger than people expect. Terrain for a
-country runs to several gigabytes, and until this page there was nothing in the
-application that would say so.
+country runs to several gigabytes.
+
+## Finding one
+
+| filter | what it keeps |
+|---|---|
+| Search | a name |
+| Board | what that board needs: its emulator, its bootloader, and the radio software an nRF52 runs on |
+| Emulators, Bootloaders, Nordic radio software, Map and ground | one kind |
+| Downloaded | only what is on this computer |
+
+**Download** fetches a row (`resource.fetch`) and **Remove** deletes it
+(`resource.remove`). A tool found somewhere other than MeshBench's own folder
+is used from there, is not removed, and the row says where it is.
+
+## Updating one
+
+Each release of MeshBench is written against one release of each emulator and
+of the radio chip. A copy in MeshBench's own folder from another release has an
+amber dot, and the row says which release is here and which is out. **Update**
+replaces it with the one this MeshBench expects (`resource.fetch`; the row's
+`outdated` and `installed` in `resource.list`).
+
+![Three emulators with an amber dot, each with an Update button](images/resources-update.png)
+
+A copy fetched before MeshBench noted releases reads *Release not known*. It may
+be the right one already; updating it settles that.
+
+A run that uses an older copy is offered the update when **Play** is pressed:
+
+| button | what it does |
+|---|---|
+| Update and play | downloads it, then starts the run |
+| Play without it | starts on the copy that is here, and does not ask again until MeshBench is restarted |
+| Not now | leaves the run stopped |
+
+![Update the emulator first? with Update and play, Play without it and Not now](images/update-first.png)
+
+On an older copy the run starts, and some boards may not start or answer. A tool
+that came with the installer is always the right one, and one named by a setting
+is left alone.
 
 ## What is listed
 
 | | fetched | why it is here |
 |---|---|---|
+| Emulators | when a board first needs one | the radio chip, and what runs an ESP32, an nRF52 or a Linux board |
 | Terrain tiles | as the map is used | height data under every link budget |
 | Map tiles | as the view needs them | the map imagery itself |
 | Basemap | as the map is used | the hillshaded ground under the simulation |
 | Building footprints | when asked | heights and materials that stand in the way of a signal |
 | Nordic SoftDevice | **only when asked** | nRF52 boards boot MBR, then SoftDevice, then MeshCore |
-| Board bootloader | **only when asked** | a board boots through it, and it takes an [update over Bluetooth](app-development.html#updating-a-board-over-bluetooth); a [blank board](firmware-library.html#flashing-a-blank-board) is nothing else; RAK4631 only |
+| Board bootloader | **only when asked** | a board boots through it, and it takes an [update over Bluetooth](app-development.html#updating-a-board-over-bluetooth); a [blank board](firmware-library.html#flashing-a-blank-board) is nothing else |
 
 Firmware is not on this page. It has [a page of its own](firmware-library.html),
 because a firmware image is a choice about what to run rather than a cost on the
@@ -27,8 +69,8 @@ disk.
 
 Most of these fill themselves. Pan the map and terrain arrives; the cache is a
 consequence of using the application rather than a decision anybody made. Those
-rows show what they have cost and offer to remove it, and their **Fetch** button
-is disabled with the reason given - there is nothing to ask for out of context.
+rows show what they have cost and offer to remove it, and say *Arrives as you use it*, because
+there is nothing to ask for out of context.
 
 The SoftDevice and the board bootloader are the exceptions, and are fetched
 **only on request**. Each is
@@ -67,7 +109,7 @@ The control socket carries the same operations, so a fixture-preparation script
 or a CI runner can warm or clear a cache without the interface:
 
 ```
-resource.list        what is on the disk
+resource.list        what is on the disk, and the boards each row is for
 resource.fetch       get one, as a job that can be stopped
 resource.remove      delete one
 resource.licence     the terms, and resource.licence.hide to put them away

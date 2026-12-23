@@ -20,13 +20,13 @@ partial overlap actually costs, and what a receiver would hear.
 
 ## Choosing a mode
 
-The mode is set in **Configuration → RF Simulation**, or through the `rf.mode`
-verb. It applies on a whole-transmission boundary, so a run can be switched
+The mode is set in **Settings › Simulation › Reception physics**, where **Fast**
+is calculated and **Full chain** is waveform, or through the `rf.mode` verb. It applies on a whole-transmission boundary, so a run can be switched
 while it plays without cutting a frame in half. The choice is persisted, and it
 is stamped into every saved run - a result carries the physics that produced
 it, because two runs under different models are not comparable.
 
-The status bar names the active mode while a run plays.
+The bar at the top of the window names the active mode.
 
 ## A packet's life in waveform mode
 
@@ -167,10 +167,10 @@ One client at a time, as with the real server. Verbs are `sdr.serve` and
 Moving a node on the map forgets its cached path losses, so dragging an
 observer changes what an attached client hears on the next window.
 
-An observer has its own node window (`internal/ui/workbench/nodewindowobserver.go`)
-with no console and no Radio tab - it runs no firmware and has no chip - but an
-SDR pane that serves the antenna, shows the address and the client's exact
-sample rate, and says whether a client is connected.
+An observer runs no firmware and has no chip, so it has no console to type at.
+**Use real SDR software**, on its Radio page, serves the antenna, shows the
+address and says whether a client is connected. The same switch is on every
+other node: any antenna can be listened to.
 
 ## Buildings
 

@@ -233,7 +233,7 @@ The answer arrives later, and `companion.state` lists every one under
 
 :::ways
 ::gui
-On the companion's **CLI** tab, `login Kinross password`, then
+On the companion's **Console** tab, `login Kinross password`, then
 `cmd Kinross get radio`. The reply is printed in the transcript as it
 arrives.
 ::socket

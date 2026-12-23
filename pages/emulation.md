@@ -66,15 +66,19 @@ binary people flash rather than a re-implementation of what it should do.
 
 ## The chip model
 
-`radioserver` presents the SX1262 interface and turns transmit commands into
-waveforms for the channel. It runs as a separate process and is shared by all
-three ways of running firmware:
+`virtual-sx1262` presents the SX1262 interface and turns transmit commands into
+waveforms for the channel. It is a library rather than a process of its own,
+and is shared by all three ways of running firmware:
 
-| firmware | connection to the chip model |
+| firmware | where the chip model runs |
 |---|---|
-| native build | linked in process, no socket |
-| QEMU | Unix domain socket |
-| Renode | TCP |
+| native build | inside the node's program |
+| QEMU | inside the emulator, loaded by its SX1262 device |
+| Renode | inside the emulator, loaded by its SX1262 peripheral |
+
+Each byte the firmware clocks reaches the chip without leaving the process. The
+one connection each node keeps is to the radio channel, which carries what the
+chip transmits and hears.
 
 One model rather than three means the radio behaves the same whichever way a
 node is run.
@@ -95,8 +99,8 @@ the radio is reached.
 
 ### SPIM3 and EasyDMA
 
-The nRF52840 has four SPI master instances; these boards use **SPIM3 at
-`0x4002F000`**. It is identifiable from its register offsets: `0x118` is
+The nRF52840 has four SPI master instances; MeshCore's builds drive the radio
+from **SPIM3 at `0x4002F000`**. It is identifiable from its register offsets: `0x118` is
 `EVENTS_END`, `0x304` and `0x308` are `INTENSET` and `INTENCLR`.
 
 SPIM has no byte-at-a-time data register. The firmware writes a buffer pointer
@@ -115,6 +119,24 @@ NSS is wired as what it physically is: a GPIO pin. On the RAK4631 that is
 
 These pin assignments are a property of the board and are recorded per board
 rather than per emulator.
+
+### Devices are wired by pin
+
+Which SPI controller drives the radio is the firmware's choice; which pins the
+radio is soldered to is the board's. Two firmwares for one board can drive the
+same SX1262 from different controllers: on the Heltec T114, MeshCore uses SPIM3
+and other firmware SPIM2, on the same pins.
+
+So each SPI device is attached by the pin its clock line is soldered to, from
+the board profile (`RadioSCK`, `PanelSCK`), and every controller carries a port
+that follows its own `PSEL.SCK`. When a firmware points a controller at a pin,
+that controller reaches the device on it, and the emulator log says so:
+
+    spi2.secondport: SCK on pin 19: the device wired there now answers this controller
+
+Until a controller is pointed anywhere, it reaches the device the board's own
+firmware drives from it. A board profile without the pins keeps one device per
+controller, as the board's own firmware uses them.
 
 ### SEVONPEND
 
@@ -138,12 +160,14 @@ against them, and with both reading zero it refuses every flash operation with
 `NRF_ERROR_FORBIDDEN`, so the filesystem never formats and nothing the firmware
 saves is written.
 
-**The filesystem's pages are kept outside the emulator.** Renode builds flash
-from the image at every start, so whenever the flash controller returns to
-read-only after a write or an erase, the region the firmware keeps its files in
-(the Adafruit core's InternalFS, 28 kB at `0xED000`) is written to the node's
-own directory, and loaded back over the image at the next start. Only that
-region is kept: anything written elsewhere in flash is rebuilt from the image.
+**The flash above the application is kept outside the emulator.** Renode
+builds flash from the image at every start, so whenever the flash controller
+returns to read-only after a write or an erase, every page from the end of the
+application to the bootloader at `0xF4000` is written to the node's own
+directory, and loaded back over the image at the next start. That covers the
+Adafruit core's InternalFS (28 kB at `0xED000`), where MeshCore keeps its
+files, and a store any other firmware keeps lower down. Flash below the end of
+the application is rebuilt from the image.
 
 The kept file is named for a hash of the image, so a different build starts with
 empty storage, as reflashing a board does. `wipe every node's memory` in the
@@ -158,6 +182,10 @@ node's stored state.
 | `CLOCK` | HFCLK and LFCLK start, waited on before anything proceeds |
 | `SAADC` | battery voltage |
 | `TWIM` | I2C, for displays and sensors on some boards |
+| `RTC1` | the four compare channels and the overflow event, which a timer driver counting RTC periods depends on |
+| `GPIO` `LATCH`, `DETECTMODE` | which pin raised GPIOTE's `PORT` event, for a firmware that waits on a pin that way |
+| `USBD` `SHORTS` | the end of a control transfer, for a USB stack that ends one through the shortcut |
+| SX1262 over SPIM | the radio |
 
 ### The CryptoCell
 
@@ -167,6 +195,15 @@ hash and AES engines with the DMA that feeds them: SHA-1, SHA-224 and SHA-256,
 and AES in ECB, CBC and CTR modes. A repeater on v1.17 or later boots and
 relays without the hash and AES engines, but hangs on the first login, which
 decrypts and checks a MAC.
+
+The random number generator is modelled, and `CLK_STATUS` reports the engines
+whose clocks are enabled.
+
+A modular public-key operation reads its operands at the operation's own
+length plus the engine's 64 extra bits, and never past the register they are
+in. That is the width Arm's driver gives the engine. The length of the
+following entry in the size table plays no part, so a firmware that leaves
+that entry unset gets the same answer as one that sets it.
 
 To check the model against a known answer, set `MESHBENCH_CC_TRACE` to a file
 path. Each operation is then written as one line: the path it took, the AES
@@ -192,8 +229,9 @@ read, write and erase completes immediately.
 A board's display is drawn in the [board view](board-view.html) when its
 controller is modelled. Under Renode there are two kinds.
 
-**SPI panels**, an ST7789 and an ST7735, share the radio's SPIM and are told
-apart by chip select, which is how they are wired in copper.
+**SPI panels**, an ST7789 and an ST7735, are attached by their clock pin, as
+the radio is. On a board where the panel shares the radio's SPI lines they are
+told apart by chip select, which is how they are wired in copper.
 
 **I2C displays**, an SSD1306 or an SH1106, are registered on the first TWIM at
 their address, `0x3C` on the RAK4631. A transfer to a registered address moves
@@ -211,7 +249,6 @@ one-bit frame, and an SH1106 is drawn from column 2, where its glass starts.
 On a RAK4631 the published v1.17.1 repeater draws MeshCore's own boot screen:
 the logo, the version line and `< Repeater >`. The same frame is what
 `board.screen` returns.
-| SX1262 over SPIM | the radio |
 
 ## Which boards have been run
 
@@ -219,23 +256,35 @@ Every row is a measurement rather than a claim: the firmware is the released
 image from MeshCore's own releases, and a blank cell means nobody has watched
 that board do that thing.
 
-| Board | MCU | Emulator | build | boot | radio | tx | rx | flood | fem | power |
-|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `Generic_E22_sx1262` | ESP32 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| `Heltec_t114` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `Heltec_t096` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ |
-| `RAK_4631` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `Xiao_nrf52` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `Heltec_mesh_solar` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `SenseCap_Solar` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `Xiao_S3_WIO` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ? |
-| `Heltec_v3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `LilyGo_TDeck` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `Ebyte_EoRa-S3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| `Heltec_E290` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | |
-| `heltec_tracker_v2` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
-| `Station_G2` | ESP32-S3 | - | | | | | | | | |
-| `Heltec_v2` | ESP32 | - | | | | | | | | |
+| Board | MCU | Emulator | build | boot | radio | tx | rx | flood | fem | console | power |
+|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| `Ebyte_EoRa-S3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Generic_E22_sx1262` | ESP32 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `Heltec_E213` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_E290` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_mesh_solar` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_t096` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ |
+| `Heltec_t114` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `heltec_tracker_v2` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_v3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `heltec_v4` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_Wireless_Paper` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_Wireless_Tracker` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_WSL3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `LilyGo_T3S3_sx1262` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `LilyGo_TBeam_1W` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `LilyGo_TDeck` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `RAK_3112` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `RAK_4631` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `SenseCap_Solar` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Station_G2` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Station_G3_ESP32` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Tbeam_SX1262` | ESP32 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Xiao_nrf52` | nRF52840 | Renode | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Xiao_S3` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Xiao_S3_WIO` | ESP32-S3 | QEMU | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `Heltec_v2` | ESP32 | - | | | | | | | | | |
+
 
 ✓ passed  ✗ failed  – not applicable  ? not measurable yet  blank not attempted
 
@@ -249,6 +298,7 @@ What the columns ask for:
 | rx | it heard another node |
 | flood | it forwarded somebody else's packet, judged at the board itself |
 | fem | a front-end module was switched in |
+| console | it answered `clock` typed at its own console |
 | power | it still answered after being left idle |
 
 `flood` is the column worth reading closely, because it is the one that says
@@ -256,11 +306,22 @@ the board is a working member of a mesh rather than a node that talks to
 itself. It is judged at the board: the packet has to arrive, be recognised as
 somebody else's, and go back out.
 
-`Station_G2` and `Heltec_v2` have never been attempted rather than tried and
-failed. The `Heltec_E290` runs and floods, but its e-paper panel is not drawn.
+`Heltec_v2` cannot be run: its radio is an SX1276, and the chip modelled here is
+an SX1262. The `Heltec_E290` runs and floods, but its e-paper panel is not drawn.
 The `heltec_tracker_v2`'s front-end module is switched by the radio rather than
-by a GPIO, and its `fem` column has not been measured. The `power` column has
-not been measured for either board.
+by a GPIO, so its `fem` column does not apply.
+
+A board with a wiring but no passing check is still offered: Play says nobody
+has seen it run, and **Run it anyway** starts it (`sim.unverified_wiring`).
+
+Meshtastic's own nRF52 images start on all six nRF52 boards above. A fresh one
+has no region set, and sends nothing until it is given one, as on the real
+board.
+
+The table is measured with MeshCore v1.19.0, on MeshBench's builds of Renode and
+of QEMU (`-26`), on 22 December 2026. The `Heltec_t096`'s front-end module is
+switched by a pin the emulator does not report, so its `fem` cell cannot be
+measured.
 
 **Measured one board at a time on an idle machine.** Several emulators at once
 will make a twelve core machine fall behind the wall clock, and a board that is

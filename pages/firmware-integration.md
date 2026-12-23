@@ -134,6 +134,17 @@ saying why:
 # Deck runs wadamesh firmware, which does not take MeshCore's console commands: nothing is sent
 ```
 
+The dialect is what a firmware's command line understands, not how lines
+reach it. A firmware whose port carries binary log records takes its lines as
+frames, which MeshBench recognises and does by itself; see
+[a console of binary records](board-view.html#a-console-of-binary-records).
+
+An emulated ESP32 is asked before it is told. Its serial port takes bytes
+before the firmware reads them, and a firmware that takes the port over by
+interrupt can hang on a line that arrives too early. The first eight characters
+go alone, and the rest waits until the board echoes them, or for three minutes
+where a console never echoes.
+
 The dialect is set in three places:
 
 - **In the firmware library**, the build's own window has a switch, *takes

@@ -9,9 +9,12 @@ downloads anything a run needs.
 ## Guided and Full
 
 **Guided** opens on the start screen: pick a goal and it walks you through it,
-or type what you want into the search box. **Full** shows every control,
-grouped by mode: Build, Run, Explain, Compare and Connect. The switch is at the
+or type what you want into the search box. [Guided](guided.html) has a section
+for each of the six goals. **Full** shows every control, grouped into six
+modes: Build, Run, Explain, Compare, Connect and System. The switch is at the
 top left, and System, Interface chooses which one the window opens in.
+
+![Full: the modes along the top, a mode's tools down the left, and the chosen tool on the right](images/v3-full.png)
 
 Every control runs a verb, and the verb is named beside it. A script reaches
 the same thing over the control socket.
@@ -22,6 +25,70 @@ A **Field** is a network on a map: real places, terrain, and links worked out
 from both. A **Breadboard** is a few nodes on a bench with no map, each pair
 of nodes joined by a link whose loss you set. New bench offers both, and up to
 four Fields can be open at once, each in its own tab.
+
+A Breadboard opens with every part in view; the zoom figure in the corner
+shows the whole board again after zooming or moving around. The drawing is
+kept with the session, so a window that reloads comes back to the same
+board rather than an empty one.
+
+A companion's **Messages** tab opens its chat when the companion is running
+and nothing else holds its port; **Open its chat** is there if it could not.
+
+**Start from › Clear the bench** takes every part off a Breadboard and leaves
+it open, empty; the close button on its tab puts it away. From a script these
+are `breadboard.do` with `bench.clear` and `bench.close`. A script that places
+nodes with `breadboard.do nodes.place` adds them to the parts already drawn,
+and a name already on the bench is refused rather than placed twice.
+
+## Saving, undoing and getting work back
+
+**Save** is in the menu at the top left, and a dot on the tab marks a network
+with unsaved changes. A save that fails says why and offers **Save it somewhere
+else**.
+
+A saved network holds the whole study: the nodes and their settings, the study
+area, the scheduled messages, the checks, the seed, the frequency and the
+excess path loss (`project.save`, `project.open`). The same file, seed and
+firmware give the same run on another computer, with two things to match first.
+What nodes remember is not in the file, so put them all back to factory with
+`firmware.wipe`, under **Every action here** in Build, **Firmware and boot**.
+Buildings are a setting of the computer, so have them loaded on both or on
+neither (`rf.environment`). A network with an emulated board does not repeat exactly on
+any computer.
+
+Deleting nodes, clearing the bench and putting a template on it can be undone:
+the message that says it happened has **Undo** (`nodes.undelete`). Starting a
+run again, and saving over another network, ask first.
+
+![The question at the start: bring back your last work?](images/v3-recover.png)
+
+What is not saved is kept every few seconds. If MeshBench stops without
+closing, the next start offers it: **Bring it back** opens it, still unsaved,
+**Not now** offers it again next time, and **Discard it** lets it go.
+
+## When something goes wrong
+
+A failure stays in a strip along the foot of the window until it is closed. With more than one, the newest shows and **2 more** opens the rest. Each says what happened, and
+where there is a way on, has the button for it. The ones met most often:
+
+| It says | What to do |
+|---|---|
+| *lat is 560, which is outside -90 to 90*, and the same for a power, height or gain | correct the value; nothing was changed |
+| *a node needs a name*, or *there is already a node called …* | type another name |
+| *it is cut short: 310 of its 512 blocks are here, so download it again* | the firmware file did not arrive whole |
+| *… is damaged and cannot be read*, or *stops part way through* | the saved network was cut short when it was copied; use another copy |
+| *the defaults are in use, and the old file is kept as …* | the settings could not be read; nothing is lost |
+| *settings not saved, so this will be forgotten when MeshBench closes* | make room on the disk, or make the settings folder writable |
+| *port 5000 is not free on this computer* | choose another, or leave it out to have one picked |
+| *no node is running firmware, so there is nothing to send to* | press **Play** first |
+| *The background map cannot be reached* | nothing, unless the map is wanted: nodes, links and results do not need it. **Try again** fetches it |
+| *MeshBench is not allowed to write in …* | save it somewhere else |
+| *… did not start within 90 seconds* | **Start them again**, or **Show me why** |
+| *Nobody sends yet, so a run would measure nothing* | add a companion under **Who sends** |
+
+A setting typed at a console that the firmware holds in memory only, such as a
+region, is listed on the node as **not saved**, with **Save on the node**. On a
+Breadboard, **Add to its start-up script** types it at every start.
 
 ## Running a node on a real board
 
@@ -47,8 +114,9 @@ running at about real time.
 
 The build it runs is the newest one already on this computer for that board
 and role; with none, the newest official release, which is offered as a
-download. A companion runs the usb build: the Bluetooth build waits for a
-phone that an emulator cannot give it. Templates and saved boards that name a
+download. A companion runs the usb build: the Bluetooth build
+answers nothing until the workbench is [connected to
+it](app-development.html#a-board-x27-s-own-bluetooth). Templates and saved boards that name a
 board ask the same way, so a T-Deck template offers the T-Deck image rather
 than running on this computer. Declined, the node stays on this computer and
 says so. A board with no published build for the role is refused with "no
@@ -82,7 +150,7 @@ next starts. The verb is `emu.lockstep`.
 
 An ESP32 board in step runs at about 0.4 times real time. MeshCore's ESP32
 build never sleeps, so the emulator executes every instruction of every
-millisecond. **System › Simulation › ESP32 clock › Half speed** runs it at 125
+millisecond. **Settings › Simulation › ESP32 clock › Half speed** runs it at 125
 million instructions a second instead of 250, which takes about half as long:
 a Heltec V3 runs at about 0.7 times real time. The choice is remembered, and
 a board picks it up when it next starts. The verb is `emu.esp32_half_speed`.
@@ -167,6 +235,28 @@ a site that runs down through the autumn meets January short of full, and that
 is when it goes flat. A node that has run less than a minute is refused with
 "… has not run long enough to measure what it draws: play at least a minute
 first". The verb is `power.year`, which answers `draw_ma` and `measured_by`.
+
+![A year at one node on the map: lowest charge, days flat, and the weather used](images/v3-year-at-node.png)
+
+A node on the map has the same study for itself. Select it, open **Power** and
+press **Run the year** under **A year at this node**. It uses the share of time
+the run measured the node transmitting, and says so when it has sent nothing.
+The first time, it fetches the measured sunshine for the node's place, which
+needs a connection. The verb is `node.energy`; `node.power` is what fetches the
+weather.
+
+The line under the chart names the weather used:
+
+- **Measured sunshine**, one real year for the node's place, from Open-Meteo.
+- **Average months for central Scotland**, 2005 to 2023, when the measured year
+  could not be fetched. A node far from there needs the measured year.
+
+With the average months, the light on a south-facing panel is within 8% of the
+European Commission's PVGIS in every month. The battery comes out a little
+kinder than PVGIS has it: a 10 W panel on a 60 Wh battery, drawing 6 Wh a day,
+is flat on 2.5% of January days here and 4.9% there. Shade from hills and trees,
+and snow on the panel, are not counted, so take the answer as a best case and
+leave some room.
 
 ## The data recorder
 
@@ -253,43 +343,66 @@ If a download fails, its row says why in plain words and the notice offers
 
 | It says | What happened |
 |---|---|
-| the connection dropped part-way through | the file stopped arriving; trying again usually works |
-| GitHub did not answer in time | the connection is slow or down |
-| this computer could not reach GitHub | no network, or GitHub's address could not be looked up |
-| GitHub's API allowance for this address is used up | sixty unsigned requests an hour; set `GITHUB_TOKEN` to raise it |
+| the connection dropped part-way through; trying again usually works | the file stopped arriving |
+| this computer could not reach GitHub; is it offline? | no network, or a slow or broken one |
+| something other than GitHub answered; does this network have a sign-in page? | a hotel or office network is waiting for somebody to sign in |
+| GitHub is limiting how often this computer may ask | too many requests from this address; what is already downloaded keeps working, and it lets more through within the hour |
+| this computer's disk is full; make some room and try again | the file did not fit |
 
-The **Download** buttons in System › Firmware, in the firmware chip's list and
+The **Download** buttons in Settings › Firmware, in the firmware chip's list and
 under a Breadboard node's board show the same bar and the same reasons.
+
+A build that is published nowhere, such as somebody's own build named in a
+network they sent, never arrives. The notice says it is not published for this
+computer, and **Use …, already here** puts the waiting nodes on the newest build
+of that kind this computer has, then carries on. The verb is
+`node.set_firmware_only`.
 
 **Stop waiting** closes the notice and leaves the downloads running; they are
 listed in Events and jobs. The verb behind the notice is `run.needs`, which
 answers each missing piece with the verb that fetches it.
 
+### A board that needs an emulator first
+
+![A Breadboard node's board list: Heltec t114 marked Needs Renode first](images/v3-needs-renode.png)
+
+Each board in a node's board list says when the emulator it runs in is not on
+this computer: **Needs Renode first** for an nRF52 board, or the same for
+QEMU on an ESP32. Picking it still works, and the notice above lists the
+emulator with the board's image. The board's row in `board.profiles` carries
+the same thing as `missing_tools`.
+
+An nRF52 board also needs the peripheral models MeshBench ships beside the
+binary, in `renode-support`. A board whose models cannot be found does not
+start, and says *the Renode support files (the radio chip model and the
+board's peripherals) are not in* the folder it looked in. `MESHBENCH_RENODE_SUPPORT` points at another copy.
+
 ## Where firmware comes from
 
-![System, Firmware, Sources: the sources down the side, a device and role chosen, and the builds for them](images/v3-sources.png)
+![Settings, Firmware, Sources: each source, how many builds it has and how many run here](images/v3-sources.png)
 
-System › Firmware › **Sources** lists where builds come from: MeshCore's own
-releases, the native builds for this computer, three forks (jhuebert,
-EasySkyMesh and wadamesh) and any you add. It starts from the device:
+Settings › Firmware › **Sources** lists where builds come from: MeshCore's own
+releases, the builds for this computer, four projects (jhuebert, EasySkyMesh,
+wadamesh and ZephCore) and any you add.
 
-1. Press **Check every source**. MeshBench asks GitHub what each one has
-   published; it asks at no other time. A folder needs no check, because it
-   is read each time it is shown.
-2. Choose a **Device** and a role. The list shows every source's builds for
-   it, newest first, each with how it would run here: *Emulated* on that
-   board, *This computer*, or *Flash only*.
-3. Click a build for its file, size, the name it takes in the library and the
-   checksum it is held to. **Fetch it** downloads it, checks it and puts it in
-   the library; a folder's build is copied in with **Put in the library**.
-4. Choose it for a node under Runs on, or from a Breadboard part's build list.
+1. Press **Check for new releases**, or **Check** beside one source. MeshBench
+   asks GitHub what each one has published; it asks at no other time. A folder
+   needs no check, because it is read each time it is shown.
+2. Press **See builds** beside a source for its builds alone, or **Builds** for
+   every source's together, then choose a device down the side.
+   [The firmware library](firmware-library.html#finding-a-build) has the
+   filters.
+3. Press **Download**. The file is held to the checksum its publisher gives
+   and put in the library.
+4. Press **Use on…** to put it on nodes, choose it for a node under Runs on, or
+   pick it from a Breadboard part's build list.
 
-**Flash-only too** adds the builds only real hardware can run, each saying
-why: *an over-the-air update package, not a whole image*; *an nRF52 board
+A build only real hardware can run says *Real hardware only*, and why on
+hover: *an over-the-air update package, not a whole image*; *an nRF52 board
 runs its .uf2 image here*; *the application alone, without the bootloader it
 needs to start*; or that the board is not emulated yet.
 
-**+ Add a source…** takes a GitHub owner/name, such as `someone/MeshCore`, or a
+**Add a source…** takes a GitHub owner/name, such as `someone/MeshCore`, or a
 folder of builds. A PlatformIO checkout works as it is: its `.pio/build`
 folders are read by environment name. What it refuses:
 
@@ -304,8 +417,48 @@ folders are read by environment name. What it refuses:
 | … runs only on real hardware: … | a flash-only build cannot be fetched into the library |
 
 The verbs are `firmware.sources`, `firmware.sources.check`,
-`firmware.source.add`, `firmware.source.remove`, `firmware.builds` and
-`firmware.source.fetch`.
+`firmware.source.add`, `firmware.source.remove`, `firmware.shelf`,
+`firmware.builds` and `firmware.source.fetch`.
+
+### Older releases, and release names
+
+A build list shows the releases a node is likely to want. **Show older
+releases** under **Change build** lists the rest (`firmware.choices` with
+`older`). A release can be named either way MeshCore tags it: `v1.9.0` and
+`repeater-v1.9.0` find the same build.
+
+### Testing a branch or pull request
+
+![Test a branch or pull request: the repository, the branch, and what to put it on](images/v3-test-branch.png)
+
+To run somebody's change before it is released:
+
+1. On a Breadboard, open **Start from** and choose **Test a branch or PR…**.
+2. Give the **Repository**: a GitHub owner/name, a URL, or a MeshCore
+   checkout on this computer. It starts as `meshcore-dev/MeshCore`.
+3. Give the **Branch**, or a pull request as `#123`.
+4. Choose what to put it on: every repeater on this bench, or a new chain of
+   five repeaters. **Build the companion too** builds the companion role as
+   well and puts it on the companions.
+5. Press **Fetch and build**. MeshBench fetches that one commit into its
+   firmware cache, builds it for this computer, and when the build is done,
+   restarts the chosen nodes on it. A build takes a minute or two. The
+   dialog stays open, *Starting … nodes on …*, until each node runs the new
+   build, so what is done next meets the build under test; a node that has
+   not started on it within two minutes is named.
+
+A ref that cannot be fetched shows git's own reason, such as *couldn't find
+remote ref*. A build that fails shows the last lines of the build, with **Copy
+full log** for the whole of it. The verb is `firmware.build_ref`, given `ref`
+and `repo`.
+
+### When a build fails
+
+A failed build keeps its job in Events and jobs, marked failed, with the
+reason. Where the compiler stopped at a line, the reason names it, as in
+*src/Mesh.cpp, line 742, does not compile*. `firmware.build_result` answers the last build: `ok`, the `reason`,
+the last lines as `tail`, and with `full`, the whole log as `text`. While a
+build is running it answers `pending`.
 
 ### When a board keeps crashing
 
@@ -318,21 +471,167 @@ many times, and the line the board printed, such as
 `Guru Meditation Error: Core 0 panic'ed (Coprocessor exception).` The
 board's **Console** tab has the whole report, with the backtrace.
 
-For one crash MeshBench knows the fix. A build that uses the floating point
-unit while it is starting, before anything has turned the unit on, stops
-there with a *Coprocessor exception*: the emulated chip starts with the unit
-off. To run it:
+A release build often has its log turned off, and prints nothing when it stops.
+Where an ESP32 board restarts three times in a row with less than a minute
+between, the Overview says **has restarted itself** and how
+often. An nRF52 board prints nothing at a start either, so one that restarts in
+silence is not noticed.
 
-1. Open the node's **Overview**.
-2. Press **Turn floating point on at reset and restart** (`node.apply_fix`).
-   The board stops, the setting is saved with its build, and it starts again.
+The Overview offers **Go back to** the build the
+node ran before (`node.previous_firmware`), where there was one, and **Copy the
+report**, which has the panic line and the console's last lines.
 
-The setting stays with the build, so every node running that build starts the
-same way. To turn it off again, open the build in the firmware library and
-untick it (`firmware.update` with `coproc_at_reset` off). `node.apply_fix`
-refuses with *has not crashed in a way the workbench knows a fix for* when the
-node's crash names no fix, and for a node that has not crashed at all. The
-node rows from `nodes.stats` carry the same `crash` field the Overview shows.
+The node rows from `nodes.stats` carry the same `crash` field the Overview shows.
+
+### A build for a Linux board
+
+![A build's details in the firmware library, Linux program ticked: its arguments, the SPI device, GPIO chip and the four radio lines](images/v3-linux-build.png)
+
+A program built for a Linux board with an SX1262 on spidev, such as MeshCore's
+Linux port, runs as it is: MeshBench answers its radio and its clock, and it
+takes part in a run beside every other node. A Linux computer runs it
+directly; Windows and macOS run it in a small Linux virtual machine (see
+*On Windows and macOS* below).
+
+1. In Settings › Firmware, import the program as a build for this computer
+   (no board).
+2. Click it in the library to open its details, and tick **Linux program**.
+   The fields fill in from the first preset; **Start from** offers the others.
+3. Check **Arguments**, the program's command line. Names in braces are filled
+   in for each node: `{data}` is the node's own directory, `{freq_mhz}`,
+   `{sf}`, `{bw_khz}` and `{cr}` its radio (`{cr}` is the denominator, 5 for
+   4/5), and `{spidev}`, `{gpiochip}`, `{dio1}`, `{busy}`, `{nss}` and `{reset}`
+   the wiring below. **Environment** takes extra `KEY=value` lines.
+4. Set **SPI device** and **GPIO chip** to the paths the program opens, and
+   **DIO1**, **BUSY**, **NSS** and **RESET** to the lines it drives the radio
+   on, then press **Save**. *Runs as* now says *this machine, as a Linux
+   board*, or *a Linux VM on this computer* on Windows and macOS.
+5. Choose it for a node under Runs on, as any other build.
+
+Untick **Linux program** to make it an ordinary build for this computer again.
+The same setting is `firmware.update` with `linux`, and `firmware.details`
+answers it along with the presets. What it refuses:
+
+| It says | What happened |
+|---|---|
+| DIO1, BUSY, NSS and RESET need four different lines, none negative | two of the radio's lines share a number |
+| a Linux build needs the spidev and gpiochip paths it opens | a path is empty |
+| … is an image for a board, not a program for this computer, so it cannot be started as a Linux build | the build is for an emulated board |
+| a Linux build needs libmeshbench-preload.so, which comes with the chip model; fetch it under Setup | the chip model on this computer predates the library |
+
+#### On Windows and macOS
+
+![Setup's two rows for the Linux VM: its emulator, and the image, downloaded](images/v3-linux-vm-setup.png)
+
+![A Linux build's details on Windows or macOS: Runs as reads a Linux VM on this computer](images/v3-linux-vm-build.png)
+
+Windows and macOS cannot run a program built for Linux, so MeshBench starts a
+small Linux virtual machine for the bench the first time a Linux node needs
+one, and runs every Linux node in it. The program is the same, and so is its
+traffic: a run in the VM sends and hears at the same instants as the same run
+on a Linux computer. It is slower, most of all on a Mac, which has to emulate
+the guest's processor rather than run it.
+
+It needs two parts, both listed under Settings › This computer, where Setup
+marks them needed while a node on the bench runs a Linux build:
+
+1. **qemu-system-x86_64**, the emulator the VM runs in. The bundled installers
+   carry it; after the compact one, Setup downloads it. On Windows it uses the
+   Windows hypervisor where Hyper-V is turned on, and runs without it, more
+   slowly, where it is not.
+2. **linux-vm**, the VM's image, which is always a download. It is put together on this computer from
+   Ubuntu 26.04's own kernel and C library packages and the chip model's
+   preload library, so the program finds a recent C library whichever
+   distribution it was built on.
+
+Press **Download** on whichever is missing. Once both are here, *linux-preload* in the same
+list reads ready, and a Linux node starts as any other. `resource.fetch` with
+`kind: "toolchain"` does the same from a script, and `firmware.details`
+answers `linux_runs_in` with where such a build runs here.
+
+What it says when something is missing:
+
+| It says | What happened |
+|---|---|
+| qemu-system-x86_64 is not on this machine, and a build for a Linux board cannot start on this computer without it | the emulator has not been downloaded |
+| linux-vm is not on this machine, and a build for a Linux board cannot start on this computer without it | the image has not been downloaded |
+| no x86_64 emulator is published for Intel Macs | this is an Intel Mac |
+
+#### One node wired differently
+
+![A node's Device tab, Own wiring ticked: its own SPI device and radio lines](images/v3-node-linux.png)
+
+Two of one program on different radio hats need different SPI devices and
+lines. A node running a Linux build has a **Linux wiring** section in its
+Device tab (and the same control under Runs on, on the Breadboard):
+
+1. Tick **Own wiring**. The fields start from the build's.
+2. Change what differs for this node and press **Save**. It takes effect at
+   the node's next start, and a saved bench keeps it.
+
+Untick it to go back to the build's. The verb is `node.linux`, which also
+answers which of the two the node starts with. It refuses *… is not a Linux
+program: tick Linux program in that build's details first* for a node whose
+build is an ordinary one.
+
+MeshCore's Linux port reads a typed line's carriage return and line feed as two
+lines, so its console answers each command and then *Unknown command* once.
+
+## Changing a node's build
+
+Changing a node's build stops it and starts the new one. What that does to
+anything connected to it:
+
+- **The app link reopens by itself.** A companion's Messages tab stays open
+  across the change. Until the new firmware answers, the tab says it has not
+  answered yet rather than showing an empty chat, and MeshBench repeats the
+  app's opening every second and a half of simulated time, up to six times,
+  for firmware that takes a while to start reading its port. **Reconnect**
+  does the same by hand. The conversation so far is kept.
+- **Contacts and channels are read again** as part of the opening, the way
+  the phone app reads them when it connects, so a reconnected node does not
+  show an empty contact list until somebody runs `contacts`.
+
+- **A build change made while Play is still starting the bench waits** for
+  that start to finish, then brings the node up on its new build. A node
+  whose new build will not start is not left switched off: the message
+  names the node and the build, and its first tab offers **Start**.
+- **Giving a node a board keeps what it is.** A repeater moved onto a RAK
+  4631 stays a repeater; you only pick a role to change it.
+
+- **Adding, removing or changing a link restarts nothing.** It takes effect
+  on the next packet, and settings typed at the nodes stay. Taking a part
+  off the bench still restarts it, and the status line says so.
+
+- **Pinning a build is not the same as running it.** Settings › Firmware pins a
+  build that each node starts with next time; running nodes carry on with the
+  old one, the status line says how many, and each says "still running …"
+  with **Restart now**. **Change build** on one node restarts it straight
+  away. From a script, `firmware.set` with `apply: true` restarts the running
+  nodes it pinned.
+
+- **Settings a restart would lose are shown.** MeshCore keeps region changes
+  in memory until `region save`. Typed at a node's Console tab, they show
+  above the console as not saved, with **Save on the node**; after a restart
+  as **Lost when … restarted**, with **Type them again and save**. On a
+  Breadboard, **Add to its start-up script** puts them, and `region save`,
+  into the lines the node is given every time it starts. **Change build**
+  says how many would be lost before you pick, with **Save first**.
+
+- **Each node's build is written under its name** on a Breadboard. A node on
+  a different build from the rest of the bench is in amber, with a diamond,
+  and its tooltip names the build the rest are on, so a bench left half on
+  an old build shows it.
+
+![Five repeaters, R3 on a different build from the other four](images/v3-build-labels.png)
+
+From a script, `companion.state` answers `link`: `connected` once the
+firmware has answered on it, `waiting` until then. `companion.reconnect`
+reopens a link by hand. `companion.raw` puts bytes of a script's own choosing
+on the port, and `companion.raw_reply` gives the firmware's answer to them as
+`code`, `ok` and, for a refusal, `error` in words. Each row of `nodes.stats`
+carries `unsaved` and `lost`, the region lines as the node's panel shows them,
+and `running_firmware` while a node runs a build other than the one pinned.
 
 ## The board's own screen
 
@@ -351,14 +650,70 @@ The verb is `board.screenshot`.
 
 ![The Events tab, searched for one node and paused, with the count of events held back](images/v3-events.png)
 
-The strip under the map has Timeline, Events, Packet, Log, Nodes and
-Scoreboard. **Events** lists what happened, newest first. The search box keeps
+The strip under the map has Timeline, Events, Packet, Log, Nodes, Scoreboard
+and Checks. **Events** lists what happened, newest first. The search box keeps
 only events that mention what is typed: a node, a packet type, a reason. The
 pause button holds the list still while the run goes on, and counts the events
 held back; **follow again** catches up. **Timeline** draws every transmission
 in the recent part of the run as a bar per node, with receptions as ticks.
 Clicking an event opens it in **Packet**: who sent it, who heard it, who missed
 it and why. The verbs are `events.recent` and `packet.open`.
+
+**Scoreboard** ranks the nodes by the share of time each spends sending, over
+the whole run or its last stretch, and marks one that is over the duty limit or
+close to it (`nodes.scores`, with `last_s` for the stretch).
+
+![Who relayed it: the advert R3 sent, and the nodes that passed it on, in order](images/v3-who-relayed.png)
+
+**Who relayed it**, on a node's Overview and beside an open packet, follows
+the last packet the node sent: which nodes passed it on, in the order they
+did, which heard it and stayed quiet, and which never heard it. **Read again**
+follows it further as the run goes on. The verb is `packet.journey`, given a
+`node` or a packet `id`.
+
+Beside each node that heard it and stayed quiet is what kept it from relaying:
+
+| It says | What it means |
+|---|---|
+| *a companion, and companions leave relaying to repeaters* | the same is said of a room server |
+| *it only listens* | an observer or an emitter runs no firmware that relays |
+| *it was sent along a set route, and only the nodes named in it relay* | the message was not flooded |
+| *sent to region #north, and it is in no region* | give the repeater the region, or clear the sender's **Scope** |
+| *it heard it only just now, and may still* | repeaters wait their turn; press **Read again** |
+| *its firmware does not say why* | nothing known about the node or the message rules a relay out |
+
+The firmware reports no reason itself, so these are worked out from the node and
+the message. `packet.journey` answers them as `not_relayed_why`.
+
+A companion's **Scope**, under **Messages**, is the region its messages are sent
+to. It offers the regions nodes on this network are in, and takes any other.
+Empty is no region.
+
+### Checks a script recorded
+
+![Checks recorded: one passed and one failed, with what was wanted and what came back](images/v3-checks.png)
+
+A script that tests something records its own verdicts with `test.record`:
+what was checked, whether it passed, and what was wanted and what came back.
+They are kept with the session and shown under **Checks recorded** on the
+Breadboard's panel when nothing is selected, and in the **Checks** tab under a
+Field's map. **Clear the results** starts a new set (`test.clear`). While a
+capture file is being written, every check so far is written beside it under
+the capture's name with `.results.json`, so the verdicts travel with the
+frames they are about. `test.results` lists them.
+
+### Traffic, and when a run passes
+
+![Run, Schedule and checks: two companions sending on a timer, and a pass condition](images/v3-schedule.png)
+
+**Run**, **Schedule and checks** has a node send at a stated time, once or
+repeating, and lists what must be true for the run to pass. Traffic starts from
+the nodes' own firmware: **Send an advert** on a node's Overview asks its
+firmware for one. A message carries the run's own time, shown in
+UTC, so the same run has the same messages.
+
+**Run**, **Events and jobs** lists long work, such as measuring links or a
+download, with a button that stops it.
 
 ## Routes
 
@@ -369,9 +724,28 @@ from two lists, best first, with the hops each passes through and its longest
 hop. **Draw them on the map** shows them on the map without changing what is
 selected, so the panel stays open; hovering a route on the map draws it alone.
 Selecting two nodes on the map, Shift-clicking the second, shows the same
-routes there. A pair with no path, even with new masts, says so. The verb is
+routes there. A pair with no path says
+where the way between them breaks: the nearest two nodes either side of the
+gap, and how far apart they are. It then looks for places new masts would join
+them, and says if there are none.
+
+Nodes already on the map are joined only where the map draws a link that closes,
+and only repeaters carry a route on: a companion or a room server can end one.
+The first route says why it is best: it needs the fewest new masts, or of those
+that need the same, has the fewest hops, or then the shortest longest hop.
+
+![A route that needs one new mast: where it would stand, and the button that puts a repeater there](images/v3-route-new-mast.png)
+
+A route that needs a new mast says where it would stand, how high the ground is
+there and which node is nearest. **Put a repeater there** adds it to the map on
+a 15 m mast, sending at 22 dBm. Once its links are measured, **Find routes**
+again shows the route over it. The verb is `nodes.place`.
+
+The verb behind the search is
 `plan.routes`, given `from` and `to`, or without them, the first and last
 selected nodes.
+
+![Explain, Routes: no links join the two, with the nearest pair and the distance between](images/v3-route-gap.png)
 
 ## Setting up an experiment
 

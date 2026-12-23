@@ -477,14 +477,26 @@ node configured into a corner stays there until this is called. Refused
 while it is running, rather than rewriting a flash underneath the
 emulator holding it.
 
-### `Node.apply_fix() -> str`
+### `Node.bootloader() -> dict`
 
-Make the fix this crashed board's row names under `crash`, and
-start it again. Returns the fix made.
+Which bootloader and SoftDevice this emulated nRF52 board holds,
+and where they came from: `from` is `maker`, `update` or
+`none`. A board keeps them when its application changes; `fits`
+is false when the pinned build needs another SoftDevice.
 
-One is known: a build that uses the floating point unit before its
-scheduler starts has the unit turned on at reset, a setting kept with
-the build. Refused for a node with no fix named.
+### `Node.restore_bootloader() -> None`
+
+Restart this node with the maker's bootloader and SoftDevice back,
+as reflashing the factory image does. What the firmware stored is
+kept.
+
+### `Node.linux(launch=None) -> dict`
+
+Read, or with `launch` set, this node's own command line and
+wiring for a build that is a program for a Linux board. `launch` is
+a dict of args, env, spidev, gpiochip, dio1, busy, nss and reset, or
+False to go back to the build's. The answer carries `build_linux`,
+`own` and `runs`, the one its next start uses.
 
 ### `Node.card(*, fitted: bool | None = None, file: str | None = None, wipe: bool = False) -> CardSlot`
 
@@ -731,6 +743,32 @@ Left out it is a timestamp, so importing twice gives two builds rather
 than one that quietly replaced the other - which matters the moment you
 want to put the new one on a node and delete the old.
 
+### `Firmware.inspect(*paths: str) -> list[dict[str, Any]]`
+
+Say what each file or folder of builds is, what it would be imported
+as, whether it runs there and which nodes it fits, importing nothing.
+The dry run behind `import_many`.
+
+### `Firmware.import_many(items: list[dict[str, str]], pin: bool = False, apply: bool = False) -> dict[str, Any]`
+
+Import several builds at once. Each item is a path with, optionally,
+the board, role and label; what is left out is answered as `inspect`
+answers it. `pin` puts each on the nodes it fits, `apply` restarts
+the running ones on it now.
+
+### `Firmware.watch(version: str, board: str | None = None, on: bool = True, role: str = '') -> dict[str, Any]`
+
+Take a build again whenever the file it was imported from changes,
+and restart the nodes running it; `on=False` stops.
+
+### `Firmware.watching() -> list[dict[str, Any]]`
+
+The builds being watched, and the files they are taken from.
+
+### `Firmware.reload(version: str, board: str | None = None, role: str = '') -> dict[str, Any]`
+
+Take a build again from its file now, restarting the running nodes on it.
+
 ### `Firmware.delete(build: Build) -> str`
 
 Remove a build from the cache, and say what was removed.
@@ -749,7 +787,7 @@ Takes a Build or a bare label. A label alone is refused when it names
 more than one build - the same image imported for two boards, say -
 because acting on the wrong one is a rename of somebody else's image.
 
-### `Firmware.update(build: Build | str, *, board: Board | str = '', role: Role | str = '', label: str | None = None, new_role: Role | str | None = None, new_board: Board | str | None = None, coproc_at_reset: bool | None = None, card_required: bool | None = None, dialect: str | None = None, notes: str | None = None) -> BuildDetails`
+### `Firmware.update(build: Build | str, *, board: Board | str = '', role: Role | str = '', label: str | None = None, new_role: Role | str | None = None, new_board: Board | str | None = None, card_required: bool | None = None, dialect: str | None = None, notes: str | None = None, linux: dict | bool | None = None) -> BuildDetails`
 
 Rename a build, move it to another board or role, or change how it
 is run.
@@ -781,6 +819,23 @@ here is the thing that builds them together.
 
 Blocks until it is done - a MeshCore build is a minute or two per
 role - and returns what the library now holds that was built locally.
+
+### `Firmware.build_ref(ref: str, repo: str = 'meshcore-dev/MeshCore', role: Role | str = '', label: str = '', wait: timedelta = JOB_WAIT) -> list[Build]`
+
+Fetch a branch, or a pull request written `#123`, and build it.
+
+`repo` is owner/name on GitHub, a URL, or a folder on this computer.
+The one commit is fetched into the firmware cache and built as
+:meth:`build` builds a checkout; the result is labelled `pr123` or
+after the branch unless `label` is given. Blocks until it is done and
+returns the builds of that label.
+
+### `Firmware.build_result() -> dict[str, Any]`
+
+The last build's outcome: `ok`, what was `built` or the
+`reason` it stopped, the toolchain's last lines as `tail` and the
+whole `log` file. A failed build also fails its job, so `build`
+raises; this is where to read why.
 
 ### `Firmware.use_what_is_here() -> dict[Role, Build]`
 
@@ -1420,7 +1475,6 @@ expected.
 - `kind: str`
 - `bootable: bool`
 - `flash_mb: int`
-- `coproc_at_reset: bool`
 - `card_required: bool`
 - `dialect: str`
 - `notes: str`

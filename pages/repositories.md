@@ -9,7 +9,8 @@ it is.
 | Repository | What it is |
 |---|---|
 | `MeshBench/meshbench` | MeshBench itself |
-| `MeshBench/meshcore-native` | host builds of MeshCore, the virtual SX1262, the bridge and `radioserver` |
+| `MeshBench/meshcore-native` | host builds of MeshCore, and the bridge that joins them to the channel |
+| `MeshBench/virtual-sx1262` | the SX1262 chip model that native builds and both emulators run |
 | `MeshBench/docs` | this site |
 | `MeshBench/meshbench-reports` | published studies |
 | `MeshBench/meshbench-scripting-skills` | [agent skills](agent-skills.html) for driving and scripting a workbench |

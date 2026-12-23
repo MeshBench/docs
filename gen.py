@@ -65,6 +65,7 @@ NAV = [
     ("concepts.html", "What is real"),
     ("getting-started.html", "Getting started"),
     ("first-simulation.html", "Your first simulation"),
+    ("guided.html", "Guided: start from a question"),
     ("results.html", "Reading a result"),
 
     ("SECTION", "Use"),

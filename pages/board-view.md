@@ -4,6 +4,12 @@ One board, and whether it is behaving like the board its profile says it is.
 
 ![The board view: the panel and its parts on the left, the radio table in the middle, the console along the bottom](images/board-view.png)
 
+This page describes the board view of the older window, opened by
+`meshbench workbench`. In MeshBench 3 the same board is on the node's
+[Device tab](meshbench-3.html): its screen, its buttons and how it is wired. The
+tables that compare the profile with the chip are in the older window only, and
+`node.boardview` opens the Device tab in a window of its own.
+
 The Hardware tab in a node's own window draws a board so somebody can recognise
 it and press its buttons. That is what an operator and an application developer
 need. The board view asks a different question, for the person who already knows
@@ -281,6 +287,60 @@ what is sent, which are different questions.
   `cmd <contact> <command>`, `scope <name>`, `infos`, `ver`, `contacts`,
   `sync_msgs`, `set`, `time`.
   There is no `send`.
+
+### A console of binary records
+
+Most firmware prints text and reads text. A firmware that logs with defmt
+sends binary records instead, each opened by the bytes `0xFF 0x00`, and on
+such a port the command line takes only companion frames: a line is a
+`CMD_RUN_CLI_COMMAND` frame, and its answer comes back as
+`RESP_CODE_CLI_REPLY` frames. Text typed at it is not a frame and is dropped.
+
+MeshBench recognises the port from what the node says. Once a record has gone
+past, the console says so in a line of its own:
+
+    (this firmware logs binary records and takes commands as frames: its log is shown as text and what is typed here is sent framed)
+
+From then on the log is shown as text and each line typed in the box is sent
+as a frame. Provisioning, the fleet commands, experiment arms and the board
+probes send their lines the same way, so they reach the node too.
+
+![A console of binary records: the log as text, and ver, get name and advert answered](images/console-framed.png)
+
+A defmt record sends the index of its format string and the value of each
+argument. The format strings are not on the board at all: they are kept in
+the ELF the image was built from, as symbols. Given that ELF, the console
+shows every record as it was written - its timestamp, its level and the line
+with each value in place, numbers, byte arrays and enums included.
+
+![A defmt log read whole: timestamp, level and line](images/console-defmt.png)
+
+1. Open **Settings > Firmware > Builds** and click the build the node runs.
+2. Under **Symbols**, press **Choose ELF…** and choose the ELF the image was
+   built from: for a Rust firmware, the file under
+   `target/thumbv7em-none-eabihf/release/` that the image was made from.
+3. Start the node, or restart it if it was running.
+
+![A build's details: Symbols names the ELF](images/firmware-build-symbols.png)
+
+The ELF must be the one the image was made from: another build's symbols name
+other strings at the same indexes. **Clear** removes it. Without it the log is
+shown as far as the wire carries it: a string argument is shown whole, and a
+line made of numbers alone has no text on the wire and is not shown.
+
+:::ways
+::gui
+The build's details in **Settings > Firmware > Builds**: **Symbols**, **Choose
+ELF…**.
+::socket
+```json
+{"id":1,"method":"firmware.update","params":{"version":"my-build","board":"Xiao_nrf52","symbols":"/home/me/fw/target/thumbv7em-none-eabihf/release/repeater"}}
+```
+:::
+
+**What it refuses, and why:** `is not an ELF file, so it carries no symbols`
+for anything else, and the change is refused while a node is running the
+build, as every change to a build is: stop it first.
 
 ### Talking to one node
 

@@ -9,12 +9,21 @@ variable it points at, and rerun. Because runs are
 [deterministic](timing.html), the rerun is an answer: same seed, same
 scenario, only your change differs.
 
-## Start in the Debug view
+## Start with the packet
 
-It arranges the panels this question needs: the packet timeline, the waterfall,
-consoles and link budgets, with the Inspector for whichever node is selected.
+1. Pause the run.
+2. Open **Full**, **Explain**, **Packet**. The list holds the latest
+   transmissions, newest first; pick the one that went missing.
+3. Read the four rows under it: **Sent by**, **Relayed by**, **Heard, did not
+   relay** and **Never heard it**.
 
-![The Debug view. The marks: a flood burst on the packet timeline, and the Inspector's SNR column where each event's strength is read](images/view-debug.png)
+![Explain, Packet: one flooded message, who relayed it, and who never heard it](images/v3-packet.png)
+
+**Every field, in the Dock** opens the same packet in the strip under the map,
+with each receiver, how strong the signal was, and why a reception failed. The
+**Timeline** tab beside it draws every transmission as a bar, with a tick for
+each reception, red where one failed; clicking either opens its packet. The
+verb is `packet.open`.
 
 ## The causes, and what each means
 
@@ -61,7 +70,7 @@ different fixes, which is why the cause is recorded rather than a boolean.
   <text x="162" y="140" font-size="10.5" fill="var(--dim)" text-anchor="middle">receptions at one hop</text>
   <rect x="452" y="100" width="316" height="52" rx="8" fill="var(--panel)" stroke="var(--warn)" stroke-opacity=".5"/>
   <text x="610" y="122" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">a link budget question</text>
-  <text x="610" y="140" font-size="10.5" fill="var(--dim)" text-anchor="middle">the Link panel for that pair, both directions</text>
+  <text x="610" y="140" font-size="10.5" fill="var(--dim)" text-anchor="middle">the link budget for that pair, both directions</text>
   <path d="M312 126 H444" stroke="var(--dim)" stroke-width="1.6" fill="none" marker-end="url(#dt)"/>
   <text x="378" y="118" font-size="10" fill="var(--faint)" text-anchor="middle">no</text>
   <path d="M162 152 V178" stroke="var(--dim)" stroke-width="1.6" fill="none" marker-end="url(#dt)"/>
@@ -80,15 +89,16 @@ different fixes, which is why the cause is recorded rather than a boolean.
   <text x="162" y="286" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">Ask the node</text>
   <text x="162" y="304" font-size="10.5" fill="var(--dim)" text-anchor="middle">console.type: what it believes, not what was set</text>
 </svg>
-<figcaption>Each question is one panel&#8217;s worth of looking, and each
+<figcaption>Each question is one look, and each
 &#8220;no&#8221; names the fix to reach for.</figcaption>
 </figure>
 
-1. **Did anybody transmit it?** The Events panel filtered to the origin. If
+1. **Did anybody transmit it?** The **Events** tab under the map, searched for
+   the origin's name. If
    there is no transmission, the problem is above the radio: firmware, scope,
    or a node that is not running.
 2. **Did a neighbour hear it?** Receptions at one hop. If not, it is a link
-   budget question: check the Link panel for that pair, in both directions.
+   budget question: check **Explain, Link budget and profile** for that pair, in both directions.
 3. **Did the neighbour relay it?** A reception without a following transmission
    means the firmware decided not to forward. The usual reasons are the region
    map, the hop ceiling, and loop detection;
@@ -100,16 +110,17 @@ different fixes, which is why the cause is recorded rather than a boolean.
 ## Reachability is asymmetric
 
 A can hear B while B cannot hear A: different antennas, heights, powers and
-noise figures on each end. The Link panel reports both directions, and a result
+noise figures on each end. **Link budget and profile** reports both directions, and a result
 that gives one number for "the link" is hiding half the answer.
 
 ## Capture the packets
 
 :::ways
 ::gui
-**Simulation**, then **Capture to a pcapng file** - or **Watch it live in
-Wireshark**, which starts the stream, installs the dissector and opens
-Wireshark as one action. **Stop capturing** ends either.
+**Explain**, **Capture**, then **Record to a file**, or **Watch live in
+Wireshark**, which opens Wireshark with MeshBench's dissector. **Record
+packets** at the right of the strip under the map does the same. Only what is
+sent while recording is kept.
 ::socket
 ```json
 {"id":1,"method":"capture.file","params":{"path":"/tmp/run.pcapng"}}
@@ -125,12 +136,17 @@ _, err := wb.Call(ctx, "capture.file", map[string]any{"path": "/tmp/run.pcapng"}
 :::
 
 The file is pcapng, which Wireshark reads with the MeshCore dissector in
-`tools/dissector/`; `capture.wireshark` is the live stream the menu entry
+`tools/dissector/`; `capture.wireshark` is the live stream the button
 uses.
 
+**Each node has the same number in every capture of a bench:** its place on
+the bench, counting from one. The file says which number is which node in its
+own comment (Statistics > Capture File Properties in Wireshark, or
+`capinfos`). A node added after the capture began takes the next number.
+
 **Capture is started per session, not per run.** A sweep rebuilds the engine
-between runs and the capture survives that, but a restarted workbench has no
-capture until one is started again.
+between runs and the capture survives that, but MeshBench has no
+capture after a restart until one is started again.
 
 ## Read the node's radio
 

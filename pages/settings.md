@@ -2,7 +2,27 @@
 
 Everything that changes what a run does, grouped by what it affects.
 
-![The Configuration window's overview: scope, links, randomness, and the run profile](images/settings-overview.png)
+**Settings**, at the right of the top bar, holds what belongs to the whole
+session or to this computer. Esc goes back to the bench. What belongs to one
+network is in **Build**.
+
+![Settings, Simulation](images/v3-settings.png)
+
+| page | what it holds |
+|---|---|
+| Simulation | reception physics, excess loss, the seed, how emulated boards keep time, realism |
+| Map and ground | terrain downloads and memory, buildings, coverage detail, GPU or processor |
+| Firmware | [the firmware library](firmware-library.html) |
+| Interface | size, Guided or Full at the start, layout, windows |
+| This computer | what is downloaded and set up, with a button for each thing missing |
+| Help, Licences, History | the manual, the terms, and what this session was told to do |
+
+**This computer** gives each thing one line: whether it is here, and what it is
+for. **More** has the version, the size and where it is kept. Searching for
+*this computer* or *emulator* finds it. The verb is `setup.check`.
+
+A settings file that cannot be read is not thrown away: MeshBench starts with
+the usual settings, keeps the old file beside the new one, and says so.
 
 ## Radio presets
 
@@ -33,8 +53,8 @@ workbench works offline and a saved scenario keeps the table it was built with.
 | Vietnam (Narrow) | 920.25 | 62.5 | 8 | 4/5 |
 | Vietnam (Deprecated) | 920.25 | 250 | 11 | 4/5 |
 
-**EU/UK (Narrow) is the default.** Set one with `radio.preset`, or per node in
-the Inspector.
+**EU/UK (Narrow) is the default.** Set one with `radio.preset`, or per node with
+**Change preset** on its **Radio** tab.
 
 Spreading factor is the dominant setting: each step up roughly doubles airtime
 and buys about 2.5 dB of link budget. A network on SF11 is slower and reaches
@@ -42,7 +62,7 @@ further than the same network on SF8, and the two are not interoperable.
 
 ## Provisioning
 
-What each node is told when its firmware starts. These are workbench settings
+What each node is told when its firmware starts. These are MeshBench settings
 rather than firmware settings: they decide which CLI lines are issued at boot.
 
 | setting | what it issues | default |
@@ -86,7 +106,7 @@ always configured with them regardless of this switch.
 | speed | how fast simulated time advances relative to the wall clock |
 | step | the engine's tick, 10 ms by default |
 | real firmware | whether nodes run MeshCore or inject traffic directly |
-| excess path loss | a flat dB penalty, for calibrating against a known-bad reality |
+| excess path loss | a flat dB penalty for clutter and feeders, 25.1 dB unless calibrated. It is charged on every link, run, coverage map and planned site alike, and saved with the network. The command line takes it as `-excess` |
 
 ## Experiments
 
@@ -99,11 +119,12 @@ always configured with them regardless of this switch.
 | run for | simulated milliseconds per run |
 | message size | payload bytes; 0 means a short label |
 
-## Energy
+## Power
 
-Off by default, and **not fully implemented yet**: when on, a battery and
-panel are sketched from the board profile, but the numbers have not been
-validated against anything real. Do not use them for siting decisions.
+What a node is powered by, and what it draws, is on its **Power** tab, not in
+Settings. An emulated board's draw is measured from what its radio and
+processor did; see [Instruments on the Breadboard](meshbench-3.html#instruments-on-the-breadboard)
+and [A year on solar](meshbench-3.html#a-year-on-solar).
 
 ## Automation
 

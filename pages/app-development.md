@@ -62,34 +62,30 @@ from a mock.</figcaption>
 | `-addr 0.0.0.0:4403` | listen on every interface, so a phone can connect |
 | `-quiet` | print only the address, for scripting |
 
-## The Companion bench, in the application
+## From the window
 
-The **Companion bench** panel, in the App view, does the same thing with a
-button, and adds what a terminal cannot: the protocol decoded in both
-directions, whether a client is attached, and faults on demand.
+Click a companion and open its **Connect** tab, or use **Connect**, **Connect
+an app** and pick one. The node needs firmware running; press Play first.
 
-![The App view: the Companion bench beside the live event counters and a node's console](images/view-app.png)
+![A companion's Connect tab: Bluetooth, Wi-Fi, USB and a serial port](images/v3-goal-app.png)
 
-**One click for both.** `give me a mesh and an endpoint` starts firmware on
-every node if it is not already running, then serves the first companion over
-TCP and prints the address. Firmware starts a process per node, so on a large
-fixture it takes a few seconds and the button says so rather than handing over
-a port that answers nothing.
+| choice | what it gives |
+|---|---|
+| Phone, over Bluetooth | advertised on this computer's own Bluetooth, described [below](#over-bluetooth) |
+| Phone or computer, over Wi-Fi | a TCP port on this computer |
+| Computer, plugged in over USB | a USB serial device, as a board on a cable |
+| Computer, over a serial port | a virtual serial port, for desktop applications |
 
-**Three transports, per companion.** `TCP` for a client that speaks sockets,
-`serial` for the many that only know how to open a port, and Bluetooth for a
-phone app that finds its radio that way, described
-[below](#over-bluetooth). TCP and serial carry the firmware's own serial
-protocol byte for byte - this is not a mock, it is the
-same bytes the real device sends. The address gets a `copy` button beside it,
-because it is going into somebody else's configuration file and retyping a port
-from a screen is how a digit gets lost.
+Each carries the firmware's own protocol byte for byte: the bytes a real device
+sends. The verb is `bench.serve`; give it a `port` to keep the same TCP port
+between runs, and `bench.drop` stops serving.
 
-![The Companion bench: transports, the companion table, and the fault buttons](images/companion-bench.png)
+**USB on Linux** needs no package. **Plug it in** asks for an administrator's
+password, as attaching any USB device does. On a computer that cannot attach
+one, the panel says why and offers **Use a serial port instead**.
 
-The `client` column says whether anything is attached. A port that is listening
-and a port that has a client are different situations, and the difference
-matters when an application appears to be doing nothing.
+**One application at a time.** While an application holds a companion, its chat
+in MeshBench is closed.
 
 ### Over Bluetooth
 
@@ -137,10 +133,12 @@ pairing, its range and its timing are not the board's.
 
 | It says | What happened |
 |---|---|
-| … companion is on its own Bluetooth, and the workbench is not connected to it: connect to it first … | the board runs the Bluetooth companion build, whose serial port carries only a console, so a phone would reach nothing; connect the workbench to the board with its PIN first |
+| … companion is on its own Bluetooth, and the workbench is not connected to it: connect to it first … | the board runs a Bluetooth companion build, whose serial port carries only a console, so a phone would reach nothing; connect the workbench to the board with its PIN first |
 | this computer's Bluetooth already carries …, and it carries one node at a time: stop serving that one first | one node is on the computer's Bluetooth at a time |
-| this computer has no Bluetooth adapter that can advertise | Linux found no adapter offering both a GATT server and advertising |
-| this computer's Bluetooth service (BlueZ) is not running | Linux: the `bluetooth` service is stopped |
+| this computer has no Bluetooth adapter: plug one in, or connect over Wi-Fi instead | Linux found none |
+| this computer has no Bluetooth adapter that can advertise: connect over Wi-Fi instead | Linux found one that does not offer both a GATT server and advertising |
+| this computer's Bluetooth is off: turn it on in the system's settings and try again, or connect over Wi-Fi instead | Linux: the adapter is switched off, or blocked by aeroplane mode |
+| this computer's Bluetooth service (BlueZ) is not running: start the bluetooth service and try again, or connect over Wi-Fi instead | Linux: the `bluetooth` service is stopped |
 | this computer's Bluetooth is off, or MeshBench has not been allowed to use it: System Settings › Privacy & Security › Bluetooth | macOS: Bluetooth is off, or the permission macOS asks for once was refused, for MeshBench or for the terminal that started it |
 | this computer's Bluetooth is off or missing | Windows: no adapter, or it is switched off |
 
@@ -172,18 +170,27 @@ the Bluetooth endpoint.
 
 ### A board's own Bluetooth
 
-An emulated board running MeshCore's Bluetooth companion build
-(`companion_radio_ble`) has Bluetooth of its own, on the nRF52 boards such as
-the RAK4631 and the ESP32 ones such as the Heltec V3 and the T-Beam, and the workbench connects
-to it as a phone would. This runs MeshCore's own Bluetooth transport: the board advertises,
-accepts the connection, checks the PIN, encrypts the link and carries the
-companion protocol over its serial service. Nothing needs a Bluetooth adapter,
-on any system, because the workbench plays the phone in software.
+An emulated board whose build has Bluetooth offers it, and the workbench connects
+to it as a phone would. This runs the firmware's own Bluetooth transport: the
+board advertises, accepts the connection, checks the PIN, encrypts the link and
+carries the companion protocol over its serial service. Nothing needs a
+Bluetooth adapter, on any system, because the workbench plays the phone in
+software.
+
+| Board | Which builds have it |
+|---|---|
+| nRF52, such as the RAK4631 | every build: the radio is part of the chip, and a repeater advertises when it is told to start an update |
+| ESP32, such as the Heltec V3 and the T-Beam | every build with a Bluetooth controller MeshBench recognises, whatever the build is called |
+
+MeshCore's own is `companion_radio_ble`. A build that carries Bluetooth beside
+USB under another name has it too: ZephCore's companions, which are built on
+Zephyr rather than Arduino, are published as one `companion_radio`.
 
 ![Connect > Network: a board with Bluetooth, before connecting](images/network-bluetooth.png)
 
 1. Put a board with Bluetooth on the bench, such as the RAK4631 or the
-   Heltec V3, choose the `companion_radio_ble` build for it, and press Play.
+   Heltec V3, choose a companion build with Bluetooth for it, such as
+   `companion_radio_ble`, and press Play.
 2. Open **Connect > Network**, or the node's **Connect** tab. Each running
    board with Bluetooth has a card.
 3. Type the six-digit PIN the board shows on its screen and press **Connect**.
@@ -191,7 +198,7 @@ on any system, because the workbench plays the phone in software.
    says **Connecting…**, then **Pairing…**, then **Connected over Bluetooth**.
 4. Connect an app to the node from its **Connect** tab, over Wi-Fi (TCP), USB
    or a serial port. Its frames now travel over the Bluetooth link, so the app
-   talks to MeshCore's Bluetooth companion exactly as a phone app does.
+   talks to the board's Bluetooth companion as a phone app does.
 
 ![Connect > Network: the same board, connected and paired](images/network-bluetooth-connected.png)
 
@@ -199,6 +206,18 @@ on any system, because the workbench plays the phone in software.
 advertising again.
 
 ![Connect > Network: a Heltec V3, its Bluetooth connected, its Wi-Fi off](images/network-bluetooth-esp32.png)
+
+**How it pairs.** The workbench asks first for the older passkey pairing, which
+MeshCore's builds use. A board that accepts only LE Secure Connections refuses
+or hangs up; the workbench then connects again and pairs that way, with the same
+PIN. The card stays on **Pairing…** throughout. ZephCore's companions are of the
+second kind. With no PIN given, the workbench connects without pairing, and a
+board that requires a pairing refuses its serial service.
+
+**A build with Bluetooth and no MeshCore companion** has a card with no PIN
+field, which says there is nothing to connect to. The workbench knows a
+companion by the serial service the board advertises. A Meshtastic build is one
+of these: its Bluetooth runs, and carries a protocol of its own.
 
 An ESP32 board has a Wi-Fi card under its Bluetooth one. The two are separate
 radios, and a board can use both at once.
@@ -228,21 +247,26 @@ _, err := wb.Call(ctx, "bluetooth.connect", map[string]any{"node": "BLE Test", "
 
 **What it refuses, and why:**
 
-- On an ESP32 board, a build whose Bluetooth controller the workbench cannot
-  find is refused when the run starts, with `this build's Bluetooth controller
-  is not one MeshBench knows: it was built on a framework MeshBench has no
-  signatures for`. Espressif's controller is closed and is not run; the
-  workbench plays it instead, and finds where the build calls it by
-  signature. The signatures cover arduino-esp32 2.0.17, which MeshCore's ESP32
-  builds use.
+- On an ESP32 board, a build published as a Bluetooth one
+  (`companion_radio_ble`) whose controller the workbench cannot find is refused
+  when the run starts, with `this build's Bluetooth controller is not one
+  MeshBench knows: it was built on a framework MeshBench has no signatures
+  for`. Espressif's controller is closed and is not run; the workbench plays it
+  instead, and finds where the build calls it by signature. The signatures cover
+  arduino-esp32 2.0.17, which MeshCore's ESP32 builds use, arduino-esp32 3.3 on
+  ESP-IDF 5.5.5, which Meshtastic 2.8's use, and the Zephyr that ZephCore
+  1.19.1 is built on, on both the ESP32-S3 and the ESP32.
 - `has no Bluetooth to connect to: it runs a build without it` for a node whose
-  build has none.
+  build has none, or an ESP32 build of any other name whose controller is not
+  recognised.
 - `is already connected, or connecting; bluetooth.disconnect it first` for a
   second connection to the same board.
 - `the PIN is six digits` for anything else in the PIN field.
 - `wrong PIN - it does not match the one on the board's screen` when the board
   rejects the PIN during pairing. The card shows the reason and offers the PIN
   field again.
+- `the board refused pairing because it was asked too often - wait a moment and
+  connect again` after repeated wrong PINs, on a board that counts them.
 - A board that stops or restarts ends its link as `failed`, with the link lost.
 
 On an nRF52 board the link runs on the emulated radio's own timing, so it is
@@ -253,14 +277,25 @@ a loopback port or a local socket.
 
 ### Updating a board over Bluetooth
 
-An emulated nRF52 board takes a MeshCore update over Bluetooth, as a real one
-does from a phone's DFU app. The workbench plays the phone: it types
-`start ota` on the board's console, connects to the update service the board
-then advertises, sends the board into its bootloader, connects to that and
-sends the image. The bootloader checks the image against its init packet
-before it keeps it, then restarts into the new build. This runs the board
-maker's own bootloader, so the update is the same exchange a phone has with
-real hardware.
+An emulated nRF52 board takes an update over Bluetooth, as a real one does
+from a phone's DFU app: a new application, or a new bootloader and SoftDevice.
+The workbench plays the phone. It restarts the board into its bootloader's
+update mode the way an application asks to be, through the retained register
+the bootloader reads and a soft reset, so it works whatever the board is
+running. It then connects to the update service the bootloader advertises and
+sends each part of the package. The bootloader checks every part against its
+init packet before it keeps it. This runs the board's own bootloader, so the
+update is the same exchange a phone has with real hardware.
+
+Both of the protocols nRF52 bootloaders speak are spoken:
+
+- **Adafruit packages**, the legacy DFU of the Adafruit bootloader and its
+  forks, which every maker's bootloader MeshBench fetches speaks. MeshCore's
+  release `.zip` files are these, as are the packages adafruit-nrfutil makes.
+- **Nordic Secure DFU**, of Nordic's Secure Bootloader, which checks a
+  package's signature before it takes a byte of the image. Its packages are
+  the signed ones `nrfutil` makes, with the key the bootloader was built
+  with.
 
 ![A RAK4631 repeater part way through an update over Bluetooth](images/node-update-bluetooth.png)
 
@@ -274,10 +309,21 @@ real hardware.
    with it. That matters for an update: the package names the SoftDevice it
    needs, and the bootloader refuses it on any other.
 2. Start the node, or restart it if it was running. A board boots through
-   its bootloader only once the bootloader is on this computer.
+   its bootloader only once the bootloader is on this computer, and only
+   under a build linked for the same SoftDevice: a bootloader and its
+   SoftDevice are installed together, so no board runs one bootloader with
+   another's SoftDevice. A build linked at `0x26000` needs s140 6.1.1 and one
+   at `0x27000` s140 7.x. A build for another SoftDevice than the bootloader's
+   boots on its own, as on a board whose firmware installed its own
+   bootloader, and takes no update over Bluetooth.
 3. Download the update package for the build you want: the `.zip` MeshCore
    publishes beside each nRF52 release, such as
-   `RAK_4631_repeater-v1.18.0-81dbae5.zip`.
+   `RAK_4631_repeater-v1.18.0-81dbae5.zip`, or a package for the protocol the
+   board's bootloader speaks, which its Device tab names under **Takes
+   updates**. A package that replaces the bootloader or SoftDevice is taken
+   too: the bootloader copies it into place after a reset, which takes the
+   emulated board a few minutes, and a package carrying an application as
+   well sends it once the copy is done.
 4. On the node's **Connect** tab, press **Update over Bluetooth…** and choose
    the package. The card shows how much of the image the bootloader has
    confirmed, then **Updated over Bluetooth**.
@@ -335,9 +381,17 @@ and `total` are bytes of the image.
   Heltec T114, the Seeed XIAO nRF52840 and the SenseCAP Solar P1 have one.
   The Heltec T096 and Mesh Solar do not, because their maker publishes none;
   they boot straight into MeshCore.
+- `cannot be put into its bootloader from the bench` for a board MeshBench
+  cannot restart into update mode.
+- `'s bootloader offers no update over the air that MeshBench speaks` for a
+  bootloader that speaks neither protocol.
+- `this is a Nordic Secure DFU package, and ...'s bootloader takes legacy DFU
+  packages (adafruit-nrfutil's) only`, and `this is a legacy DFU package, and
+  ...'s bootloader takes Nordic Secure DFU packages (signed, nrfutil's) only`,
+  for a package made for the other protocol.
 - `is not an update package` for a file that is not a `.zip` with a
-  `manifest.json`, and `updates no application` for a bootloader or SoftDevice
-  package.
+  `manifest.json`, and `mixes legacy and Secure DFU init packets` for one
+  that carries both.
 - `is already connected over Bluetooth, or being updated` while another
   connection to the same board is up.
 - A step the bootloader refuses ends the update as `failed`, with the step and
@@ -346,7 +400,65 @@ and `total` are bytes of the image.
 
 The image travels at the emulated radio's pace, about a kilobyte a second of
 this computer's time, so a 430 kB build takes six minutes or so, longer than
-on a real board.
+on a real board. The workbench asks for a receipt every eight packets, which
+is as many as the transport of Nordic's SDK 11 bootloaders holds at once: the
+Heltec T114's own bootloader spends ten milliseconds on its LED for every
+packet, on the board as here, and a sender that lets more go between
+receipts finds it out of room part way, answering `10 03 06`.
+
+#### What the board holds beneath the application
+
+A bootloader and SoftDevice that an update installs stay on the board, as
+they do on copper: through resets and restarts, and when the node is pinned
+to another build. The node's **Device** tab says what the board holds, under
+**Beneath the application** (`node.bootloader`).
+
+![Device > Beneath the application: Nordic's Secure Bootloader, installed by an update](images/node-bootloader-secure.png)
+
+- **Bootloader**: the name the bootloader gives itself, or a fingerprint of
+  its code when it gives none.
+- **SoftDevice**: read from the SoftDevice's own record.
+- **Came from**: **The maker's** for the board's own bootloader file, or
+  **Installed by an update**.
+- **Takes updates**: **Over Bluetooth, as Adafruit packages** or **Over
+  Bluetooth, signed (Nordic Secure DFU)**: the package to make for it.
+
+![Device > Beneath the application: the Heltec T114's own bootloader](images/node-bootloader-maker.png)
+
+A build the node is pinned to starts behind whichever bootloader the board
+holds. MeshBench lays the build in flash as a programmer would and records it
+in the form that bootloader reads: an Adafruit bootloader's settings page, or
+for Nordic's Secure Bootloader the record `nrfutil settings generate` writes
+for a board programmed with a debugger. A build linked for another SoftDevice
+than the one the board holds boots on its own, and the row says so.
+
+To put the maker's bootloader back, press **Put the maker's back…**, then
+**Put it back** (`node.bootloader_restore`). The node restarts as a board
+reflashed with its factory image would, behind the maker's bootloader and
+SoftDevice, and keeps what its firmware stored. A bootloader update leaves no
+application behind it, on the board as here: the bootloader stages itself
+where the application was, and a restart finds the board as the update left
+it. Send the application again, or pin the node to another build, which
+MeshBench lays in flash afresh. A wipe (`node.wipe`) clears the bootloader
+too, back to the maker's.
+
+An update that stops part way leaves the board the same: no firmware, waiting
+in its bootloader, as a real one does. The Device tab says *An update has
+cleared the board's firmware and nothing has followed it*, and either way back
+works. A node changed to another board starts on that board's own bootloader.
+
+:::ways
+::gui
+The node's **Device** tab: **Beneath the application**.
+::socket
+```json
+{"id":1,"method":"node.bootloader","params":{"node":"Rep"}}
+{"id":2,"method":"node.bootloader_restore","params":{"node":"Rep"}}
+```
+:::
+
+**What it refuses, and why:** both are refused where the node is not running
+or is not an emulated nRF52 board.
 
 ### A board's own Wi-Fi
 
@@ -535,19 +647,18 @@ switch restarts a running board.
 
 ### Faults
 
-**Drop every client connection** takes the listener away with the connection, so
-the device disappears the way an unplugged cable does - "the device was
-unplugged", not "the link glitched". An application that reconnects cleanly from
-that is one that survives a phone going to sleep. Serving again is one click.
+**Connect**, **Fault injection** puts traffic into a companion's stream that
+the application did not ask for: bytes of your choosing, or rubbish. Each
+reports what the firmware did in that node's console.
 
-**Inject a stray frame** puts traffic into the stream that the client did not
-ask for and cannot parse, while it is busy with something else.
+![Connect, Fault injection](images/v3-faults.png)
 
-**Two faults and not a page of them**, because two are what the workbench can
-actually cause today. A button that pretends to inject a fault it cannot is
-worse than an absent one. Radio-level faults belong to the RF model: move the
-node, drop its transmit power, or place an emitter beside it and watch what
-happens to the link.
+To see how an application takes a lost device, stop serving the companion and
+serve it again. An application that reconnects cleanly from that is one that
+survives a phone going to sleep.
+
+Radio faults belong to the radio model: move the node, lower its transmit
+power, or place an emitter beside it.
 
 ## Testing against it in a pipeline
 
