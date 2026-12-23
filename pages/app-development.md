@@ -212,6 +212,11 @@ PIN. The card stays on **Pairing…** throughout. ZephCore's companions are of t
 second kind. With no PIN given, the workbench connects without pairing, and a
 board that requires a pairing refuses its serial service.
 
+**A build with Bluetooth and no MeshCore companion** has a card with no PIN
+field, which says there is nothing to connect to. The workbench knows a
+companion by the serial service the board advertises. A Meshtastic build is one
+of these: its Bluetooth runs, and carries a protocol of its own.
+
 An ESP32 board has a Wi-Fi card under its Bluetooth one. The two are separate
 radios, and a board can use both at once.
 
@@ -246,8 +251,9 @@ _, err := wb.Call(ctx, "bluetooth.connect", map[string]any{"node": "BLE Test", "
   MeshBench knows: it was built on a framework MeshBench has no signatures
   for`. Espressif's controller is closed and is not run; the workbench plays it
   instead, and finds where the build calls it by signature. The signatures cover
-  arduino-esp32 2.0.17, which MeshCore's ESP32 builds use, and the Zephyr that
-  ZephCore 1.19.1 is built on, on both the ESP32-S3 and the ESP32.
+  arduino-esp32 2.0.17, which MeshCore's ESP32 builds use, arduino-esp32 3.3 on
+  ESP-IDF 5.5.5, which Meshtastic 2.8's use, and the Zephyr that ZephCore
+  1.19.1 is built on, on both the ESP32-S3 and the ESP32.
 - `has no Bluetooth to connect to: it runs a build without it` for a node whose
   build has none, or an ESP32 build of any other name whose controller is not
   recognised.
