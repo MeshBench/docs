@@ -136,7 +136,8 @@ set by hand.
 
 ![An empty Breadboard, with the parts on the left](images/v3-goal-bench.png)
 
-1. Drag a part onto the bench, or click it. *Repeater*, *Companion*, *Room
+1. Drag a part onto the bench, or click it, or reach it with Tab and press
+   Enter. Let go anywhere but the bench, a part goes back. *Repeater*, *Companion*, *Room
    server* and *Observer* run a build for this computer. The parts under
    **Devices** are real boards, emulated, and run the image published for
    that board.
