@@ -83,7 +83,8 @@ bar reads *56 nodes missing a build* rather than *Real firmware*.
 
 Pressing play, or starting a goal that needs the firmware, shows what is
 missing and how large it is. **Download and play** fetches it and starts the
-run. **Not now** changes nothing.
+run. **Not now** changes nothing. If the build arrives some other way while the
+question is up, the run starts without waiting for an answer.
 
 You are ready for [your first simulation](first-simulation.html).
 
