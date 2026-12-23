@@ -135,8 +135,10 @@ pairing, its range and its timing are not the board's.
 |---|---|
 | … companion is on its own Bluetooth, and the workbench is not connected to it: connect to it first … | the board runs a Bluetooth companion build, whose serial port carries only a console, so a phone would reach nothing; connect the workbench to the board with its PIN first |
 | this computer's Bluetooth already carries …, and it carries one node at a time: stop serving that one first | one node is on the computer's Bluetooth at a time |
-| this computer has no Bluetooth adapter that can advertise | Linux found no adapter offering both a GATT server and advertising |
-| this computer's Bluetooth service (BlueZ) is not running | Linux: the `bluetooth` service is stopped |
+| this computer has no Bluetooth adapter: plug one in, or connect over Wi-Fi instead | Linux found none |
+| this computer has no Bluetooth adapter that can advertise: connect over Wi-Fi instead | Linux found one that does not offer both a GATT server and advertising |
+| this computer's Bluetooth is off: turn it on in the system's settings and try again, or connect over Wi-Fi instead | Linux: the adapter is switched off, or blocked by aeroplane mode |
+| this computer's Bluetooth service (BlueZ) is not running: start the bluetooth service and try again, or connect over Wi-Fi instead | Linux: the `bluetooth` service is stopped |
 | this computer's Bluetooth is off, or MeshBench has not been allowed to use it: System Settings › Privacy & Security › Bluetooth | macOS: Bluetooth is off, or the permission macOS asks for once was refused, for MeshBench or for the terminal that started it |
 | this computer's Bluetooth is off or missing | Windows: no adapter, or it is switched off |
 
