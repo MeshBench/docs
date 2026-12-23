@@ -30,6 +30,11 @@ usable:
 - **Absolute numbers are a best case.** Delivery counts, margins and coverage
   edges are upper bounds, not predictions.
 
+The foot of the window, the coverage map and a node's links each name what is
+left out just now: *bare earth* where no terrain is downloaded, *no buildings*
+where none are loaded, and *no multipath* always. Every view and study prices a
+path the same way, so a margin on the map and the margin a run gets agree.
+
 [Accuracy and limits](what-it-does-not-do.html) is the full account, kept
 current with the code.
 

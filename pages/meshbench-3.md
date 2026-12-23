@@ -46,6 +46,16 @@ and a name already on the bench is refused rather than placed twice.
 with unsaved changes. A save that fails says why and offers **Save it somewhere
 else**.
 
+A saved network holds the whole study: the nodes and their settings, the study
+area, the scheduled messages, the checks, the seed, the frequency and the
+excess path loss (`project.save`, `project.open`). The same file, seed and
+firmware give the same run on another computer, with two things to match first.
+What nodes remember is not in the file, so put them all back to factory with
+`firmware.wipe`, under **Every action here** in Build, **Firmware and boot**.
+Buildings are a setting of the computer, so have them loaded on both or on
+neither (`rf.environment`). A network with an emulated board does not repeat exactly on
+any computer.
+
 Deleting nodes, clearing the bench and putting a template on it can be undone:
 the message that says it happened has **Undo** (`nodes.undelete`). Starting a
 run again, and saving over another network, ask first.
@@ -648,6 +658,10 @@ held back; **follow again** catches up. **Timeline** draws every transmission
 in the recent part of the run as a bar per node, with receptions as ticks.
 Clicking an event opens it in **Packet**: who sent it, who heard it, who missed
 it and why. The verbs are `events.recent` and `packet.open`.
+
+**Scoreboard** ranks the nodes by the share of time each spends sending, over
+the whole run or its last stretch, and marks one that is over the duty limit or
+close to it (`nodes.scores`, with `last_s` for the stretch).
 
 ![Who relayed it: the advert R3 sent, and the nodes that passed it on, in order](images/v3-who-relayed.png)
 

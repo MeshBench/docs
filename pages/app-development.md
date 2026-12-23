@@ -246,8 +246,8 @@ _, err := wb.Call(ctx, "bluetooth.connect", map[string]any{"node": "BLE Test", "
   MeshBench knows: it was built on a framework MeshBench has no signatures
   for`. Espressif's controller is closed and is not run; the workbench plays it
   instead, and finds where the build calls it by signature. The signatures cover
-  arduino-esp32 2.0.17, which MeshCore's ESP32 builds use, and on the ESP32-S3
-  the Zephyr that ZephCore 1.19.1 is built on.
+  arduino-esp32 2.0.17, which MeshCore's ESP32 builds use, and the Zephyr that
+  ZephCore 1.19.1 is built on, on both the ESP32-S3 and the ESP32.
 - `has no Bluetooth to connect to: it runs a build without it` for a node whose
   build has none, or an ESP32 build of any other name whose controller is not
   recognised.

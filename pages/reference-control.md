@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 337 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 339 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -74,7 +74,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Project** - [`project.copy`](#project-copy) · [`project.list`](#project-list) · [`project.new`](#project-new) · [`project.open`](#project-open) · [`project.save`](#project-save)
 
-**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
+**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.scores`](#nodes-scores) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
 
 **Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
@@ -96,7 +96,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Boundary, import and feeds** - [`boundary.accept`](#boundary-accept) · [`boundary.list`](#boundary-list) · [`boundary.load`](#boundary-load) · [`boundary.prune`](#boundary-prune) · [`boundary.remove`](#boundary-remove) · [`boundary.set`](#boundary-set) · [`feed.failed`](#feed-failed) · [`feed.next`](#feed-next) · [`feed.pull`](#feed-pull) · [`feed.set`](#feed-set) · [`feed.stop`](#feed-stop) · [`import.commit`](#import-commit) · [`import.describe`](#import-describe) · [`import.failed`](#import-failed) · [`import.fetch`](#import-fetch) · [`import.set`](#import-set) · [`import.set_source`](#import-set-source) · [`infer.apply`](#infer-apply) · [`infer.progress`](#infer-progress) · [`infer.result`](#infer-result) · [`infer.run`](#infer-run)
 
-**Experiments and sweeps** - [`experiment.base`](#experiment-base) · [`experiment.compare`](#experiment-compare) · [`experiment.define`](#experiment-define) · [`experiment.export`](#experiment-export) · [`experiment.finished`](#experiment-finished) · [`experiment.results`](#experiment-results) · [`experiment.seeds`](#experiment-seeds) · [`experiment.senders`](#experiment-senders) · [`experiment.start`](#experiment-start) · [`experiment.state`](#experiment-state) · [`experiment.stop`](#experiment-stop) · [`experiment.vary`](#experiment-vary) · [`sweep.run`](#sweep-run) · [`sweep.set`](#sweep-set)
+**Experiments and sweeps** - [`experiment.base`](#experiment-base) · [`experiment.compare`](#experiment-compare) · [`experiment.define`](#experiment-define) · [`experiment.export`](#experiment-export) · [`experiment.finished`](#experiment-finished) · [`experiment.results`](#experiment-results) · [`experiment.seeds`](#experiment-seeds) · [`experiment.senders`](#experiment-senders) · [`experiment.start`](#experiment-start) · [`experiment.state`](#experiment-state) · [`experiment.stop`](#experiment-stop) · [`experiment.vary`](#experiment-vary) · [`sweep.results`](#sweep-results) · [`sweep.run`](#sweep-run) · [`sweep.set`](#sweep-set)
 
 **Validation** - [`validate.calibrate`](#validate-calibrate) · [`validate.compare`](#validate-compare) · [`validate.failed`](#validate-failed) · [`validate.fetch`](#validate-fetch) · [`validate.uncalibrate`](#validate-uncalibrate)
 
@@ -479,7 +479,7 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 ### `project.save`
 
-Write the nodes as they stand, and the margin they are judged against, into a named file under the user's config directory, so the setup can be opened again.
+Write the whole study into a named file under the user's config directory, so it can be opened again as it stands: the nodes, pinned links, study area and its margin, scheduled messages, checks, seed and any calibration.
 
 **Takes**
 
@@ -1030,7 +1030,7 @@ Change the build a node runs and apply it now, stopping the node, provisioning i
 | `node` | string | required | which node changes build; absent, blank or unknown is refused |
 | `version` | string | required | the build to run, as the firmware library names it; absent or blank is refused |
 | `board` | string | optional | the hardware the image is for, because a board image is that image for that board; absent means a build for this machine |
-| `role` | string | optional | which MeshCore role the image is; absent leaves the node's role as it was |
+| `role` | string | optional | which MeshCore role the image is; absent leaves the node's role as it was. The node's kind follows it: a companion given a repeater's image is a repeater from then on |
 
 **Answers** `node`, `version`, `board`, `role`. The answer says the change was accepted, not that it took: the stop, provision and start run behind it, and a build that will not provision or a node that will not start arrives afterwards as node.reflash_failed.
 
@@ -1055,7 +1055,7 @@ Record the build a node will run at its next start without touching the node now
 | `node` | string | required | which node is set; absent, blank or unknown is refused |
 | `version` | string | required | the build it will run, as the firmware library names it; absent or blank is refused |
 | `board` | string | optional | the hardware the image is for; absent means a build for this machine, and clears any board the node was pinned to |
-| `role` | string | optional | which MeshCore role the image is; absent leaves the node's role as it was |
+| `role` | string | optional | which MeshCore role the image is; absent leaves the node's role as it was. The node's kind follows it: a companion given a repeater's image is a repeater from then on |
 
 **Answers** `node`, `version`, `board`, `role`. Nothing restarts. A node already running goes on running what it has until something stops it, which is the difference between this and node.set_firmware.
 
@@ -1424,6 +1424,26 @@ Say which regions a node holds, which is how a node placed by hand is given what
 
 **Client** `node.regions = [...]`
 
+### `nodes.scores`
+
+Rank the nodes by how much of the time they spend sending, over the whole run or the last stretch of it, which is how a repeater that is drowning the rest is found.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `last_s` | number | optional, primary | how many seconds of simulated time back to look, up to 600; absent or 0 is the whole run, and anything longer or below 0 is refused |
+
+**Answers** `scores`, `over_ms`, `duty_limit_pct`. A row for each node that sent or heard something, busiest first. `over_ms` is the stretch the figures really cover: totals are kept every five seconds, so it runs up to five seconds longer than was asked for, and is the whole run where the run is shorter. `duty` is `over` at `duty_limit_pct` or more, `near` from four fifths of it, and absent below that.
+
+**Example** - see who has been busiest in the last minute
+
+```json
+{"id":1,"method":"nodes.scores","params":{"last_s":60}}
+```
+
+**Client** `wb.call("nodes.scores", {"last_s": 60})`
+
 ### `nodes.search`
 
 Find a node by roughly what it is called and rank the matches, so a name full of emoji, box-drawing characters or Gaelic accents can be reached by something a person can type.
@@ -1491,7 +1511,7 @@ Recompute every node's counters now rather than at the next tick, and answer wit
 
 **Takes** nothing.
 
-**Answers** `nodes`, `stats`. `nodes` is how many rows there are and `stats` is the rows. Each row carries `airtime_ms`, cumulative over the run, and `duty_cycle_pct` over the run's whole length, the same numbers as the Scores panel; a node the engine has no score for has neither. An emulated board that reports its own clock carries `firmware_clock`, `{lockstep, ratio, behind}`: `ratio` is how fast the firmware's clock has run against the engine's, and `behind` marks a board running free far enough behind that its timers no longer mean what the firmware meant; a board that does not report it has none. A row carries `unsaved`, the region lines typed at that node and not yet saved with `region save`, and `lost`, those a restart has since thrown away; `running_firmware` names the build its process is still running where a different one has been pinned. Each is absent where there is nothing to say. A session with no engine built has no counters to report and answers with none, which is not a failure.
+**Answers** `nodes`, `stats`. `nodes` is how many rows there are and `stats` is the rows. Each row carries `airtime_ms`, cumulative over the run, and `duty_cycle_pct` over the run's whole length, the same numbers as the Scores panel; a node the engine has no score for has neither. An emulated board that reports its own clock carries `firmware_clock`, `{lockstep, ratio, behind}`: `ratio` is how fast the firmware's clock has run against the engine's, and `behind` marks a board running free far enough behind that its timers no longer mean what the firmware meant; a board that does not report it has none. A row carries `unsaved`, the region lines typed at that node and not yet saved with `region save`, and `lost`, those a restart has since thrown away; `running_firmware` names the build its process is still running where a different one has been pinned. Each is absent where there is nothing to say. `firmware` is the build the node is pinned to: an update the board took over Bluetooth or over the air is not in it, and asking the board its version is what says so. A session with no engine built has no counters to report and answers with none, which is not a failure.
 
 **Example** - read every node's state and counters
 
@@ -3499,7 +3519,7 @@ Send a direct message to one contact from a node as a phone's chat sends one, an
 | parameter | type | | what |
 |---|---|---|---|
 | `node` | string | required, primary | the connected companion to send from; refused when nothing is connected to it, or when it has not answered anything since it was connected |
-| `to` | string | required | the contact to send to, by name or by public key in hex as the companion holds it; refused when the companion holds no such contact and the key is too short to address one |
+| `to` | string | required | the contact to send to, by name or by public key in hex as the companion holds it, and the one heard last where two share the name; refused when the companion holds no such contact and the key is too short to address one |
 | `text` | string | required | the message; refused when absent or blank |
 | `at_ms` | number | optional | an instant of simulated time to run this at instead of now: the call is held and runs when the engine reaches it, so it lands at the same instant on any machine. Refused unless it is after now. Without it, a call made while the clock is playing lands wherever the clock happens to be, and sim.state then says the run cannot be reproduced |
 
@@ -5198,7 +5218,7 @@ Read the sweep back as one row per finished cell and one summary per arm, and pu
 
 **Takes** nothing.
 
-**Answers** `runs`, `arms`, `warning`. `runs` and `arms` are both lists, and an empty `runs` is the normal answer before anything has started. `warning` is present only where the numbers do not mean what they look like: nothing run, one seed, one arm, a cell that failed, or seeds that agree so exactly that a difference between arms has nothing to be called larger than. Each run and each arm summary carries `builds`: the firmware every role actually ran, as `{role, version, file, bytes}`, so two arms that came back identical can be told from two arms that never switched build. Each arm summary also carries `irq_suppressed` and `busy_ms`, its chips' counts per cell averaged over the seeds that counted them, and absent where none did.
+**Answers** `runs`, `arms`, `warning`, `verdict`, `by_seed`. `runs` and `arms` are both lists, and an empty `runs` is the normal answer before anything has started. `warning` is present only where the numbers do not mean what they look like: nothing run, one seed, one arm, a cell that failed, or seeds that agree so exactly that a difference between arms has nothing to be called larger than. `verdict` is what the whole sweep found, once every cell has finished; `by_seed` compares the first two arms seed by seed as they come in. Each run and each arm summary carries `builds`: the firmware every role actually ran, as `{role, version, file, bytes}`, so two arms that came back identical can be told from two arms that never switched build. Each arm summary also carries `irq_suppressed` and `busy_ms`, its chips' counts per cell averaged over the seeds that counted them, and absent where none did.
 
 **Example** - read the table so far
 
@@ -5333,18 +5353,38 @@ Cross the arms already defined with one parameter's values, so three path hash m
 
 Planned, not written: no client defines `wb.experiment` yet - the whole experiment chain, which is the largest thing still only reachable by verb. Call the verb itself in the meantime.
 
-### `sweep.run`
+### `sweep.results`
 
-Push a rising offered load through one node until the network stops carrying what it is given, which is the point a delivery figure taken at one load cannot show.
+Read back the last offered-load sweep, or the last experiment's deliveries, as each arm over its seeds.
 
 **Takes** nothing.
 
-**Answers** `arms`, `seeds`. The shape of the plan it has just started, not a result. The plan is fixed and takes no parameters: four message rates from one every two seconds down to one every 250 ms, over six seeds. Those two dozen short simulations run on a worker and the matrix arrives later through an internal callback, with progress under the job id `sweep`. The node swept is the first selected one, or the scenario's first companion where nothing is selected. It refuses where no engine has been built or no node is loaded.
+**Answers** `metric`, `seeds`, `arms`, `by_seed`. A row an arm: its `mean`, `low` and `high` over the `runs` that finished, and `values` in the order of `seeds`, null for a cell that did not run. An arm nothing ran for has no mean. `arms` is empty before anything has been swept. `by_seed` is there after an experiment with two arms or more over two seeds or more: whether the second beat the first on every seed, or only on some.
 
-**Example** - find where the selected node's mesh saturates
+**Example** - see where the mesh stopped carrying more
 
 ```json
-{"id":1,"method":"sweep.run","params":{}}
+{"id":1,"method":"sweep.results","params":{}}
+```
+
+**Client** `wb.call("sweep.results")`
+
+### `sweep.run`
+
+Offer one companion's mesh more and more messages, on the real firmware every node is pinned to, to find the rate at which it stops delivering them.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | optional, primary | the companion that sends the messages; absent takes the first one selected, or the network's first. A node that is not there, or is not a companion, is refused |
+
+**Answers** `arms`, `seeds`, `runs`, `node`. The shape of the plan it has just started, not a result. The plan is fixed: a message every 4 s, 2 s, 1 s and 500 ms, for 30 seconds each, over three seeds. The runs go one after another on a worker, with progress under the job id `sweep`, which `job.cancel` stops; `sweep.results` has the figures once they are done. A network with no emulated board runs as fast as this computer can; one with a board takes 100 seconds of real time for each of the twelve. It refuses while an experiment has the network, and where there is no companion to send.
+
+**Example** - find where one companion's mesh saturates
+
+```json
+{"id":1,"method":"sweep.run","params":{"node":"Ana"}}
 ```
 
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.

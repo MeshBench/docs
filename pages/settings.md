@@ -106,7 +106,7 @@ always configured with them regardless of this switch.
 | speed | how fast simulated time advances relative to the wall clock |
 | step | the engine's tick, 10 ms by default |
 | real firmware | whether nodes run MeshCore or inject traffic directly |
-| excess path loss | a flat dB penalty, for calibrating against a known-bad reality |
+| excess path loss | a flat dB penalty for clutter and feeders, 25.1 dB unless calibrated. It is charged on every link, run, coverage map and planned site alike, and saved with the network. The command line takes it as `-excess` |
 
 ## Experiments
 

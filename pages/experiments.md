@@ -36,7 +36,9 @@ against the same network, with the results tabulated side by side.
    than the first few in the list: a cluster of neighbours contends with itself
    instead of with the mesh. `experiment.senders` takes the node names.
 6. **Start it, and watch the log.** Each run boots every node's firmware,
-   settles, sends, and tears down.
+   settles, sends, and tears down. Runs go as fast as the computer can step
+   them, and not at the pace of a clock. Only a network with an emulated board
+   takes the simulated time in real time.
 7. **Export.** `experiment.export` writes the whole experiment to a JSON file:
    the definition, every run's raw numbers and the means per arm. Each run
    carries `chip`, what every node's radio counted over the run, measured from
@@ -114,6 +116,13 @@ boards, shows a dash in both columns rather than a zero.
 
 ![The Results table for MeshCore 1.16.0, 1.17.0 and 1.17.1 over five seeds: delivery identical in every arm, IRQ suppressed down 84.9% in 1.17, busy time up from 236 s to 284 s](images/sweep-chip-counters.png)
 
+**Results** also says in words what the sweep found (`verdict` in
+`experiment.results`), and whether the second arm beat the first on every seed
+or only on some (`by_seed`). A warning stands over the table where the numbers
+do not mean what they look like: one seed, one arm, a run that failed, or seeds
+that agree so exactly that a difference has nothing to be compared with
+(`warning`).
+
 Every cell of `experiment.export` also carries `chip`: the same counters for
 every node, measured from the point the cell starts counting, after the adverts
 have settled.
@@ -125,6 +134,27 @@ record says which build each one was. Two arms that come back identical are then
 a real result rather than two arms that never switched, and the `file` and its
 size tell two builds under one label apart: `local-main` is rebuilt in place,
 and two runs a week apart are not the same binary.
+
+## Finding where a mesh stops keeping up
+
+A load sweep has one companion send faster and faster, with every node on its
+real firmware, and counts how many nodes each message reached.
+
+1. Open Full, Compare, **Load sweep**.
+2. Pick the companion that sends.
+3. Press **Run the sweep** (`sweep.run`, with `node`). **Stop** ends it early.
+
+![The load sweep: messages received when one is sent every 4 s, 2 s, 1 s and 500 ms, each bar shorter than twice the one above](images/load-sweep.png)
+
+The companion sends every 4 s, 2 s, 1 s and 500 ms, for 30 seconds each, over
+three seeds: twelve runs. A bar is the average of its three runs, and the line
+under it reaches from the lowest to the highest. Each rate sends twice as many
+messages as the one above, so a bar less than twice as long means some did not
+get through. `sweep.results` gives the same figures, with every run's own count.
+
+It refuses where no companion is on the network, for a node that is not a
+companion, and while an experiment is using the network. With an emulated board
+on the network each of the twelve runs takes 100 seconds.
 
 ## Designing one that survives scrutiny
 
