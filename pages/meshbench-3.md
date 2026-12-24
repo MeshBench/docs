@@ -40,6 +40,18 @@ are `breadboard.do` with `bench.clear` and `bench.close`. A script that places
 nodes with `breadboard.do nodes.place` adds them to the parts already drawn,
 and a name already on the bench is refused rather than placed twice.
 
+## What a command answered
+
+![The answer to nodes.list: a table with a row for each node](images/v3-answer.png)
+
+The search box finds every command by name as well as by what it does. Running
+one opens its form, and what it answers is shown there: a table where the answer
+is a list, with the name first, and lines of text where it is text. **Copy**
+takes the whole answer as JSON, the same a script receives, however many rows
+are drawn. **Change…** goes back to the form with what was typed, and **Run
+again** repeats it. A command that only acts, such as Play, closes its form and
+says what it did.
+
 ## Saving, undoing and getting work back
 
 **Save** is in the menu at the top left, and a dot on the tab marks a network
@@ -133,6 +145,35 @@ the Heltec V3 sit in their own cases; any other board sits in a plain bezel
 named after it. Until the board is running, the screen says why it is blank,
 such as "Board not started" or "Running on this computer, not its board".
 Right-click the node and choose Hide the device to put it away.
+
+## Boot settings
+
+![Settings, Boot settings: what every node is told when it starts](images/v3-boot.png)
+
+A node is told a few things each time it starts, as somebody setting one up by
+hand would type them. Settings, **Boot settings** says what (`provisioning.set`):
+its name, position and clock; a region named after the study area, and whether to
+send under it; how far its adverts are passed on and how often it sends one; the
+size of the path hash; loop detection;
+listening before sending; and any commands of your own, one a line. What one
+node will be told is on its Device tab (`node.provisioning`).
+
+A change is for the next start. **Send to them now** gives the same list to the
+nodes already running (`provisioning.apply`). Builds that are not MeshCore are
+left out, since the commands are MeshCore's.
+
+Other settings of the same kind are in Simulation and in Map and ground:
+
+- **Boards nobody has seen start** (`sim.unverified_wiring`) lets a board run
+  whose wiring has not been checked against a firmware that boots. It is held
+  back otherwise, because one that stays silent looks the same as a fault in the
+  firmware.
+- **What nodes remember** (`firmware.wipe`) starts every node from new: names,
+  keys, contacts, passwords and storage cards, in every network and breadboard
+  on the computer. It asks first, cannot be undone, and is refused while any
+  node runs, since a running node writes its settings back.
+- **Where terrain is kept** (`terrain.cache_dir`) moves the downloaded ground to
+  another folder or drive.
 
 ## Boards in step
 
@@ -658,6 +699,11 @@ mouse holds it, because firmware tells a press from a long press: on many
 boards a long press switches the board off. With the keyboard, Space or Enter
 holds it. The buttons work once the board is running.
 
+A firmware that puts its screen to sleep often ignores the touch panel until a
+button is pressed, as it would in a pocket. The picture still shows what was
+last drawn, because the backlight is not modelled. Pressing the board's button
+wakes it.
+
 The verbs are `board.touch`, `board.key` and `board.press`. `board.touch` with
 `picture` set takes a point on the picture `board.screenshot` draws;
 `board.profiles` says which boards have `touch` and a `keyboard`.
@@ -788,16 +834,54 @@ receptions: when, which observer heard it, the last hop, the hops and the SNR,
 sortable by any column. Hovering a row gives the full time, the node it came
 from and the packet. The verb is `validate.fetch`.
 
-## Windows beside the main one
+## Panels and windows
 
-Any panel can be taken into a window of its own with the button at the top
-right of its header, and a node's window opens from its right-click menu. A
-window beside the main one keeps the node or panel it was opened for, whatever
-is selected in the main window afterwards. System, Interface has **Gather
-windows** and **Close the extra windows**, and **Windows beside the main
-one: Stay above / Stack as usual**, kept between sessions (`ui.keep_above`).
-Whether a window can stay above is the desktop's decision: some window
-managers ignore the request.
+![The map in the middle, its tool list, side panel and tabs each dragged wider or taller](images/v3-sizes.png)
+
+The edges of the tool list, the side panel and the tabs under the map can be
+dragged. An edge also takes the keyboard: Tab to it and use the arrow keys.
+Double-click puts one back to where it starts. No part goes below the size it
+can be used at, and none takes the last of the map. The sizes are kept between
+sessions.
+
+The ⧉ button opens a thing in a window of its own:
+
+| what | where its button is |
+|---|---|
+| a panel | the top right of its header |
+| the map | beside **Fit** |
+| Timeline, Events, Packet, Log, Nodes, Scoreboard or Checks | the right of the tabs under the map |
+| a node | its More tab, or its right-click menu on the map |
+| a node on the Breadboard | its More tab |
+
+A window beside the main one is live. A node's or a panel's keeps what it was
+opened for, whatever is selected in the main window afterwards. The map's
+follows: a node picked in either window is picked in both, and a step-by-step
+started from its right-click menu runs in the main window, where the steps are.
+A Breadboard node's window leaves out its wires, battery and panel, which belong
+to the drawing in the main window.
+
+`panel.pop_out` opens one by name (`Events`, `Map`), `node.window` opens a
+node's, and `window.close` closes either.
+
+Settings, Interface has **Gather windows** and **Close the extra windows**, and
+**Windows beside the main one: Stay above / Stack as usual**, kept between
+sessions (`ui.keep_above`). Whether a window can stay above is the desktop's
+decision: some window managers ignore the request.
+
+### Arrangements
+
+System, **Windows and layout** keeps what is on screen under a name
+(`view.save`) and **Go to** puts it back (`view.load`): what is open, the size
+of each part, the text size, and the windows beside the main one with their size
+and place. Windows the arrangement does not have are closed. One kept on a
+screen that is no longer connected opens where the desktop puts it, since its
+old place cannot be reached.
+
+A Wayland desktop does not tell an application where its windows are, so there a
+window comes back at its size and the desktop chooses the place. On X11 and
+macOS it comes back where it stood. An arrangement kept by an earlier version
+has no windows in it and leaves the open ones alone.
 
 Escape closes the topmost thing that is open: a menu, a dialog, or an action's
 form. Pressed while something is being dragged, it puts it back where it was.
