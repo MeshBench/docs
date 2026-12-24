@@ -261,7 +261,7 @@ h2:hover .hl, h3:hover .hl, h2 .hl:focus-visible, h3 .hl:focus-visible { opacity
   padding:6px 10px; transition:border-color .15s ease; }
 .search input:focus { outline:none; border-color:var(--accent); }
 .search input::placeholder { color:var(--dim); }
-.search .hits { position:absolute; z-index:30; left:0; right:-40px; top:34px;
+.search .hits { position:absolute; z-index:30; left:0; right:0; top:34px;
   background:var(--bg); border:1px solid var(--line); border-radius:9px;
   box-shadow:0 8px 26px rgba(0,0,0,.13); max-height:330px; overflow-y:auto;
   display:none; }
