@@ -111,12 +111,12 @@ The verb is `budget.for_selection`, after selecting the pair.
 Runs the open network under two repeater builds and compares what got
 through.
 
-1. **Pick two builds.** Both lists hold the repeater builds in the
+1. **Pick the two builds.** Both lists hold the repeater builds in the
    [firmware library](firmware-library.html). With none it says *No repeater
    builds in your library yet*, and with the same build chosen twice, *Pick
    two different builds: one build against itself has no difference to find.*
    A second build comes from System, Firmware library.
-2. **Start the comparison.** One flood from the first companion, 90 seconds a
+2. **See what will be run.** **Next** starts it: one flood from the first companion, 90 seconds a
    run, three seeds for each build. Each run is its own engine, so nothing on
    the map changes.
 3. **Read the verdict.** A row for each build, with its runs, the share
@@ -143,7 +143,8 @@ set by hand.
    that board.
 2. Pull two nodes together and they hear each other; push them apart and the
    link weakens. Click a link to pin its strength.
-3. Press play. **Send a flood from …** sends one from a node of your choice.
+3. Press **Play**, click a node, and press **Send an advert** on its Overview.
+   The node's own firmware sends it, and the nodes that hear it pass it on.
 
 **Start from** fills the bench for you. A Breadboard is its own bench in
 its own tab, and nothing on it changes the network on the map. The rest is in
