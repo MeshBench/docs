@@ -45,6 +45,9 @@ A run that uses an older copy is offered the update when **Play** is pressed:
 
 ![Update the emulator first? with Update and play, Play without it and Not now](images/update-first.png)
 
+Windows does not let a program be replaced while it runs. An emulator that a
+board is using is left whole, and the row says to stop the boards that use it.
+
 On an older copy the run starts, and some boards may not start or answer. A tool
 that came with the installer is always the right one, and one named by a setting
 is left alone.

@@ -92,7 +92,10 @@ where there is a way on, has the button for it. The ones met most often:
 | *… is damaged and cannot be read*, or *stops part way through* | the saved network was cut short when it was copied; use another copy |
 | *the defaults are in use, and the old file is kept as …* | the settings could not be read; nothing is lost |
 | *settings not saved, so this will be forgotten when MeshBench closes* | make room on the disk, or make the settings folder writable |
-| *port 5000 is not free on this computer* | choose another, or leave it out to have one picked |
+| *port 5000 is not free on this computer* | choose another, or leave it out to have one picked. A port is refused when another program has it for this computer alone, too: an app here would reach that program and not the node |
+| *a node called … is already running in another MeshBench window* | stop it there, or close that window. Two copies of one node would share its saved files |
+| *renode is in use by a running board, so it was left as it is* | stop the boards that use it, then try again |
+| *the board stopped or restarted, which ends its Bluetooth connection* | connect again once it is running |
 | *no node is running firmware, so there is nothing to send to* | press **Play** first |
 | *The background map cannot be reached* | nothing, unless the map is wanted: nodes, links and results do not need it. **Try again** fetches it |
 | *MeshBench is not allowed to write in …* | save it somewhere else |
