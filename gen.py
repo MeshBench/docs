@@ -78,6 +78,7 @@ NAV = [
     ("firmware-development.html", "Firmware development"),
     ("board-view.html", "The board view"),
     ("testing-repeaters.html", "Testing a repeater"),
+    ("usb-bluetooth.html", "USB and Bluetooth"),
     ("app-development.html", "App development"),
     ("testing.html", "Testing your own code"),
     ("experiments.html", "Running an experiment"),

@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 339 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 340 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -104,7 +104,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Provisioning, schedule and assertions** - [`assert.add`](#assert-add) · [`assert.check`](#assert-check) · [`provisioning.apply`](#provisioning-apply) · [`provisioning.get`](#provisioning-get) · [`provisioning.set`](#provisioning-set) · [`run.needs`](#run-needs) · [`run.save`](#run-save) · [`schedule.add`](#schedule-add) · [`schedule.clear`](#schedule-clear) · [`test.clear`](#test-clear) · [`test.record`](#test-record) · [`test.results`](#test-results)
 
-**Machine resources** - [`gpu.set`](#gpu-set) · [`gpu.state`](#gpu-state) · [`job.cancel`](#job-cancel) · [`job.done`](#job-done) · [`job.list`](#job-list) · [`job.progress`](#job-progress) · [`resource.fetch`](#resource-fetch) · [`resource.fetched`](#resource-fetched) · [`resource.licence`](#resource-licence) · [`resource.licence.hide`](#resource-licence-hide) · [`resource.list`](#resource-list) · [`resource.remove`](#resource-remove) · [`setup.check`](#setup-check) · [`terrain.allow`](#terrain-allow) · [`terrain.cache`](#terrain-cache) · [`terrain.cache_dir`](#terrain-cache-dir) · [`terrain.cache_moved`](#terrain-cache-moved) · [`terrain.ground`](#terrain-ground) · [`terrain.prefetch`](#terrain-prefetch) · [`terrain.shade`](#terrain-shade) · [`terrain.shade_failed`](#terrain-shade-failed) · [`terrain.shade_set`](#terrain-shade-set) · [`update.allow`](#update-allow) · [`update.channel`](#update-channel) · [`update.check`](#update-check) · [`update.checked`](#update-checked) · [`update.download`](#update-download) · [`update.notes`](#update-notes) · [`update.reveal`](#update-reveal) · [`update.staged`](#update-staged) · [`update.status`](#update-status) · [`warnings.dismiss`](#warnings-dismiss) · [`warnings.list`](#warnings-list) · [`warnings.raise`](#warnings-raise)
+**Machine resources** - [`gpu.set`](#gpu-set) · [`gpu.state`](#gpu-state) · [`job.cancel`](#job-cancel) · [`job.done`](#job-done) · [`job.list`](#job-list) · [`job.progress`](#job-progress) · [`resource.fetch`](#resource-fetch) · [`resource.fetched`](#resource-fetched) · [`resource.install`](#resource-install) · [`resource.licence`](#resource-licence) · [`resource.licence.hide`](#resource-licence-hide) · [`resource.list`](#resource-list) · [`resource.remove`](#resource-remove) · [`setup.check`](#setup-check) · [`terrain.allow`](#terrain-allow) · [`terrain.cache`](#terrain-cache) · [`terrain.cache_dir`](#terrain-cache-dir) · [`terrain.cache_moved`](#terrain-cache-moved) · [`terrain.ground`](#terrain-ground) · [`terrain.prefetch`](#terrain-prefetch) · [`terrain.shade`](#terrain-shade) · [`terrain.shade_failed`](#terrain-shade-failed) · [`terrain.shade_set`](#terrain-shade-set) · [`update.allow`](#update-allow) · [`update.channel`](#update-channel) · [`update.check`](#update-check) · [`update.checked`](#update-checked) · [`update.download`](#update-download) · [`update.notes`](#update-notes) · [`update.reveal`](#update-reveal) · [`update.staged`](#update-staged) · [`update.status`](#update-status) · [`warnings.dismiss`](#warnings-dismiss) · [`warnings.list`](#warnings-list) · [`warnings.raise`](#warnings-raise)
 
 **The window** - [`layout.reset`](#layout-reset) · [`map.basemap`](#map-basemap) · [`map.centre`](#map-centre) · [`map.filter`](#map-filter) · [`map.fit`](#map-fit) · [`map.layer`](#map-layer) · [`map.layers`](#map-layers) · [`map.measure`](#map-measure) · [`map.zoom`](#map-zoom) · [`panel.close`](#panel-close) · [`panel.dock`](#panel-dock) · [`panel.open`](#panel-open) · [`panel.pop_out`](#panel-pop-out) · [`panels.list`](#panels-list) · [`tool.set`](#tool-set) · [`view.delete`](#view-delete) · [`view.list`](#view-list) · [`view.load`](#view-load) · [`view.save`](#view-save) · [`window.close`](#window-close) · [`window.open`](#window-open) · [`workspace.set`](#workspace-set)
 
@@ -1886,7 +1886,7 @@ List the running ESP32 boards whose own Wi-Fi the workbench reaches, and what ea
 |---|---|---|---|
 | `node` | string | optional, primary | one board only; absent lists them all |
 
-**Answers** `count`, `boards`. One entry a board. `state` is off (nothing started yet), access_point (the board runs its own network, MeshCore's `start ota`: `page` opens its web page in a browser on this computer), joining (the board has found the bench's network, named `network`, and is still joining), joined (`companion` is the address an app connects to, as it would a Wi-Fi companion on a home network, and `web` reaches the board's port 80 for a build that serves a page there) or refused (`why` says what the bench's access point refused). The bench's access point answers to whatever name the board looks for, and reads the password out of the board's build and its saved settings, so a network set from the board's console is joined too. `access` is whether the board's own connections go out (wifi.set); when they do, `this_computer` is the address the board reaches this computer at, for a broker or server running here.
+**Answers** `count`, `boards`. One entry a board. `state` is off (nothing started yet), access_point (the board runs its own network, MeshCore's `start ota`: `page` opens its web page in a browser on this computer), joining (the board has found the bench's network, named `network`, and is still joining), joined (`companion` is the address an app connects to, as it would a Wi-Fi companion on a home network, and `web` reaches the board's port 80 for a build that serves a page there) refused (`why` says what the bench's access point refused) or missing (this computer's emulator has no network to give the board, so it runs without Wi-Fi, and `why` says which download has one). The bench's access point answers to whatever name the board looks for, and reads the password out of the board's build and its saved settings, so a network set from the board's console is joined too. `access` is whether the board's own connections go out (wifi.set); when they do, `this_computer` is the address the board reaches this computer at, for a broker or server running here.
 
 **Example** - see every board's Wi-Fi
 
@@ -3924,9 +3924,13 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 List the boards that can be powered up blank for a flasher.
 
-**Takes** nothing.
+**Takes**
 
-**Answers** `boards`. The ESP32 boards whose USB serial chip is known, and the nRF52 boards whose bootloader MeshBench fetches (the RAK4631, the Heltec T114, the Seeed XIAO nRF52840 and the SenseCAP Solar P1). An ESP32 is listed when it is an S3 whose socket is its own USB port, presented under Espressif's ids, or a board whose profile records its bridge - a CP2102 (the Heltec V3 and Wireless Stick Lite V3) or a CH9102 (the T-Beam) - presented as that chip. Others are left out until their profile says which chip they carry.
+| parameter | type | | what |
+|---|---|---|---|
+| `board` | string | optional | a board to answer needs for |
+
+**Answers** `boards`, `needs`. needs is there when board is given: what that board has to have downloaded first, each with the verb and params that fetch it, as run.needs answers, and empty when nothing is missing. boards is the ESP32 boards whose USB serial chip is known, and the nRF52 boards whose bootloader MeshBench fetches (the RAK4631, the Heltec T114, the Seeed XIAO nRF52840 and the SenseCAP Solar P1). An ESP32 is listed when it is an S3 whose socket is its own USB port, presented under Espressif's ids, or a board whose profile records its bridge - a CP2102 (the Heltec V3 and Wireless Stick Lite V3) or a CH9102 (the T-Beam) - presented as that chip. Others are left out until their profile says which chip they carry.
 
 **Example** - see which boards can be flashed from blank
 
@@ -4001,7 +4005,7 @@ Plug a node served over USB into this computer, as a USB serial device the opera
 |---|---|---|---|
 | `node` | string | required, primary | the node served with bench.serve kind=usb |
 
-**Answers** `node`, `plugging`. Runs the attach command from usb.state behind the system's own password prompt, because attaching a USB device needs an administrator, and answers once it is running rather than once it is done: usb.state says when the device is attached, or why it was not. Refused for a node not served over USB, one already plugged in, and on a computer with no USB/IP client. Unplugging needs no prompt: bench.drop withdraws the device and the operating system lets the port go.
+**Answers** `node`, `plugging`. Runs the attach command from usb.state, behind the system's own password prompt on Linux, where attaching a USB device needs an administrator, and answers once it is running rather than once it is done: usb.state says when the device is attached, or why it was not. Refused for a node not served over USB, one already plugged in, and on a computer with no USB/IP client. Unplugging needs no prompt: bench.drop withdraws the device and the operating system lets the port go.
 
 **Example** - plug the companion in, then open it from a browser's Web Serial
 
@@ -4035,7 +4039,7 @@ Say whether a node is served as a USB device, whether this computer has it attac
 |---|---|---|---|
 | `node` | string | required, primary | the node served with bench.serve kind=usb |
 
-**Answers** `node`, `served`, `server`, `busid`, `attached`, `plugging`, `failed`, `command`, `cannot`. A node not served over USB answers served false and nothing else. Served, it gives the USB/IP server on this computer's loopback and the bus id, whether a host has imported it, and either the command that attaches it here, run as an administrator, or why this computer cannot: Linux needs the usbip command, Windows needs usbip-win2, and macOS has no USB/IP client.
+**Answers** `node`, `served`, `server`, `busid`, `attached`, `plugging`, `failed`, `command`, `cannot`, `needs_driver`, `asks`, `port`, `label`, `waiting`, `driver_page`, `unplugged`. A node not served over USB answers served false and nothing else. Served, it gives the USB/IP server on this computer's loopback and the bus id, whether a host has imported it, and either the command that attaches it here, with whether the system asks for an administrator first, or why this computer cannot. needs_driver is a Windows computer without usbip-win2, which resource.fetch kind=driver downloads and resource.install opens; macOS has no USB/IP client. Attached, port and label are the serial port the operating system gave it and how its lists name it; waiting says why there is no port yet, with driver_page where a maker's driver is needed. unplugged is the blank board with its cable out, which usb.plug puts back.
 
 **Example** - see whether the companion is plugged in
 
@@ -6070,7 +6074,7 @@ Download one runtime resource as a job that can be stopped, which is how a headl
 | parameter | type | | what |
 |---|---|---|---|
 | `name` | string | required, primary | the row's name as resource.list gives it; absent is refused, and so is a name the chosen provider does not hold |
-| `kind` | string | optional | which provider owns it - softdevice, toolchain, terrain, basemap or buildings - named rather than bare; absent means softdevice, so a row of another kind is not found without it |
+| `kind` | string | optional | which provider owns it - softdevice, toolchain, driver, terrain, basemap or buildings - named rather than bare; absent means softdevice, so a row of another kind is not found without it |
 | `version` | string | optional | the release to fetch, named rather than bare; the row's own version overrides it wherever the row carries one |
 
 **Answers** `fetching`, `version`, `job`. It answers as soon as the download is started, not when it has arrived. Progress is the job `resource:<name> <version>`, which the reply's `job` names, `job.list` shows and `job.cancel` stops; a failure finishes that job as failed with the reason in its `what`, and is said aloud as well. A resource that fills itself as the map is used is refused: there is nothing to ask for out of context.
@@ -6103,6 +6107,30 @@ Take a finished download back onto the store's goroutine: say once that it is ca
 **Answers** `name`
 
 **Client** none: the downloader reporting it finished
+
+### `resource.install`
+
+Open the installer of a downloaded driver, for the person at the computer to agree to.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `name` | string | required, primary | the driver, usbip-win2 |
+
+**Answers** `opened`. Answers once the installer's window has been asked for, not once it has finished: Windows asks for permission first, and usb.state stops saying needs_driver when the driver is in. Refused on Linux and macOS, before resource.fetch kind=driver has downloaded it, and once it is installed.
+
+**Example** - install the driver Windows plugs a virtual board in with
+
+```json
+{"id":1,"method":"resource.install","params":"usbip-win2"}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.resources.install(name)`
+
+Planned, not written: no client defines `wb.resources` yet - what has been downloaded, and its licence. Call the verb itself in the meantime.
 
 ### `resource.licence`
 
