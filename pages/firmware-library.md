@@ -14,6 +14,7 @@ its version, and where it stands (`firmware.fleet`).
 | the line says | what the button does |
 |---|---|
 | The newest release | nothing to do |
+| Not checked for a newer one | **Check for new releases** asks each publisher. Nothing is asked until it is pressed |
 | v1.19.0 is out | **Update 8** downloads it, sets those nodes to it and restarts the running ones |
 | Not downloaded, so these cannot start | **Download** fetches the build they are set to |
 | Not on this computer, and nobody publishes it | **Use v1.19.0** sets them to a build that can be had |
