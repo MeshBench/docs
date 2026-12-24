@@ -630,6 +630,23 @@ SCRIPT = """
     hits.classList.toggle("open", out.length > 0);
     sel = -1;
   }
+  // A message as the application gives it holds the reader's own node names
+  // and numbers, so where nothing has the whole phrase, the section with most
+  // of its words answers.
+  function byWords(q){
+    var ws = q.split(/[^a-z0-9]+/).filter(function(w){ return w.length > 2; });
+    if (ws.length < 3) return [];
+    var out = [];
+    idx.forEach(function(p){
+      p.sections.forEach(function(s){
+        var t = s.h.toLowerCase() + " " + s.t, n = 0;
+        ws.forEach(function(w){ if (t.indexOf(w) >= 0) n++; });
+        if (n / ws.length >= 0.7) out.push({u: p.u + "#" + s.id, title: p.title,
+                                            h: s.h, score: n / ws.length - s.t.length / 1e7});
+      });
+    });
+    return out;
+  }
   function run(){
     var q = box.value.trim().toLowerCase();
     if (q.length < 2){ hits.classList.remove("open"); hits.innerHTML = ""; return; }
@@ -645,6 +662,7 @@ SCRIPT = """
         if (best) out.push({u: p.u + (at ? "#" + at.id : ""), title: p.title,
                             h: at ? at.h : "", score: best});
       });
+      if (!out.length) out = byWords(q);
       out.sort(function(a, b){ return b.score - a.score; });
       paint(out.slice(0, 9));
     });
@@ -773,19 +791,20 @@ def check_links(built):
 
 def write_search_index(here, built):
     """What the navigation's search box answers from: every page's title, its
-    sections, and enough of each section's text to match on. Plain JSON beside
-    the pages, fetched once on the first keystroke."""
+    sections, and each section whole, so that a message pasted from the
+    application is found wherever in a table it stands. Plain JSON beside the
+    pages, fetched once on the first keystroke."""
     index = []
     for _, out, title, _, body in built:
         flat = re.sub(r"<(script|style|svg)[^>]*>.*?</\1>", " ", body, flags=re.S)
         secs = [{"id": m.group(2),
-                 "h": re.sub(r"<[^>]+>", "", m.group(3)),
+                 "h": html.unescape(re.sub(r"<[^>]+>", "", m.group(3))),
                  "start": m.start()}
                 for m in re.finditer(r'<h([23]) id="([^"]+)">(.*?)<a class="hl"', flat)]
         for j, sec in enumerate(secs):
             end = secs[j + 1]["start"] if j + 1 < len(secs) else len(flat)
             txt = html.unescape(re.sub(r"<[^>]+>", " ", flat[sec["start"]:end]))
-            sec["t"] = re.sub(r"\s+", " ", txt).lower()[:600]
+            sec["t"] = re.sub(r"\s+", " ", txt).lower()
             del sec["start"]
         index.append({"u": out, "title": title, "sections": secs})
     open(os.path.join(here, "search-index.json"), "w").write(
