@@ -140,7 +140,12 @@ pairing, its range and its timing are not the board's.
 | this computer's Bluetooth is off: turn it on in the system's settings and try again, or connect over Wi-Fi instead | Linux: the adapter is switched off, or blocked by aeroplane mode |
 | this computer's Bluetooth service (BlueZ) is not running: start the bluetooth service and try again, or connect over Wi-Fi instead | Linux: the `bluetooth` service is stopped |
 | this computer's Bluetooth is off, or MeshBench has not been allowed to use it: System Settings › Privacy & Security › Bluetooth | macOS: Bluetooth is off, or the permission macOS asks for once was refused, for MeshBench or for the terminal that started it |
-| this computer's Bluetooth is off or missing | Windows: no adapter, or it is switched off |
+| this computer's Bluetooth is off or missing: turn it on in Windows' settings, under Bluetooth & devices, and try again, or connect over Wi-Fi instead | Windows: no adapter, or it is switched off |
+| this computer's Bluetooth can connect to devices but cannot be found by a phone: a USB Bluetooth adapter may, or connect over Wi-Fi instead | Windows: the adapter cannot advertise |
+
+On Windows, the first connection after Bluetooth has been switched on or
+MeshBench has started can stall for half a minute. Trying again from the phone
+connects.
 
 :::ways
 ::gui

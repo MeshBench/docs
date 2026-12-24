@@ -37,7 +37,7 @@ The chip in the top bar reads **56 nodes missing a build**, because no firmware
 has been downloaded yet. Press **Play**, then **Download and play**. The run
 starts once everything has landed.
 
-![What the run needs, with its size](images/v3-needs.png)
+![What the run needs, with its size](images/v3-needs-tools.png)
 
 [Your first simulation](first-simulation.html) carries on from here.
 

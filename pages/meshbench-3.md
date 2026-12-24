@@ -121,7 +121,9 @@ processor, says whether it has a screen, and lists the roles that have a
 published build for it, such as *repeater · companion*. Drag one onto the
 bench, or click it, and it is placed in the first role it has a build for,
 running on that board. A board with no build found yet says *no build found
-yet*; Firmware › Sources can look further. The list is the session's own,
+yet*; Firmware › Sources can look further. *List of builds not read yet* means
+the list has not arrived, for want of the internet or because GitHub refused:
+opening **Every board** asks for it again. The list is the session's own,
 `board.profiles`.
 
 Two emulated boards run at a time. A third moves the earliest of the others
@@ -136,11 +138,14 @@ it](app-development.html#a-board-x27-s-own-bluetooth). Templates and saved board
 board ask the same way, so a T-Deck template offers the T-Deck image rather
 than running on this computer. Declined, the node stays on this computer and
 says so. A board with no published build for the role is refused with "no
-published companion build for LilyGo TDeck yet"; while the list of published
-builds is still arriving, "still asking what is published"; and when GitHub
+published companion build for LilyGo TDeck yet". While the list of published
+builds is still arriving, in the first seconds after starting, the board waits
+for it. When GitHub
 refuses or does not answer, "the list of published board images could not be
 fetched", with the list kept from the last time it arrived used in its place.
-The verb is `firmware.pick`.
+The verb is `firmware.pick`, which refuses with a code a script can act on:
+`conflict` while the list is arriving, `unavailable` when it could not be
+fetched, `not_found` when nothing is published.
 
 Every board with a screen draws it beside its node on the bench: the board's
 own display, read from the emulator a couple of times a second. The T-Deck and
@@ -381,7 +386,14 @@ that is known, and which nodes wait on it:
 4. A piece that is only known once another lands, such as the SoftDevice under
    a fresh nRF52 image, joins the list and is fetched too.
 
-![A board image downloading, 640 kB of 1.2 MB](images/v3-needs-progress.png)
+On a Breadboard that is already playing, a part waits by itself: it is offered
+what it needs, one notice after another, and starts when everything has landed.
+Adding a part takes the run back to the beginning, and the parts already there
+run on meanwhile. A network on the
+Field pauses instead, because a run with a node missing answers a question about
+a different network.
+
+![Three pieces for an nRF52 board, the emulator part-way through its 59.5 MB](images/v3-needs-progress.png)
 
 If a download fails, its row says why in plain words and the notice offers
 **Try again**. The reasons it gives:
