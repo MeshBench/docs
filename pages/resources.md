@@ -54,6 +54,7 @@ is left alone.
 | | fetched | why it is here |
 |---|---|---|
 | Emulators | when a board first needs one | the radio chip, and what runs an ESP32, an nRF52 or a Linux board |
+| Build tools | when a branch or pull request is first built | the compiler that [builds it for this computer](meshbench-3.html#testing-a-branch-or-pull-request) |
 | Terrain tiles | as the map is used | height data under every link budget |
 | Map tiles | as the view needs them | the map imagery itself |
 | Basemap | as the map is used | the hillshaded ground under the simulation |

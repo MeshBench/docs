@@ -123,6 +123,12 @@ do not mean what they look like: one seed, one arm, a run that failed, or seeds
 that agree so exactly that a difference has nothing to be compared with
 (`warning`).
 
+The setup page says beforehand when runs could not be compared at all, and which
+node is the reason. A node on an emulated board is one: the board keeps the
+computer's time rather than the run's, so the same seed gives different timings.
+Put that node's build back on **This computer** to compare (`experiment.state`,
+`not_reproducible_why`).
+
 Every cell of `experiment.export` also carries `chip`: the same counters for
 every node, measured from the point the cell starts counting, after the adverts
 have settled.

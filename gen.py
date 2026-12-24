@@ -64,6 +64,9 @@ NAV = [
     ("index.html", "Overview"),
     ("concepts.html", "What is real"),
     ("getting-started.html", "Getting started"),
+    ("windows.html", "MeshBench on Windows"),
+    ("linux.html", "MeshBench on Linux"),
+    ("macos.html", "MeshBench on a Mac"),
     ("first-simulation.html", "Your first simulation"),
     ("guided.html", "Guided: start from a question"),
     ("results.html", "Reading a result"),
@@ -492,16 +495,24 @@ def render(md):
             tb = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % inline(c) for c in r) for r in rows)
             out.append("<table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>" % (th, tb))
         elif re.match(r"^\d+\. ", l):
+            # A step may hold a picture or a second paragraph, indented after a
+            # blank line. Ending the list there would number the next step 1.
             items = []
-            while i < len(lines) and (re.match(r"^\d+\. ", lines[i]) or lines[i].startswith("   ")):
+            while i < len(lines):
                 if re.match(r"^\d+\. ", lines[i]):
-                    items.append(re.sub(r"^\d+\. ", "", lines[i]))
-                else:
-                    items[-1] += "\n" + lines[i].strip()
+                    items.append([re.sub(r"^\d+\. ", "", lines[i])])
+                elif lines[i].startswith("   "):
+                    items[-1][-1] += "\n" + lines[i].strip()
+                elif not lines[i].strip() and i + 1 < len(lines) and lines[i+1].startswith("   "):
+                    items[-1].append("")
+                elif not (not lines[i].strip() and i + 1 < len(lines) and
+                          lines[i+1].startswith("%d. " % (len(items) + 1))):
+                    break
                 i += 1
             i -= 1
-            out.append('<ol class="steps">' +
-                       "".join("<li>%s</li>" % inline(x) for x in items) + "</ol>")
+            out.append('<ol class="steps">' + "".join(
+                "<li>%s%s</li>" % (inline(x[0]), "".join("<p>%s</p>" % inline(y.strip()) for y in x[1:]))
+                for x in items) + "</ol>")
         elif l.startswith("- "):
             # Continuation lines are indented, as in the ordered-list branch
             # above. Without this a wrapped item ends at the line break, which

@@ -7,10 +7,13 @@ Bluetooth.
 
 | | Linux | Windows | macOS |
 |---|---|---|---|
-| USB | the system's `usbip` command; asks for a password | a signed driver, fetched from inside MeshBench once | not available: macOS cannot attach a virtual USB device |
+| USB | nothing extra; asks for a password | a signed driver, fetched from inside MeshBench once | not available: macOS cannot attach a virtual USB device |
 | Bluetooth to a phone | nothing extra | nothing extra | nothing extra; macOS asks for permission once |
 | A board's own Bluetooth | nothing extra | nothing extra | nothing extra |
 | Instead of USB | TCP or a serial port | TCP | TCP or a serial port |
+
+The other systems have their own pages: [Linux](linux.html#4-plug-in-a-board-over-usb)
+and [a Mac](macos.html#5-in-place-of-usb).
 
 ## USB on Windows, step by step
 

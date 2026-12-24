@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 340 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 344 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -74,7 +74,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Project** - [`project.copy`](#project-copy) · [`project.list`](#project-list) · [`project.new`](#project-new) · [`project.open`](#project-open) · [`project.save`](#project-save)
 
-**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.scores`](#nodes-scores) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
+**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.start_done`](#node-start-done) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.scores`](#nodes-scores) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
 
 **Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
@@ -104,7 +104,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Provisioning, schedule and assertions** - [`assert.add`](#assert-add) · [`assert.check`](#assert-check) · [`provisioning.apply`](#provisioning-apply) · [`provisioning.get`](#provisioning-get) · [`provisioning.set`](#provisioning-set) · [`run.needs`](#run-needs) · [`run.save`](#run-save) · [`schedule.add`](#schedule-add) · [`schedule.clear`](#schedule-clear) · [`test.clear`](#test-clear) · [`test.record`](#test-record) · [`test.results`](#test-results)
 
-**Machine resources** - [`gpu.set`](#gpu-set) · [`gpu.state`](#gpu-state) · [`job.cancel`](#job-cancel) · [`job.done`](#job-done) · [`job.list`](#job-list) · [`job.progress`](#job-progress) · [`resource.fetch`](#resource-fetch) · [`resource.fetched`](#resource-fetched) · [`resource.install`](#resource-install) · [`resource.licence`](#resource-licence) · [`resource.licence.hide`](#resource-licence-hide) · [`resource.list`](#resource-list) · [`resource.remove`](#resource-remove) · [`setup.check`](#setup-check) · [`terrain.allow`](#terrain-allow) · [`terrain.cache`](#terrain-cache) · [`terrain.cache_dir`](#terrain-cache-dir) · [`terrain.cache_moved`](#terrain-cache-moved) · [`terrain.ground`](#terrain-ground) · [`terrain.prefetch`](#terrain-prefetch) · [`terrain.shade`](#terrain-shade) · [`terrain.shade_failed`](#terrain-shade-failed) · [`terrain.shade_set`](#terrain-shade-set) · [`update.allow`](#update-allow) · [`update.channel`](#update-channel) · [`update.check`](#update-check) · [`update.checked`](#update-checked) · [`update.download`](#update-download) · [`update.notes`](#update-notes) · [`update.reveal`](#update-reveal) · [`update.staged`](#update-staged) · [`update.status`](#update-status) · [`warnings.dismiss`](#warnings-dismiss) · [`warnings.list`](#warnings-list) · [`warnings.raise`](#warnings-raise)
+**Machine resources** - [`firewall.allow`](#firewall-allow) · [`firewall.asked`](#firewall-asked) · [`firewall.state`](#firewall-state) · [`gpu.set`](#gpu-set) · [`gpu.state`](#gpu-state) · [`job.cancel`](#job-cancel) · [`job.done`](#job-done) · [`job.list`](#job-list) · [`job.progress`](#job-progress) · [`resource.fetch`](#resource-fetch) · [`resource.fetched`](#resource-fetched) · [`resource.install`](#resource-install) · [`resource.licence`](#resource-licence) · [`resource.licence.hide`](#resource-licence-hide) · [`resource.list`](#resource-list) · [`resource.remove`](#resource-remove) · [`setup.check`](#setup-check) · [`terrain.allow`](#terrain-allow) · [`terrain.cache`](#terrain-cache) · [`terrain.cache_dir`](#terrain-cache-dir) · [`terrain.cache_moved`](#terrain-cache-moved) · [`terrain.ground`](#terrain-ground) · [`terrain.prefetch`](#terrain-prefetch) · [`terrain.shade`](#terrain-shade) · [`terrain.shade_failed`](#terrain-shade-failed) · [`terrain.shade_set`](#terrain-shade-set) · [`update.allow`](#update-allow) · [`update.channel`](#update-channel) · [`update.check`](#update-check) · [`update.checked`](#update-checked) · [`update.download`](#update-download) · [`update.notes`](#update-notes) · [`update.reveal`](#update-reveal) · [`update.staged`](#update-staged) · [`update.status`](#update-status) · [`warnings.dismiss`](#warnings-dismiss) · [`warnings.list`](#warnings-list) · [`warnings.raise`](#warnings-raise)
 
 **The window** - [`layout.reset`](#layout-reset) · [`map.basemap`](#map-basemap) · [`map.centre`](#map-centre) · [`map.filter`](#map-filter) · [`map.fit`](#map-fit) · [`map.layer`](#map-layer) · [`map.layers`](#map-layers) · [`map.measure`](#map-measure) · [`map.zoom`](#map-zoom) · [`panel.close`](#panel-close) · [`panel.dock`](#panel-dock) · [`panel.open`](#panel-open) · [`panel.pop_out`](#panel-pop-out) · [`panels.list`](#panels-list) · [`tool.set`](#tool-set) · [`view.delete`](#view-delete) · [`view.list`](#view-list) · [`view.load`](#view-load) · [`view.save`](#view-save) · [`window.close`](#window-close) · [`window.open`](#window-open) · [`workspace.set`](#workspace-set)
 
@@ -463,7 +463,7 @@ Load a fixture and put the camera on what it holds, on the open rather than at t
 
 | parameter | type | | what |
 |---|---|---|---|
-| `path` | string | required, primary | the fixture's path; one that will not load is refused and the session keeps whatever it already had |
+| `path` | string | required, primary | the fixture's path, or the name of a shipped network or of one saved with project.save; one that will not load is refused and the session keeps whatever it already had |
 
 **Answers** `opened`, `nodes`, `links`. `links` is zero on every open, because the matrix is cleared here and re-measured as the job `links`: a path loss over real terrain is minutes of work, so the map draws proximity links until it finishes. A run that was going is stopped first and the status line says so: the clock steps whichever engine is live, and this replaces it and stops the firmware processes behind it, so a script that opens a network mid-run plays again itself once it is ready. Nothing else moves the camera on an open, so a script that wants to be somewhere else says so afterwards with map.centre.
 
@@ -1076,8 +1076,9 @@ Bring a stopped node's firmware back up through the whole-mesh attach; nodes sto
 | parameter | type | | what |
 |---|---|---|---|
 | `node` | string | required, primary | which node starts; a name this network has not got is refused, and so is a node that is already running, or one whose build for this computer is not downloaded yet |
+| `wait` | bool | optional | false answers at once and starts it behind, for an emulated board that takes many seconds; true, the default, answers once it is up |
 
-**Answers** `started`. `started` is the node that was asked for, not everything that came up: the attach behind it also starts any node that crashed or never came up, and skips those already running or stopped on purpose.
+**Answers** `started`, `starting`. With wait false, `starting` is the node, nodes.stats says starting until it is up, and a start that fails is a warning rather than an answer. Otherwise `started` is the node that was asked for, not everything that came up: the attach behind it also starts any node that crashed or never came up, and skips those already running or stopped on purpose.
 
 **Example** - put a stopped node back on the air
 
@@ -1088,6 +1089,18 @@ Bring a stopped node's firmware back up through the whole-mesh attach; nodes sto
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.start()`
+
+### `node.start_done`
+
+**The workbench's own callback. The socket refuses it.**
+
+Record the end of a start asked for with wait false.
+
+**Takes** nothing.
+
+**Answers** Handed the node and why it failed, if it did. It answers nothing: a failure is a warning, a success the status line.
+
+**Client** none: a node started behind reporting back once it is up, or is not
 
 ### `node.stop`
 
@@ -5305,7 +5318,7 @@ Ask the runner where it has got to without disturbing it, which is what a script
 
 **Takes** nothing.
 
-**Answers** `arms`, `seeds`, `senders`, `runs`, `run_for_ms`, `send_at_ms`, `spread_ms`, `bytes`, `scope`, `arm_labels`, `seed_list`, `sender_list`, `running`, `done`, `status`, `log`, `left_s`. Everything experiment.define answers with, plus `running`, `done` as the number of cells finished, `status` naming the cell in flight, and `log`, the last twelve lines, which is absent until something has been logged. `left_s` is how many seconds the cells still to run will take at the pace of the ones that have, and is absent until one has finished.
+**Answers** `arms`, `seeds`, `senders`, `runs`, `run_for_ms`, `send_at_ms`, `spread_ms`, `bytes`, `scope`, `arm_labels`, `seed_list`, `sender_list`, `running`, `done`, `status`, `not_reproducible_why`, `log`, `left_s`. Everything experiment.define answers with, plus `running`, `done` as the number of cells finished, `status` naming the cell in flight, `not_reproducible_why` as it would be answered at the start, empty while the arms can be compared, and `log`, the last twelve lines, which is absent until something has been logged. `left_s` is how many seconds the cells still to run will take at the pace of the ones that have, and is absent until one has finished.
 
 **Example** - poll a sweep in progress
 
@@ -5863,14 +5876,14 @@ Have a node originate traffic on its own at a stated moment of simulated time, s
 | `node` | string | required, primary | the node that sends; absent is refused, and so is a name no node in this network carries |
 | `at_ms` | number | optional | the simulated instant of the first send; absent is zero, which is the start of the run |
 | `every_ms` | number | optional | repeat interval in simulated milliseconds; absent or zero sends once |
-| `command` | string | optional | what the node is told to do, in its own console's words; has to be named rather than passed bare, and absent leaves it empty |
+| `command` | string | required | what the node is told to do, in its own console's words: advert, or for a companion public followed by a message; absent is refused, and so is a word a companion has no command for |
 
 **Answers** `sends`. `sends` is how many the schedule now holds, not the one just added.
 
 **Example** - one flood thirty seconds into the run
 
 ```json
-{"id":1,"method":"schedule.add","params":{"at_ms":30000,"node":"West Lomond"}}
+{"id":1,"method":"schedule.add","params":{"at_ms":30000,"command":"advert","node":"West Lomond"}}
 ```
 
 **Client** `wb.schedule.add(node, command, at=, every=)`
@@ -5960,6 +5973,54 @@ Not made by the test suite: this call needs more than the two-node headless sess
 Planned, not written: no client defines `wb.tests` yet - a script's own checks, kept with the session and written beside a capture. Call the verb itself in the meantime.
 
 ## Machine resources
+
+### `firewall.allow`
+
+Ask Windows to let other devices reach this program.
+
+**Takes** nothing.
+
+**Answers** `asking`. Windows shows its own question, for an administrator to answer, and the verb answers before that is done: firewall.state says what came of it. Yes replaces every inbound rule this program has with one that allows it on every kind of network. No changes nothing. Refused on Linux and macOS, where there is no such rule to change.
+
+**Example** - let a phone in after Cancel was pressed on the firewall's question
+
+```json
+{"id":1,"method":"firewall.allow","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.allow_firewall()`
+
+### `firewall.asked`
+
+**The workbench's own callback. The socket refuses it.**
+
+Record the answer to the question firewall.allow raised.
+
+**Takes** nothing.
+
+**Answers** Handed what went wrong, if anything did. It answers nothing; the outcome goes to the status line.
+
+**Client** none: the permission question reporting back once Windows has been answered
+
+### `firewall.state`
+
+Say whether this computer's firewall lets other devices reach this program.
+
+**Takes** nothing.
+
+**Answers** `asks`, `allowed`, `blocked`. asks is true on Windows, whose firewall decides program by program, and false elsewhere, where the rest says nothing. allowed and blocked are the kinds of network a rule names for this program: domain, private and public. Both empty is a Windows that has not been answered yet. A phone given the address from bench.serve cannot connect over a kind of network that is blocked, or that is in neither list.
+
+**Example** - find out why a phone cannot connect over Wi-Fi
+
+```json
+{"id":1,"method":"firewall.state","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firewall()`
 
 ### `gpu.set`
 

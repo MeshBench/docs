@@ -36,7 +36,7 @@ Every exported type in the Go client, its methods, and the shape of each call - 
 
 **Errors** · [ProtocolMismatch](#protocolmismatch) · [Refused](#refused) · [Timeout](#timeout) · [VersionMismatch](#versionmismatch)
 
-**Values** · [Aimed](#aimed) · [Antenna](#antenna) · [AntennaChange](#antennachange) · [Assertion](#assertion) · [BluetoothConnection](#bluetoothconnection) · [Bootloader](#bootloader) · [Build](#build) · [BuildChange](#buildchange) · [BuildDetails](#builddetails) · [BuildFilter](#buildfilter) · [BuildID](#buildid) · [CardChange](#cardchange) · [CardSlot](#cardslot) · [Check](#check) · [Checkpoint](#checkpoint) · [Choice](#choice) · [Describe](#describe) · [Event](#event) · [FileRow](#filerow) · [FirmwareState](#firmwarestate) · [Ground](#ground) · [Hello](#hello) · [ImportItem](#importitem) · [ImportPreview](#importpreview) · [Imported](#imported) · [JobInfo](#jobinfo) · [Journal](#journal) · [JournalEntry](#journalentry) · [Match](#match) · [NameMatch](#namematch) · [Neighbour](#neighbour) · [NodeInfo](#nodeinfo) · [NodeStat](#nodestat) · [Notification](#notification) · [Placement](#placement) · [Provenance](#provenance) · [Report](#report) · [Restored](#restored) · [RoleNeed](#roleneed) · [Screen](#screen) · [Send](#send) · [Session](#session) · [Shot](#shot) · [SimState](#simstate) · [Subscription](#subscription) · [Watched](#watched) · [WiFi](#wifi)
+**Values** · [Aimed](#aimed) · [Antenna](#antenna) · [AntennaChange](#antennachange) · [Assertion](#assertion) · [BluetoothConnection](#bluetoothconnection) · [Bootloader](#bootloader) · [Build](#build) · [BuildChange](#buildchange) · [BuildDetails](#builddetails) · [BuildFilter](#buildfilter) · [BuildID](#buildid) · [CardChange](#cardchange) · [CardSlot](#cardslot) · [Check](#check) · [Checkpoint](#checkpoint) · [Choice](#choice) · [Describe](#describe) · [Event](#event) · [FileRow](#filerow) · [FirewallState](#firewallstate) · [FirmwareState](#firmwarestate) · [Ground](#ground) · [Hello](#hello) · [ImportItem](#importitem) · [ImportPreview](#importpreview) · [Imported](#imported) · [JobInfo](#jobinfo) · [Journal](#journal) · [JournalEntry](#journalentry) · [Match](#match) · [NameMatch](#namematch) · [Neighbour](#neighbour) · [NodeInfo](#nodeinfo) · [NodeStat](#nodestat) · [Notification](#notification) · [Placement](#placement) · [Provenance](#provenance) · [Report](#report) · [Restored](#restored) · [RoleNeed](#roleneed) · [Screen](#screen) · [Send](#send) · [Session](#session) · [Shot](#shot) · [SimState](#simstate) · [Subscription](#subscription) · [Watched](#watched) · [WiFi](#wifi)
 
 **Options and functions** · [Option](#option) · [CodeOf](#codeof)
 
@@ -81,6 +81,10 @@ The one to use from a test or from CI: no display, no GPU, no toolkit.
 ### `Launch(ctx context.Context, options ...Option) (*Workbench, error)`
 
 Launch opens the desktop workbench and owns it. Needs a display.
+
+### `(w *Workbench) AllowFirewall(ctx context.Context) error`
+
+AllowFirewall has Windows ask to let other devices reach the workbench. It answers before the question does: read Firewall for what came of it.
 
 ### `(w *Workbench) Assertions() Assertions`
 
@@ -131,6 +135,10 @@ Do runs a verb and discards its result, for the ones whose answer is only an ack
 ### `(w *Workbench) Events() Events`
 
 Events reaches the log.
+
+### `(w *Workbench) Firewall(ctx context.Context) (FirewallState, error)`
+
+Firewall reads what the firewall does with a device calling the workbench.
 
 ### `(w *Workbench) Firmware() Firmware`
 
@@ -1554,6 +1562,16 @@ Label  string         `json:"label"`
 Runs   bool           `json:"runs"`
 Why    string         `json:"why"`
 Nodes  []string       `json:"nodes"`
+```
+
+### FirewallState
+
+FirewallState is whether this computer's firewall lets other devices reach the workbench. Asks is false where the firewall does not decide program by program, and the lists then say nothing.
+
+```go
+Asks    bool     `json:"asks"`
+Allowed []string `json:"allowed"`
+Blocked []string `json:"blocked"`
 ```
 
 ### FirmwareState

@@ -138,6 +138,17 @@ where it was - at the cost of the replay taking the run's own time.
 
 What can be restored, by name.
 
+### `Workbench.firewall() -> dict[str, Any]`
+
+Whether this computer's firewall lets other devices reach the
+workbench: `asks`, and the kinds of network `allowed` and
+`blocked`.
+
+### `Workbench.allow_firewall() -> None`
+
+Have Windows ask to let other devices reach the workbench. Answers
+before the question does: read `firewall()` for what came of it.
+
 ### `Workbench.snapshot() -> dict[str, Any]`
 
 The whole session as the socket summarises it.

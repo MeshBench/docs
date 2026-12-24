@@ -37,6 +37,9 @@ file for the machine it is read on. Every file is also on the
 | Linux, Debian or Ubuntu | `.deb`, or `apt install meshbench` | MeshBench is in the desktop's launcher. |
 | Linux, anything else | `.AppImage` | Make it executable and run it. |
 
+Each system has a page that goes through it step by step:
+[Windows](windows.html), [Linux](linux.html) and [macOS](macos.html).
+
 There is nothing to configure afterwards. Whatever a feature needs beyond the
 installer is fetched by MeshBench itself when the feature is first used.
 
@@ -142,12 +145,11 @@ sudo apt install gcc pkg-config libgl1-mesa-dev xorg-dev
 
 ## macOS and Windows
 
-Both ship in every release: a `.dmg` and a plain `.zip` you unpack and run.
-Neither is signed yet, so the first launch needs the usual unsigned-app
-step, described with each platform's caveats in the
+Neither installer is signed yet, so the first launch needs the usual
+unsigned-app step, described for each system in the
 [install notes](https://github.com/MeshBench/meshbench/blob/main/docs/install.md).
-Emulated boards are Linux-first; the native firmware path, which every
-study and CI gate uses, has no platform-specific parts.
+Emulated boards run on all three systems. Each runs on one processor core, so
+the speed they reach is the computer's.
 
 ## Where files are kept
 

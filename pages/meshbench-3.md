@@ -489,8 +489,12 @@ To run somebody's change before it is released:
    build, so what is done next meets the build under test; a node that has
    not started on it within two minutes is named.
 
-A ref that cannot be fetched shows git's own reason, such as *couldn't find
-remote ref*. A build that fails shows the last lines of the build, with **Copy
+Nothing has to be installed first. The first build downloads **Build tools**, a
+compiler with everything it needs, 50 to 100 MB depending on the system; the
+dialog gives the size beforehand. A branch on GitHub is fetched without git. **Build tools** in
+Settings > Resources removes them again.
+
+A ref that cannot be fetched says so, with the reason. A build that fails shows the last lines of the build, with **Copy
 full log** for the whole of it. The verb is `firmware.build_ref`, given `ref`
 and `repo`.
 
@@ -546,9 +550,11 @@ directly; Windows and macOS run it in a small Linux virtual machine (see
    the wiring below. **Environment** takes extra `KEY=value` lines.
 4. Set **SPI device** and **GPIO chip** to the paths the program opens, and
    **DIO1**, **BUSY**, **NSS** and **RESET** to the lines it drives the radio
-   on, then press **Save**. *Runs as* now says *this machine, as a Linux
+   on, then press **Save**. *Runs as* now says *this computer, as a Linux
    board*, or *a Linux VM on this computer* on Windows and macOS.
-5. Choose it for a node under Runs on, as any other build.
+5. Choose it for a node under Runs on, as any other build. Where one node is
+   wired differently, its own arguments and lines are set on the node, on the map
+   or on a Breadboard, and are saved with it.
 
 Untick **Linux program** to make it an ordinary build for this computer again.
 The same setting is `firmware.update` with `linux`, and `firmware.details`
@@ -723,7 +729,8 @@ it and why. The verbs are `events.recent` and `packet.open`.
 
 **Scoreboard** ranks the nodes by the share of time each spends sending, over
 the whole run or its last stretch, and marks one that is over the duty limit or
-close to it (`nodes.scores`, with `last_s` for the stretch).
+close to it (`nodes.scores`, with `last_s` for the stretch). Clicking a column's
+heading sorts by it, and clicking it again turns the order round.
 
 ![Who relayed it: the advert R3 sent, and the nodes that passed it on, in order](images/v3-who-relayed.png)
 
