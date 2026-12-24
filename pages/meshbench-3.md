@@ -56,8 +56,9 @@ Buildings are a setting of the computer, so have them loaded on both or on
 neither (`rf.environment`). A network with an emulated board does not repeat exactly on
 any computer.
 
-Deleting nodes, clearing the bench and putting a template on it can be undone:
-the message that says it happened has **Undo** (`nodes.undelete`). Starting a
+Deleting nodes, moving one on the map, clearing the bench and putting a
+template on it can be undone: the message that says it happened has **Undo**
+(`nodes.undelete` for a deletion; `nodes.move` puts a node back). Starting a
 run again, and saving over another network, ask first.
 
 ![The question at the start: bring back your last work?](images/v3-recover.png)
@@ -646,6 +647,21 @@ says so.
 The screen is read only while the tab is open and the window is showing.
 The verb is `board.screenshot`.
 
+![A T-Deck's display in the Device tab, clicked to touch it, with its trackball button underneath](images/v3-touch.png)
+
+A board with a touch screen is touched by clicking the picture, and a drag
+across it is a finger drawn across the panel. Where the board has a keyboard,
+click the picture first and type: Enter and Backspace go too. The line under
+the picture says which of the two the board has. The buttons under it are the
+board's own, and are also in the Overview tab. Each is held for as long as the
+mouse holds it, because firmware tells a press from a long press: on many
+boards a long press switches the board off. With the keyboard, Space or Enter
+holds it. The buttons work once the board is running.
+
+The verbs are `board.touch`, `board.key` and `board.press`. `board.touch` with
+`picture` set takes a point on the picture `board.screenshot` draws;
+`board.profiles` says which boards have `touch` and a `keyboard`.
+
 ## Watching a run
 
 ![The Events tab, searched for one node and paused, with the count of events held back](images/v3-events.png)
@@ -784,7 +800,7 @@ Whether a window can stay above is the desktop's decision: some window
 managers ignore the request.
 
 Escape closes the topmost thing that is open: a menu, a dialog, or an action's
-form.
+form. Pressed while something is being dragged, it puts it back where it was.
 
 ## Help and the manual
 
