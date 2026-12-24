@@ -210,6 +210,9 @@ Zephyr rather than Arduino, are published as one `companion_radio`.
 **Disconnect** ends the link the way a phone does, and the board starts
 advertising again.
 
+A board stands still while the run is paused, so a connection made then waits.
+The card says the run is paused, with **Play** beside it.
+
 ![Connect > Network: a Heltec V3, its Bluetooth connected, its Wi-Fi off](images/network-bluetooth-esp32.png)
 
 **How it pairs.** The workbench asks first for the older passkey pairing, which

@@ -22,6 +22,10 @@ country runs to several gigabytes.
 (`resource.remove`). A tool found somewhere other than MeshBench's own folder
 is used from there, is not removed, and the row says where it is.
 
+On Windows an emulator a board is running on is neither removed nor replaced:
+Windows does not delete a program that is running. It is left whole, and the
+refusal says to stop the boards that use it first.
+
 ## Updating one
 
 Each release of MeshBench is written against one release of each emulator and
