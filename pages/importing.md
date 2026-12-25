@@ -257,7 +257,7 @@ handful hold produces the same silence for the same reason.
 
 :::ways
 ::gui
-**File**, then **Save this network** (Ctrl+S).
+**File**, then **Save this network** (Ctrl+S, or ⌘S on a Mac).
 ::socket
 ```json
 {"id":11,"method":"project.save","params":{"name":"my-network"}}

@@ -22,6 +22,10 @@ country runs to several gigabytes.
 (`resource.remove`). A tool found somewhere other than MeshBench's own folder
 is used from there, is not removed, and the row says where it is.
 
+On Windows an emulator a board is running on is neither removed nor replaced:
+Windows does not delete a program that is running. It is left whole, and the
+refusal says to stop the boards that use it first.
+
 ## Updating one
 
 Each release of MeshBench is written against one release of each emulator and
@@ -45,6 +49,9 @@ A run that uses an older copy is offered the update when **Play** is pressed:
 
 ![Update the emulator first? with Update and play, Play without it and Not now](images/update-first.png)
 
+Windows does not let a program be replaced while it runs. An emulator that a
+board is using is left whole, and the row says to stop the boards that use it.
+
 On an older copy the run starts, and some boards may not start or answer. A tool
 that came with the installer is always the right one, and one named by a setting
 is left alone.
@@ -54,6 +61,7 @@ is left alone.
 | | fetched | why it is here |
 |---|---|---|
 | Emulators | when a board first needs one | the radio chip, and what runs an ESP32, an nRF52 or a Linux board |
+| Build tools | when a branch or pull request is first built | the compiler that [builds it for this computer](meshbench-3.html#testing-a-branch-or-pull-request) |
 | Terrain tiles | as the map is used | height data under every link budget |
 | Map tiles | as the view needs them | the map imagery itself |
 | Basemap | as the map is used | the hillshaded ground under the simulation |

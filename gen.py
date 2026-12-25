@@ -64,6 +64,9 @@ NAV = [
     ("index.html", "Overview"),
     ("concepts.html", "What is real"),
     ("getting-started.html", "Getting started"),
+    ("windows.html", "MeshBench on Windows"),
+    ("linux.html", "MeshBench on Linux"),
+    ("macos.html", "MeshBench on a Mac"),
     ("first-simulation.html", "Your first simulation"),
     ("guided.html", "Guided: start from a question"),
     ("results.html", "Reading a result"),
@@ -78,6 +81,7 @@ NAV = [
     ("firmware-development.html", "Firmware development"),
     ("board-view.html", "The board view"),
     ("testing-repeaters.html", "Testing a repeater"),
+    ("usb-bluetooth.html", "USB and Bluetooth"),
     ("app-development.html", "App development"),
     ("testing.html", "Testing your own code"),
     ("experiments.html", "Running an experiment"),
@@ -257,7 +261,7 @@ h2:hover .hl, h3:hover .hl, h2 .hl:focus-visible, h3 .hl:focus-visible { opacity
   padding:6px 10px; transition:border-color .15s ease; }
 .search input:focus { outline:none; border-color:var(--accent); }
 .search input::placeholder { color:var(--dim); }
-.search .hits { position:absolute; z-index:30; left:0; right:-40px; top:34px;
+.search .hits { position:absolute; z-index:30; left:0; right:0; top:34px;
   background:var(--bg); border:1px solid var(--line); border-radius:9px;
   box-shadow:0 8px 26px rgba(0,0,0,.13); max-height:330px; overflow-y:auto;
   display:none; }
@@ -491,16 +495,24 @@ def render(md):
             tb = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % inline(c) for c in r) for r in rows)
             out.append("<table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>" % (th, tb))
         elif re.match(r"^\d+\. ", l):
+            # A step may hold a picture or a second paragraph, indented after a
+            # blank line. Ending the list there would number the next step 1.
             items = []
-            while i < len(lines) and (re.match(r"^\d+\. ", lines[i]) or lines[i].startswith("   ")):
+            while i < len(lines):
                 if re.match(r"^\d+\. ", lines[i]):
-                    items.append(re.sub(r"^\d+\. ", "", lines[i]))
-                else:
-                    items[-1] += "\n" + lines[i].strip()
+                    items.append([re.sub(r"^\d+\. ", "", lines[i])])
+                elif lines[i].startswith("   "):
+                    items[-1][-1] += "\n" + lines[i].strip()
+                elif not lines[i].strip() and i + 1 < len(lines) and lines[i+1].startswith("   "):
+                    items[-1].append("")
+                elif not (not lines[i].strip() and i + 1 < len(lines) and
+                          lines[i+1].startswith("%d. " % (len(items) + 1))):
+                    break
                 i += 1
             i -= 1
-            out.append('<ol class="steps">' +
-                       "".join("<li>%s</li>" % inline(x) for x in items) + "</ol>")
+            out.append('<ol class="steps">' + "".join(
+                "<li>%s%s</li>" % (inline(x[0]), "".join("<p>%s</p>" % inline(y.strip()) for y in x[1:]))
+                for x in items) + "</ol>")
         elif l.startswith("- "):
             # Continuation lines are indented, as in the ordered-list branch
             # above. Without this a wrapped item ends at the line break, which
@@ -618,6 +630,23 @@ SCRIPT = """
     hits.classList.toggle("open", out.length > 0);
     sel = -1;
   }
+  // A message as the application gives it holds the reader's own node names
+  // and numbers, so where nothing has the whole phrase, the section with most
+  // of its words answers.
+  function byWords(q){
+    var ws = q.split(/[^a-z0-9]+/).filter(function(w){ return w.length > 2; });
+    if (ws.length < 3) return [];
+    var out = [];
+    idx.forEach(function(p){
+      p.sections.forEach(function(s){
+        var t = s.h.toLowerCase() + " " + s.t, n = 0;
+        ws.forEach(function(w){ if (t.indexOf(w) >= 0) n++; });
+        if (n / ws.length >= 0.7) out.push({u: p.u + "#" + s.id, title: p.title,
+                                            h: s.h, score: n / ws.length - s.t.length / 1e7});
+      });
+    });
+    return out;
+  }
   function run(){
     var q = box.value.trim().toLowerCase();
     if (q.length < 2){ hits.classList.remove("open"); hits.innerHTML = ""; return; }
@@ -633,6 +662,7 @@ SCRIPT = """
         if (best) out.push({u: p.u + (at ? "#" + at.id : ""), title: p.title,
                             h: at ? at.h : "", score: best});
       });
+      if (!out.length) out = byWords(q);
       out.sort(function(a, b){ return b.score - a.score; });
       paint(out.slice(0, 9));
     });
@@ -761,19 +791,20 @@ def check_links(built):
 
 def write_search_index(here, built):
     """What the navigation's search box answers from: every page's title, its
-    sections, and enough of each section's text to match on. Plain JSON beside
-    the pages, fetched once on the first keystroke."""
+    sections, and each section whole, so that a message pasted from the
+    application is found wherever in a table it stands. Plain JSON beside the
+    pages, fetched once on the first keystroke."""
     index = []
     for _, out, title, _, body in built:
         flat = re.sub(r"<(script|style|svg)[^>]*>.*?</\1>", " ", body, flags=re.S)
         secs = [{"id": m.group(2),
-                 "h": re.sub(r"<[^>]+>", "", m.group(3)),
+                 "h": html.unescape(re.sub(r"<[^>]+>", "", m.group(3))),
                  "start": m.start()}
                 for m in re.finditer(r'<h([23]) id="([^"]+)">(.*?)<a class="hl"', flat)]
         for j, sec in enumerate(secs):
             end = secs[j + 1]["start"] if j + 1 < len(secs) else len(flat)
             txt = html.unescape(re.sub(r"<[^>]+>", " ", flat[sec["start"]:end]))
-            sec["t"] = re.sub(r"\s+", " ", txt).lower()[:600]
+            sec["t"] = re.sub(r"\s+", " ", txt).lower()
             del sec["start"]
         index.append({"u": out, "title": title, "sections": secs})
     open(os.path.join(here, "search-index.json"), "w").write(

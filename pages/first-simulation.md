@@ -82,7 +82,7 @@ modes along the top:
 | **System** | The firmware library, downloads and setup, updates, windows and layout |
 
 Each mode lists its tools down the left, and the chosen tool's controls are
-in the panel on the right. The search box in the top bar, or Ctrl+K, finds
+in the panel on the right. The search box in the top bar, or Ctrl+K (⌘K on a Mac), finds
 any of them by what it does. [MeshBench 3](meshbench-3.html) describes the
 window in full.
 

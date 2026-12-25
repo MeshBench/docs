@@ -92,7 +92,10 @@ where there is a way on, has the button for it. The ones met most often:
 | *… is damaged and cannot be read*, or *stops part way through* | the saved network was cut short when it was copied; use another copy |
 | *the defaults are in use, and the old file is kept as …* | the settings could not be read; nothing is lost |
 | *settings not saved, so this will be forgotten when MeshBench closes* | make room on the disk, or make the settings folder writable |
-| *port 5000 is not free on this computer* | choose another, or leave it out to have one picked |
+| *port 5000 is not free on this computer* | choose another, or leave it out to have one picked. A port is refused when another program has it for this computer alone, too: an app here would reach that program and not the node |
+| *a node called … is already running in another MeshBench window* | stop it there, or close that window. Two copies of one node would share its saved files |
+| *renode is in use by a running board, so it was left as it is* | stop the boards that use it, then try again |
+| *the board stopped or restarted, which ends its Bluetooth connection* | connect again once it is running |
 | *no node is running firmware, so there is nothing to send to* | press **Play** first |
 | *The background map cannot be reached* | nothing, unless the map is wanted: nodes, links and results do not need it. **Try again** fetches it |
 | *MeshBench is not allowed to write in …* | save it somewhere else |
@@ -118,7 +121,9 @@ processor, says whether it has a screen, and lists the roles that have a
 published build for it, such as *repeater · companion*. Drag one onto the
 bench, or click it, and it is placed in the first role it has a build for,
 running on that board. A board with no build found yet says *no build found
-yet*; Firmware › Sources can look further. The list is the session's own,
+yet*; Firmware › Sources can look further. *List of builds not read yet* means
+the list has not arrived, for want of the internet or because GitHub refused:
+opening **Every board** asks for it again. The list is the session's own,
 `board.profiles`.
 
 Two emulated boards run at a time. A third moves the earliest of the others
@@ -133,11 +138,14 @@ it](app-development.html#a-board-x27-s-own-bluetooth). Templates and saved board
 board ask the same way, so a T-Deck template offers the T-Deck image rather
 than running on this computer. Declined, the node stays on this computer and
 says so. A board with no published build for the role is refused with "no
-published companion build for LilyGo TDeck yet"; while the list of published
-builds is still arriving, "still asking what is published"; and when GitHub
+published companion build for LilyGo TDeck yet". While the list of published
+builds is still arriving, in the first seconds after starting, the board waits
+for it. When GitHub
 refuses or does not answer, "the list of published board images could not be
 fetched", with the list kept from the last time it arrived used in its place.
-The verb is `firmware.pick`.
+The verb is `firmware.pick`, which refuses with a code a script can act on:
+`conflict` while the list is arriving, `unavailable` when it could not be
+fetched, `not_found` when nothing is published.
 
 Every board with a screen draws it beside its node on the bench: the board's
 own display, read from the emulator a couple of times a second. The T-Deck and
@@ -378,7 +386,14 @@ that is known, and which nodes wait on it:
 4. A piece that is only known once another lands, such as the SoftDevice under
    a fresh nRF52 image, joins the list and is fetched too.
 
-![A board image downloading, 640 kB of 1.2 MB](images/v3-needs-progress.png)
+On a Breadboard that is already playing, a part waits by itself: it is offered
+what it needs, one notice after another, and starts when everything has landed.
+Adding a part takes the run back to the beginning, and the parts already there
+run on meanwhile. A network on the
+Field pauses instead, because a run with a node missing answers a question about
+a different network.
+
+![Three pieces for an nRF52 board, the emulator part-way through its 59.5 MB](images/v3-needs-progress.png)
 
 If a download fails, its row says why in plain words and the notice offers
 **Try again**. The reasons it gives:
@@ -489,8 +504,12 @@ To run somebody's change before it is released:
    build, so what is done next meets the build under test; a node that has
    not started on it within two minutes is named.
 
-A ref that cannot be fetched shows git's own reason, such as *couldn't find
-remote ref*. A build that fails shows the last lines of the build, with **Copy
+Nothing has to be installed first. The first build downloads **Build tools**, a
+compiler with everything it needs, 50 to 100 MB depending on the system; the
+dialog gives the size beforehand. A branch on GitHub is fetched without git. **Build tools** in
+Settings > Resources removes them again.
+
+A ref that cannot be fetched says so, with the reason. A build that fails shows the last lines of the build, with **Copy
 full log** for the whole of it. The verb is `firmware.build_ref`, given `ref`
 and `repo`.
 
@@ -546,9 +565,11 @@ directly; Windows and macOS run it in a small Linux virtual machine (see
    the wiring below. **Environment** takes extra `KEY=value` lines.
 4. Set **SPI device** and **GPIO chip** to the paths the program opens, and
    **DIO1**, **BUSY**, **NSS** and **RESET** to the lines it drives the radio
-   on, then press **Save**. *Runs as* now says *this machine, as a Linux
+   on, then press **Save**. *Runs as* now says *this computer, as a Linux
    board*, or *a Linux VM on this computer* on Windows and macOS.
-5. Choose it for a node under Runs on, as any other build.
+5. Choose it for a node under Runs on, as any other build. Where one node is
+   wired differently, its own arguments and lines are set on the node, on the map
+   or on a Breadboard, and are saved with it.
 
 Untick **Linux program** to make it an ordinary build for this computer again.
 The same setting is `firmware.update` with `linux`, and `firmware.details`
@@ -723,7 +744,8 @@ it and why. The verbs are `events.recent` and `packet.open`.
 
 **Scoreboard** ranks the nodes by the share of time each spends sending, over
 the whole run or its last stretch, and marks one that is over the duty limit or
-close to it (`nodes.scores`, with `last_s` for the stretch).
+close to it (`nodes.scores`, with `last_s` for the stretch). Clicking a column's
+heading sorts by it, and clicking it again turns the order round.
 
 ![Who relayed it: the advert R3 sent, and the nodes that passed it on, in order](images/v3-who-relayed.png)
 

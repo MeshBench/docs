@@ -14,6 +14,7 @@ its version, and where it stands (`firmware.fleet`).
 | the line says | what the button does |
 |---|---|
 | The newest release | nothing to do |
+| Not checked for a newer one | **Check for new releases** asks each publisher. Nothing is asked until it is pressed |
 | v1.19.0 is out | **Update 8** downloads it, sets those nodes to it and restarts the running ones |
 | Not downloaded, so these cannot start | **Download** fetches the build they are set to |
 | Not on this computer, and nobody publishes it | **Use v1.19.0** sets them to a build that can be had |
@@ -247,42 +248,30 @@ under another emulator than the one here, so its row is worth running again.
 
 ## Flashing a blank board
 
-**Settings > Firmware > Blank board** puts a board on the mesh as it comes out of
-the box and plugs it into this computer over USB, so a web flasher writes
+**Full > Connect > Plug in a blank board** puts a board on the mesh as it comes
+out of the box and plugs it into this computer over USB, so a web flasher writes
 MeshCore onto it as it would onto real hardware. What was written then goes into
 the library as a build for that board.
 
-![The Blank board tab with a RAK4631 powered up: plug it in, flash it from the MeshCore web flasher, keep what it wrote](images/blank-board-nrf52.png)
+[Connecting over USB and Bluetooth](usb-bluetooth.html) goes through it step by
+step, with what each system needs first. This section is the detail behind it.
 
 A mesh has to be open first: the board joins it beside the first node, with its
-radio, and runs on the mesh's clock.
+radio, and runs on the mesh's clock. `usb.blank.boards` lists the boards that can
+be: an ESP32 whose USB serial chip is recorded in its profile, and an nRF52 whose
+bootloader MeshBench can fetch.
 
-### Steps
+What restarts a board after a flash depends on its USB:
 
-1. Choose the board and press **Power it up blank** (`usb.blank`). The list
-   (`usb.blank.boards`) holds the boards that can be: an ESP32 whose USB serial
-   chip is recorded in its profile, and an nRF52 whose bootloader MeshBench
-   fetches, the RAK4631.
-2. Press **Plug it in** (`usb.plug`). The operating system asks for its
-   password, then a new serial port appears.
-3. Open the [MeshCore web flasher](https://flasher.meshcore.io/) in Chrome or
-   Edge, choose the board and the firmware, and pick the board's port when the
-   browser asks.
-   - **ESP32:** tick **Erase device**. A blank board has no bootloader, so it
-     needs the whole merged image from address 0.
-   - **nRF52:** press **Enter DFU mode** first, then **Flash!**. The browser
-     asks for the port both times.
-4. When the flasher says it is done, the board starts what was written.
-   - **ESP32 with its own USB port:** the flasher's reset starts it.
-   - **ESP32 with a CP2102 or CH9102 bridge:** press **Press its reset button**.
-     The flasher's closing reset pulses RTS with DTR still high, which the
-     board's reset circuit ignores, as it does on the real board.
-   - **nRF52:** its bootloader starts the new application itself.
-5. Choose what was flashed, or leave it to be read from the image, and press
-   **Keep it in the library** (`usb.blank.finish`).
-   - **ESP32:** the build is the merged image from address 0.
-   - **nRF52:** the build is the application the bootloader committed, stored as
-     a UF2 at the address it was linked for, the form MeshCore publishes.
+- **ESP32 with its own USB port:** the flasher's reset starts it.
+- **ESP32 with a CP2102 or CH9102 bridge:** press **Press its reset button**. The
+  flasher's closing reset pulses RTS with DTR still high, which the board's reset
+  circuit ignores, as it does on the real board.
+- **nRF52:** its bootloader starts the new application itself.
+
+What is kept depends on the chip. An ESP32's build is the merged image from
+address 0. An nRF52's is the application the bootloader committed, stored as a
+UF2 at the address it was linked for, the form MeshCore publishes.
 
 `usb.blank.state` says whether a blank board is powered up and whether it has
 started from its flash.
@@ -326,8 +315,8 @@ starts the application the bootloader last committed, with the same identity.
 
 | system | what plugs it in |
 |---|---|
-| Linux | the system's `usbip` command and its `vhci-hcd` module; the port is `/dev/ttyACM*` for the chip's own USB port, `/dev/ttyUSB*` for a CP2102 |
-| Windows | [usbip-win2](https://github.com/vadimgrn/usbip-win2); the port is a COM port |
+| Linux | the kernel's own `vhci-hcd` driver, with nothing to install; the port is `/dev/ttyACM*` for the chip's own USB port, `/dev/ttyUSB*` for a CP2102 |
+| Windows | [usbip-win2](https://github.com/vadimgrn/usbip-win2), which **Get USB driver** fetches; the port is a COM port |
 | macOS | nothing: macOS has no USB/IP client, so the board is served but cannot be plugged in here |
 
 ### What it refuses, and why
@@ -335,12 +324,12 @@ starts the application the bootloader last committed, with the same identity.
 | message | why |
 |---|---|
 | open a mesh first: a blank board joins one, on its radio | the board is a node on the mesh, and needs one to join |
-| *board* has no bootloader MeshBench can fetch yet, and a blank nRF52 board is only its bootloader | only the RAK4631's bootloader is known; another nRF52 board has nothing to boot |
+| *board* has no bootloader MeshBench can fetch yet, and a blank nRF52 board is only its bootloader | its maker publishes no bootloader, so the board has nothing to boot |
 | a blank nRF52 board is its bootloader, and this one's has not been fetched - download it in Resources first | the board's flash is built from the fetched bootloader |
 | this board's bootloader runs on SoftDevice s140 v*version*, which has not been fetched - download it in Resources first | the bootloader runs on the SoftDevice beneath it |
 | which USB serial chip *board* carries is not recorded in its profile yet, so it cannot be plugged in as that board | a flasher and a driver choose what to do by the chip's USB ids |
-| this computer has no usbip command: install your system's usbip package (usbip on Arch and Fedora, linux-tools-generic on Ubuntu) | Linux attaches the board with that command |
-| this computer has no usbip command: install usbip-win2, the signed USB/IP driver for Windows | Windows attaches the board through that driver |
-| darwin has no USB/IP client, so a node cannot be plugged in as a USB device here; serve it over TCP or as a virtual serial port instead | macOS has no way to attach a USB/IP device |
+| plugging in needs the system's password prompt (pkexec), which this computer does not have | attaching a USB device is an administrator's job on Linux, and pkexec is what asks |
+| Windows needs a USB driver before it can see a board, and this computer does not have it yet | **Get USB driver** fetches it |
+| a Mac has no way to see a node as a USB device | macOS has no way to attach a USB/IP device; serve the node over Wi-Fi or as a serial port instead |
 | not kept: only the application was written, at 0x10000, with no bootloader before it | an ESP32 flashed without **Erase device**; a blank board cannot start it, so flash it again with the box ticked |
 | not kept: nothing has been flashed onto it yet | the flasher has not written an image, or on an nRF52 the bootloader has not committed one, which it does only once an update has finished |
