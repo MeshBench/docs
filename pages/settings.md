@@ -2,9 +2,12 @@
 
 Everything that changes what a run does, grouped by what it affects.
 
-**Settings**, at the right of the top bar, holds what belongs to the whole
-session or to this computer. Esc goes back to the bench. What belongs to one
-network is in **Build**.
+**Settings** holds what belongs to the whole session or to this computer. In
+Full it is in the **File** menu; in Guided, at the right of the top bar. **Done**
+or Esc goes back to the bench. What belongs to one network is in **Build**.
+
+Each setting has its name on the left and its control beside it. The **Info**
+box along the foot describes the one under the pointer.
 
 ![Settings, Simulation](images/v3-settings.png)
 
@@ -13,9 +16,28 @@ network is in **Build**.
 | Simulation | reception physics, excess loss, the seed, how emulated boards keep time, realism |
 | Map and ground | terrain downloads and memory, buildings, coverage detail, GPU or processor |
 | Firmware | [the firmware library](firmware-library.html) |
-| Interface | size, Guided or Full at the start, layout, windows |
+| Interface | size, theme, accent colour, Guided or Full at the start, docking, layout, windows |
 | This computer | what is downloaded and set up, with a button for each thing missing |
 | Help, Licences, History | the manual, the terms, and what this session was told to do |
+
+## Theme and accent colour
+
+![Settings, Interface: seven themes and seven accent colours](images/v3-themes.png)
+
+Settings, Interface has **Theme**, for the colours of the window, and **Accent
+colour**, for the values that can be changed and the control in use.
+
+| theme | what it is |
+|---|---|
+| Standard | flat grey in Full, MeshBench's own colours in Guided |
+| MeshBench, Grey, Black, Slate, Warm | the same colours in both |
+| High contrast | the brightest text on the darkest ground |
+
+**The theme's own** goes back to the accent the theme comes with. The map and
+the logo keep their colours under every theme. Both choices are kept between
+sessions.
+
+## This computer
 
 **This computer** gives each thing one line: whether it is here, and what it is
 for. **More** has the version, the size and where it is kept. Searching for
@@ -54,7 +76,7 @@ workbench works offline and a saved scenario keeps the table it was built with.
 | Vietnam (Deprecated) | 920.25 | 250 | 11 | 4/5 |
 
 **EU/UK (Narrow) is the default.** Set one with `radio.preset`, or per node with
-**Change preset** on its **Radio** tab.
+**Preset** in its **Radio** group.
 
 Spreading factor is the dominant setting: each step up roughly doubles airtime
 and buys about 2.5 dB of link budget. A network on SF11 is slower and reaches
@@ -121,7 +143,7 @@ always configured with them regardless of this switch.
 
 ## Power
 
-What a node is powered by, and what it draws, is on its **Power** tab, not in
+What a node is powered by, and what it draws, is in its **Power** group, not in
 Settings. An emulated board's draw is measured from what its radio and
 processor did; see [Instruments on the Breadboard](meshbench-3.html#instruments-on-the-breadboard)
 and [A year on solar](meshbench-3.html#a-year-on-solar).

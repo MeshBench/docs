@@ -175,7 +175,7 @@ configuration was assumed to say.
 
 :::ways
 ::gui
-Open the node's own window on its **Console** tab, type the command, press
+Open the node's **Console**, type the command, press
 Enter.
 ::socket
 ```json

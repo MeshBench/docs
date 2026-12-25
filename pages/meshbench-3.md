@@ -10,14 +10,76 @@ downloads anything a run needs.
 
 **Guided** opens on the start screen: pick a goal and it walks you through it,
 or type what you want into the search box. [Guided](guided.html) has a section
-for each of the six goals. **Full** shows every control, grouped into six
-modes: Build, Run, Explain, Compare, Connect and System. The switch is at the
-top left, and System, Interface chooses which one the window opens in.
+for each of the six goals. **Full** shows every control, and is laid out as a
+tool: menus, a toolbar, panels and a timeline.
 
-![Full: the modes along the top, a mode's tools down the left, and the chosen tool on the right](images/v3-full.png)
+From Guided, **Full** at the top left changes over. From Full, **Guided** is
+the last entry in the list of modes at the top right. Settings, Interface,
+**Start in** chooses which one the window opens in.
 
-Every control runs a verb, and the verb is named beside it. A script reaches
-the same thing over the control socket.
+![Full: the menus and modes along the top, the toolbar under them, the map with its strip, the selected node's properties on the right and the timeline along the foot](images/v3-full.png)
+
+## The Full window
+
+From top to bottom:
+
+| Part | What it holds |
+|---|---|
+| Bench tabs | the MeshBench mark, which opens the File menu, a tab for each open bench, and **New bench** |
+| Menu bar | File, Edit, Network, Run, View, Window and Help |
+| Modes | Build, Run, Explain, Compare, Connect, System and Guided, on the right of the menu bar, with the search box beside them |
+| Toolbar | an icon for each tool of the mode. Pointing at one names it, and the name of the tool in use is written after the icons |
+| Map | the network and nothing else, with its strip along the bottom edge |
+| Panel | the properties of what is selected, and the tool in use, each on its own tab |
+| Play controls | play, one step, back to the start and the speed, with the firmware count at the right |
+| Timeline | a row for each node, with Events, Packet, Log, Nodes, Scoreboard and Checks on tabs beside it |
+
+The search box, or Ctrl+K (⌘K on a Mac), finds every tool, command and setting
+by name or by what it does. **Window** in the menu bar lists every tool by its
+mode.
+
+### Panels
+
+![A node's properties: Firmware and Node open, values that can be changed in blue, and the Info box at the foot](images/v3-node.png)
+
+The panel follows the selection. Click a node or a link and its properties are
+on the first tab; the tool in use stays on the second. With nothing selected
+and no tool chosen the panel closes and the map takes the room.
+
+A node's properties are groups that fold: Firmware, Node, Messages on a
+companion, Radio, Antenna, Console, Power, Connect and Device. A folded group
+says how it stands, such as *22 dBm* beside Radio. Guided shows the same
+things as tabs.
+
+A value in the accent colour, blue to begin with, can be changed:
+
+- **Drag** a number left or right to change it.
+- **Click** it to type one, and press Enter.
+- **Reset**, on the group's heading once something in it has been changed, puts
+  the group back.
+
+The **Info** box at the foot of the panel describes whatever the pointer or the
+keyboard is on. Where something cannot be used yet, the panel says how things
+stand in a line and has the button that puts it right, such as *Not running*
+and **Start**.
+
+**≡**, at the right of the tabs, is the panel's menu: help, its script commands
+and **Open in its own window**.
+
+Right-click a control for **Reset**, **Copy as script line** and **Show in
+manual**. The script line has the command and the values as they stand, ready
+to paste into Python. **Help › Script commands** lists every command by mode.
+
+### The strip under the map
+
+From the left: zoom, and **Fit the network**; a scale bar; a button for each
+layer drawn; the map style; which nodes are drawn at full strength, the rest
+being dimmed; coverage and routes while there are any; **Fast physics** or
+**Full chain** (`rf.toggle`); a picture of the map; and the map in its own
+window.
+
+Every control runs a verb, which **Copy as script line** gives. A script
+reaches the same thing over the control socket.
 
 ## Field and Breadboard
 
@@ -26,13 +88,13 @@ from both. A **Breadboard** is a few nodes on a bench with no map, each pair
 of nodes joined by a link whose loss you set. New bench offers both, and up to
 four Fields can be open at once, each in its own tab.
 
-A Breadboard opens with every part in view; the zoom figure in the corner
-shows the whole board again after zooming or moving around. The drawing is
+A Breadboard opens with every part in view; the zoom figure in the strip
+under it shows the whole board again after zooming or moving around. The drawing is
 kept with the session, so a window that reloads comes back to the same
 board rather than an empty one.
 
-A companion's **Messages** tab opens its chat when the companion is running
-and nothing else holds its port; **Open its chat** is there if it could not.
+A companion's **Messages** group opens its chat when the companion is running
+and nothing else holds its port; **Open** is there if it could not.
 
 **Start from › Clear the bench** takes every part off a Breadboard and leaves
 it open, empty; the close button on its tab puts it away. From a script these
@@ -54,7 +116,7 @@ says what it did.
 
 ## Saving, undoing and getting work back
 
-**Save** is in the menu at the top left, and a dot on the tab marks a network
+**Save** is in the File menu, and a dot on the tab marks a network
 with unsaved changes. A save that fails says why and offers **Save it somewhere
 else**.
 
@@ -63,7 +125,7 @@ area, the scheduled messages, the checks, the seed, the frequency and the
 excess path loss (`project.save`, `project.open`). The same file, seed and
 firmware give the same run on another computer, with two things to match first.
 What nodes remember is not in the file, so put them all back to factory with
-`firmware.wipe`, under **Every action here** in Build, **Firmware and boot**.
+**What nodes remember** in Settings, Simulation (`firmware.wipe`).
 Buildings are a setting of the computer, so have them loaded on both or on
 neither (`rf.environment`). A network with an emulated board does not repeat exactly on
 any computer.
@@ -110,21 +172,28 @@ Breadboard, **Add to its start-up script** types it at every start.
 
 On a Breadboard, a node runs either on this computer, as MeshCore built for
 it, or on a real board, emulated: the published image for that board, with its
-own screen, buttons and LEDs. Choose the board in the node's Overview tab,
-under Runs on, or drag a device from Devices onto the bench.
+own screen, buttons and LEDs. Choose the board by clicking
+**Build** in the node's Firmware group, or drag one from **Boards** onto the
+bench.
 
-![Devices, with Every board open: each board MeshBench can emulate, with the roles it has a build for](images/v3-every-board.png)
+### Parts
 
-Devices pictures three boards. **Every board** under them lists the rest that
-MeshBench can emulate, with a search box: each row names the maker and the
-processor, says whether it has a screen, and lists the roles that have a
-published build for it, such as *repeater · companion*. Drag one onto the
-bench, or click it, and it is placed in the first role it has a build for,
+![The parts tree searched for heltec: every Heltec board, under its processor](images/v3-every-board.png)
+
+The parts are a tree of folding groups down the left: Nodes, Boards, Power,
+Instruments, Phone app, Layouts and Saved boards. Type in the search box to
+find one by name, maker or processor. Drag a part onto the bench, or click it
+to place it. A layout or a saved board replaces what is on the bench. The panel
+on the right stays closed until a part is selected.
+
+**Boards** has the Heltec V3, the T-Deck and the SenseCAP Solar first, then
+every other board MeshBench can emulate, under ESP32 boards and nRF52 boards.
+Pointing at one says which roles have a published build for it, such as
+*repeater · companion*. It is placed in the first role it has a build for,
 running on that board. A board with no build found yet says *no build found
 yet*; Firmware › Sources can look further. *List of builds not read yet* means
-the list has not arrived, for want of the internet or because GitHub refused:
-opening **Every board** asks for it again. The list is the session's own,
-`board.profiles`.
+the list has not arrived, for want of the internet or because GitHub refused.
+The list is the session's own, `board.profiles`.
 
 Two emulated boards run at a time. A third moves the earliest of the others
 back to this computer and says so, because each board is a whole emulator
@@ -164,7 +233,7 @@ its name, position and clock; a region named after the study area, and whether t
 send under it; how far its adverts are passed on and how often it sends one; the
 size of the path hash; loop detection;
 listening before sending; and any commands of your own, one a line. What one
-node will be told is on its Device tab (`node.provisioning`).
+node will be told is in its Device group (`node.provisioning`).
 
 A change is for the next start. **Send to them now** gives the same list to the
 nodes already running (`provisioning.apply`). Builds that are not MeshCore are
@@ -185,7 +254,7 @@ Other settings of the same kind are in Simulation and in Map and ground:
 
 ## Boards in step
 
-**Boards in step**, in the top bar, holds every emulated nRF52 board to the
+**Boards in step**, at the right of the play controls, holds every emulated nRF52 board to the
 run's clock: the board's processor runs one millisecond of its own time for
 each millisecond of the run, and waits when it is ahead. Its timing and its
 measured power are then the run's, at whatever speed the slowest board
@@ -196,7 +265,7 @@ next starts. The verb is `emu.lockstep`.
 
 ### ESP32 clock
 
-![System, Simulation: ESP32 clock set to Half speed, under Emulated board timing](images/v3-esp32-clock.png)
+![Settings, Simulation: ESP32 clock, with the Info box describing it](images/v3-esp32-clock.png)
 
 An ESP32 board in step runs at about 0.4 times real time. MeshCore's ESP32
 build never sleeps, so the emulator executes every instruction of every
@@ -523,26 +592,26 @@ build is running it answers `pending`.
 
 ### When a board keeps crashing
 
-![A node's Overview: Heltec has crashed 29 times, the panic line, what it means, and the button that fixes it](images/node-crash.png)
+![Heltec has crashed 29 times, the panic line, what it means, and the button that fixes it](images/node-crash.png)
 
 A board that crashes restarts by itself, so from outside it can look as if it
 is running. MeshBench reads each emulated board's console as it goes past, and
-the node's **Overview** says when it has panicked or failed an assertion: how
+the node's **Firmware** group says when it has panicked or failed an assertion: how
 many times, and the line the board printed, such as
 `Guru Meditation Error: Core 0 panic'ed (Coprocessor exception).` The
-board's **Console** tab has the whole report, with the backtrace.
+board's **Console** has the whole report, with the backtrace.
 
 A release build often has its log turned off, and prints nothing when it stops.
 Where an ESP32 board restarts three times in a row with less than a minute
-between, the Overview says **has restarted itself** and how
+between, the group says **has restarted itself** and how
 often. An nRF52 board prints nothing at a start either, so one that restarts in
 silence is not noticed.
 
-The Overview offers **Go back to** the build the
+It offers **Go back to** the build the
 node ran before (`node.previous_firmware`), where there was one, and **Copy the
 report**, which has the panic line and the console's last lines.
 
-The node rows from `nodes.stats` carry the same `crash` field the Overview shows.
+The node rows from `nodes.stats` carry the same `crash` field.
 
 ### A build for a Linux board
 
@@ -622,11 +691,11 @@ What it says when something is missing:
 
 #### One node wired differently
 
-![A node's Device tab, Own wiring ticked: its own SPI device and radio lines](images/v3-node-linux.png)
+![A node's Device controls, Own wiring ticked: its own SPI device and radio lines](images/v3-node-linux.png)
 
 Two of one program on different radio hats need different SPI devices and
-lines. A node running a Linux build has a **Linux wiring** section in its
-Device tab (and the same control under Runs on, on the Breadboard):
+lines. A node running a Linux build has **Linux wiring** in its
+Device group (and the same control under Runs on, on the Breadboard):
 
 1. Tick **Own wiring**. The fields start from the build's.
 2. Change what differs for this node and press **Save**. It takes effect at
@@ -645,8 +714,8 @@ lines, so its console answers each command and then *Unknown command* once.
 Changing a node's build stops it and starts the new one. What that does to
 anything connected to it:
 
-- **The app link reopens by itself.** A companion's Messages tab stays open
-  across the change. Until the new firmware answers, the tab says it has not
+- **The app link reopens by itself.** A companion's Messages stay open
+  across the change. Until the new firmware answers, the group says it has not
   answered yet rather than showing an empty chat, and MeshBench repeats the
   app's opening every second and a half of simulated time, up to six times,
   for firmware that takes a while to start reading its port. **Reconnect**
@@ -658,7 +727,7 @@ anything connected to it:
 - **A build change made while Play is still starting the bench waits** for
   that start to finish, then brings the node up on its new build. A node
   whose new build will not start is not left switched off: the message
-  names the node and the build, and its first tab offers **Start**.
+  names the node and the build, and its Firmware group offers **Start**.
 - **Giving a node a board keeps what it is.** A repeater moved onto a RAK
   4631 stays a repeater; you only pick a role to change it.
 
@@ -674,7 +743,7 @@ anything connected to it:
   nodes it pinned.
 
 - **Settings a restart would lose are shown.** MeshCore keeps region changes
-  in memory until `region save`. Typed at a node's Console tab, they show
+  in memory until `region save`. Typed at a node's Console, they show
   above the console as not saved, with **Save on the node**; after a restart
   as **Lost when … restarted**, with **Type them again and save**. On a
   Breadboard, **Add to its start-up script** puts them, and `region save`,
@@ -698,24 +767,24 @@ and `running_firmware` while a node runs a build other than the one pinned.
 
 ## The board's own screen
 
-![An emulated Heltec V3 on a Breadboard, its display live in the Device tab](images/v3-device.png)
+![An emulated Heltec V3 on a Breadboard, its display live in its Device controls](images/v3-device.png)
 
-Open an emulated node's Device tab while it is running. **Its screen** shows
+Open an emulated node's **Device** group while it is running. **Its screen** shows
 the display as the firmware draws it, read from the board's framebuffer a few
 times a second. **Hold this frame** stops following it; **Save a copy** writes
-the frame to a PNG. A node built for this computer has no screen, and the tab
+the frame to a PNG. A node built for this computer has no screen, and the group
 says so.
 
-The screen is read only while the tab is open and the window is showing.
+The screen is read only while the group is open and the window is showing.
 The verb is `board.screenshot`.
 
-![A T-Deck's display in the Device tab, clicked to touch it, with its trackball button underneath](images/v3-touch.png)
+![A T-Deck's display, clicked to touch it, with its trackball button underneath](images/v3-touch.png)
 
 A board with a touch screen is touched by clicking the picture, and a drag
 across it is a finger drawn across the panel. Where the board has a keyboard,
 click the picture first and type: Enter and Backspace go too. The line under
 the picture says which of the two the board has. The buttons under it are the
-board's own, and are also in the Overview tab. Each is held for as long as the
+board's own. Each is held for as long as the
 mouse holds it, because firmware tells a press from a long press: on many
 boards a long press switches the board off. With the keyboard, Space or Enter
 holds it. The buttons work once the board is running.
@@ -733,14 +802,31 @@ The verbs are `board.touch`, `board.key` and `board.press`. `board.touch` with
 
 ![The Events tab, searched for one node and paused, with the count of events held back](images/v3-events.png)
 
-The strip under the map has Timeline, Events, Packet, Log, Nodes, Scoreboard
-and Checks. **Events** lists what happened, newest first. The search box keeps
-only events that mention what is typed: a node, a packet type, a reason. The
-pause button holds the list still while the run goes on, and counts the events
-held back; **follow again** catches up. **Timeline** draws every transmission
-in the recent part of the run as a bar per node, with receptions as ticks.
-Clicking an event opens it in **Packet**: who sent it, who heard it, who missed
-it and why. The verbs are `events.recent` and `packet.open`.
+### The timeline
+
+The panel under the map is a timeline from the start, before anything has been
+sent. The large clock at its top left is the run's own time; click it to run to
+a time. Each node has a numbered row:
+
+- **The dot** is green while the node's firmware runs. Click it to stop or
+  start the node.
+- **▸** folds the row out into what the node sent, heard and missed, each on a
+  line of its own.
+- **The bars** are transmissions and the ticks are receptions, red where one
+  failed. Click either to open its packet.
+
+Drag the playhead ahead to run to that time (`sim.run`), or back to open the
+last packet sent by then. The list beside the clock sets how much time the
+ruler covers, and the magnifier keeps only the rows whose name has what is
+typed.
+
+### The other tabs
+
+**Events** lists what happened, newest first. The search box keeps only events
+that mention what is typed: a node, a packet type, a reason. **Hold** keeps the
+list still while the run goes on, and counts the events held back; **Follow**
+catches up. Clicking an event opens it in **Packet**: who sent it, who heard
+it, who missed it and why. The verbs are `events.recent` and `packet.open`.
 
 **Scoreboard** ranks the nodes by the share of time each spends sending, over
 the whole run or its last stretch, and marks one that is over the duty limit or
@@ -749,10 +835,11 @@ heading sorts by it, and clicking it again turns the order round.
 
 ![Who relayed it: the advert R3 sent, and the nodes that passed it on, in order](images/v3-who-relayed.png)
 
-**Who relayed it**, on a node's Overview and beside an open packet, follows
+**Last send**, in a node's Node group, and **Who relayed it** beside an open
+packet, follow
 the last packet the node sent: which nodes passed it on, in the order they
-did, which heard it and stayed quiet, and which never heard it. **Read again**
-follows it further as the run goes on. The verb is `packet.journey`, given a
+did, which heard it and stayed quiet, and which never heard it. Pressing it
+again follows it further as the run goes on. The verb is `packet.journey`, given a
 `node` or a packet `id`.
 
 Beside each node that heard it and stayed quiet is what kept it from relaying:
@@ -763,7 +850,7 @@ Beside each node that heard it and stayed quiet is what kept it from relaying:
 | *it only listens* | an observer or an emitter runs no firmware that relays |
 | *it was sent along a set route, and only the nodes named in it relay* | the message was not flooded |
 | *sent to region #north, and it is in no region* | give the repeater the region, or clear the sender's **Scope** |
-| *it heard it only just now, and may still* | repeaters wait their turn; press **Read again** |
+| *it heard it only just now, and may still* | repeaters wait their turn; press it again |
 | *its firmware does not say why* | nothing known about the node or the message rules a relay out |
 
 The firmware reports no reason itself, so these are worked out from the node and
@@ -779,8 +866,8 @@ Empty is no region.
 
 A script that tests something records its own verdicts with `test.record`:
 what was checked, whether it passed, and what was wanted and what came back.
-They are kept with the session and shown under **Checks recorded** on the
-Breadboard's panel when nothing is selected, and in the **Checks** tab under a
+They are kept with the session and shown under **Checks recorded** in the
+Breadboard's panel, and in the **Checks** tab under a
 Field's map. **Clear the results** starts a new set (`test.clear`). While a
 capture file is being written, every check so far is written beside it under
 the capture's name with `.results.json`, so the verdicts travel with the
@@ -792,7 +879,7 @@ frames they are about. `test.results` lists them.
 
 **Run**, **Schedule and checks** has a node send at a stated time, once or
 repeating, and lists what must be true for the run to pass. Traffic starts from
-the nodes' own firmware: **Send an advert** on a node's Overview asks its
+the nodes' own firmware: **Advert** in a node's Firmware group asks its
 firmware for one. A message carries the run's own time, shown in
 UTC, so the same run has the same messages.
 
@@ -805,7 +892,7 @@ download, with a button that stops it.
 
 Explain, Routes lists the paths a message could take between two nodes, picked
 from two lists, best first, with the hops each passes through and its longest
-hop. **Draw them on the map** shows them on the map without changing what is
+hop. **Draw** shows them on the map without changing what is
 selected, so the panel stays open; hovering a route on the map draws it alone.
 Selecting two nodes on the map, Shift-clicking the second, shows the same
 routes there. A pair with no path says
@@ -822,7 +909,7 @@ that need the same, has the fewest hops, or then the shortest longest hop.
 
 A route that needs a new mast says where it would stand, how high the ground is
 there and which node is nearest. **Put a repeater there** adds it to the map on
-a 15 m mast, sending at 22 dBm. Once its links are measured, **Find routes**
+a 15 m mast, sending at 22 dBm. Once its links are measured, **Find**
 again shows the route over it. The verb is `nodes.place`.
 
 The verb behind the search is
@@ -858,23 +945,18 @@ from and the packet. The verb is `validate.fetch`.
 
 ## Panels and windows
 
-![The map in the middle, its tool list, side panel and tabs each dragged wider or taller](images/v3-sizes.png)
+The edges of the side panel and of the panel under the map can be dragged. An
+edge also takes the keyboard: Tab to it and use the arrow keys. Double-click
+puts one back to where it starts. No part goes below the size it can be used
+at, and none takes the last of the map. The sizes are kept between sessions.
 
-The edges of the tool list, the side panel and the tabs under the map can be
-dragged. An edge also takes the keyboard: Tab to it and use the arrow keys.
-Double-click puts one back to where it starts. No part goes below the size it
-can be used at, and none takes the last of the map. The sizes are kept between
-sessions.
+**Open in its own window** puts a thing on a second screen:
 
-The ⧉ button opens a thing in a window of its own:
-
-| what | where its button is |
+| what | where it is |
 |---|---|
-| a panel | the top right of its header |
-| the map | beside **Fit** |
-| Timeline, Events, Packet, Log, Nodes, Scoreboard or Checks | the right of the tabs under the map |
-| a node | its More tab, or its right-click menu on the map |
-| a node on the Breadboard | its More tab |
+| a panel, a node, or a tab under the map | its **≡** menu |
+| a node | also its right-click menu on the map |
+| the map | the right end of the strip under it, or the Window menu |
 
 A window beside the main one is live. A node's or a panel's keeps what it was
 opened for, whatever is selected in the main window afterwards. The map's
@@ -890,6 +972,21 @@ Settings, Interface has **Gather windows** and **Close the extra windows**, and
 **Windows beside the main one: Stay above / Stack as usual**, kept between
 sessions (`ui.keep_above`). Whether a window can stay above is the desktop's
 decision: some window managers ignore the request.
+
+### Docking
+
+![Import dragged by its tab to the left edge of the window, where a panel would go shown in blue](images/v3-docking.png)
+
+Panels stay where they are until docking is turned on:
+
+1. Turn on **Dock panels anywhere** in Settings, Interface, or in the Window
+   menu.
+2. Drag a panel by its tab. The places it can go light up.
+3. Drop it on an edge of the window for a group of its own, or on another
+   panel's tabs to join them.
+
+Each mode remembers its own arrangement. **Window › Reset this workspace** puts
+the mode in use back, and turning docking off returns the window's own layout.
 
 ### Arrangements
 
@@ -910,18 +1007,18 @@ form. Pressed while something is being dragged, it puts it back where it was.
 
 ## Help and the manual
 
-![System, Help: the keys, what a run assumes, and the manual kept on this computer](images/v3-help.png)
+![Settings, Help: the keys, what a run assumes, and the manual kept on this computer](images/v3-help.png)
 
-System, Help lists the keys and what every run assumes. **Keep a copy on this
+Settings, Help lists the keys and what every run assumes. **Keep a copy on this
 computer** fetches this manual, about 11 MB, so Help opens it with no network.
 **Update the copy** fetches it again; the old copy stays readable until the new
 one is whole.
 
 ## Licences
 
-![System, Licences: what MeshBench carries and downloads, and the terms of each](images/v3-licences.png)
+![Settings, Licences: what MeshBench carries and downloads, and the terms of each](images/v3-licences.png)
 
-System, Licences lists what MeshBench carries and what it downloads at run
+Settings, Licences lists what MeshBench carries and what it downloads at run
 time, grouped, with each licence's text behind a click. The search box filters
 by project or licence. The list is built into the application, so it needs no
 network.

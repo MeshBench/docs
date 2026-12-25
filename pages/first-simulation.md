@@ -11,7 +11,8 @@ every node, send a message and watch it cross the mesh.
    Ireland** is the full map, 378 nodes, about a minute to start and about
    4 GB of memory. Both are snapshots of ScotMesh, the Scottish community
    mesh.
-2. **Press play.** The button in the top bar, or the space bar. If a build is
+2. **Press play.** The button in the top bar, above the timeline in Full, or the
+   space bar. If a build is
    not on this computer yet, a notice lists what is missing and its size:
    **Download and play** fetches it and starts the run. Each node then
    launches a real MeshCore build and is told its name, position, clock and
@@ -22,12 +23,12 @@ every node, send a message and watch it cross the mesh.
    Each relay lights the link it crossed, and the panel says when the message
    arrives and over how many hops. [Guided](guided.html#watch-a-message-travel)
    has the detail.
-4. **Type at a node.** Click any repeater on the map and open its **Console**
-   tab. Type `advert` and press Enter. That is the node's real command line,
+4. **Type at a node.** Click any repeater on the map and open its
+   **Console**. Type `advert` and press Enter. That is the node's real command line,
    and the reply is the firmware's own. An advert is MeshCore's announcement
    packet, the thing nodes flood through the mesh.
 
-![A repeater's Console tab: what it was told at boot, a typed command, and the node's own answer](images/v3-console.png)
+![A repeater's Console: what it was told at boot, a typed command, and the node's own answer](images/v3-console.png)
 
 > If the mesh looks dead, the usual cause is regions rather than radio. A
 > repeater only forwards flood traffic for regions it has been told about, and
@@ -39,7 +40,7 @@ every node, send a message and watch it cross the mesh.
 - **The map** draws nodes coloured by kind, and links weighted by the weaker
   direction's margin. The buttons along its top switch links, labels,
   coverage, terrain and buildings on and off.
-- **The clock** in the top bar is simulated time, not wall time, and the
+- **The clock** is simulated time, not wall time, and the
   speed beside it is how fast it runs against a watch. Nothing about the
   result changes with the speed. See [Time and determinism](timing.html).
 - **The firmware chip** says how many nodes are running real firmware, or how
@@ -50,7 +51,7 @@ every node, send a message and watch it cross the mesh.
 
 ## Every event, with its cause
 
-Switch from **Guided** to **Full** at the top left. A strip along the bottom
+Switch from **Guided** to **Full** at the top left. A panel along the bottom
 of the window holds the run's record: Timeline, Events, Packet, Log, Nodes,
 Scoreboard and Checks.
 
@@ -70,7 +71,7 @@ two readings subtracted.
 ## Where things are
 
 **Guided** starts from a goal. **Full** shows every control, grouped into six
-modes along the top:
+modes at the top right:
 
 | Mode | For |
 |---|---|
@@ -81,8 +82,8 @@ modes along the top:
 | **Connect** | Plug real things in: a phone or desktop app, a board's Bluetooth and Wi-Fi, fault injection, the emulated board |
 | **System** | The firmware library, downloads and setup, updates, windows and layout |
 
-Each mode lists its tools down the left, and the chosen tool's controls are
-in the panel on the right. The search box in the top bar, or Ctrl+K (⌘K on a Mac), finds
+Each mode has its tools as icons in the toolbar, and the chosen tool's controls
+are in the panel on the right. The search box at the top right, or Ctrl+K (⌘K on a Mac), finds
 any of them by what it does. [MeshBench 3](meshbench-3.html) describes the
 window in full.
 

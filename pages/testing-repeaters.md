@@ -5,7 +5,7 @@ does adding it help, and what does it cost the network.
 
 ## 1. Load a network
 
-From the menu at the top left, **Open**, and choose **Scotland strict**, listed
+From the **File** menu, **Open**, and choose **Scotland strict**, listed
 under **Shipped with MeshBench**: 161 nodes with the transport regions the
 real ones hold. Then switch to **Full**.
 
@@ -14,7 +14,7 @@ real ones hold. Then switch to **Full**.
 :::ways
 ::gui
 Right-click the map where the site is and choose **Place a node here**, name it
-and leave its kind as a repeater. Click it, and its **Overview** opens at the right, with its name, antenna, gain and height.
+and leave its kind as a repeater. Click it, and its properties open at the right, with its name, antenna, gain and height.
 Height above ground matters more than power on almost every link.
 
 A position, height or power that cannot be is refused, and the message says
@@ -59,7 +59,7 @@ reports no error while doing so.
 :::ways
 ::gui
 **Run**, **Change many nodes** has **Regions on every node**: type them
-separated by spaces and press **Give every node these**. A running node is told
+separated by spaces and press **Set on all**. A running node is told
 straight away. For one node, use the socket or a client.
 
 Either spelling is accepted here: MeshBench strips a leading `#` where the
@@ -109,7 +109,7 @@ the quickest way to check configuration actually landed:
 
 :::ways
 ::gui
-Click the node and open its **Console** tab. Type the command and press Enter;
+Click the node and open its **Console**. Type the command and press Enter;
 the reply arrives when the clock next moves, so press Play if the run is
 paused.
 
@@ -190,7 +190,7 @@ firmware or its chip does not read that kind.
 ::gui
 **Connect**, **Fault injection**, **A radio receives a bad packet**. Pick the
 node, pick a packet from the run or **Paste bytes instead**, choose **Fine**,
-**Bad checksum**, **Bad header** or **No checksum**, and press **Deliver it**.
+**Bad checksum**, **Bad header** or **No checksum**, and press **Deliver**.
 The two timing kinds are for scripts.
 
 ![Connect, Fault injection: a packet handed to one node's radio with a bad checksum](images/v3-faults.png)

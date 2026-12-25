@@ -64,10 +64,10 @@ from a mock.</figcaption>
 
 ## From the window
 
-Click a companion and open its **Connect** tab, or use **Connect**, **Connect
+Click a companion and open its **Connect** controls, or use **Connect**, **Connect
 an app** and pick one. The node needs firmware running; press Play first.
 
-![A companion's Connect tab: Bluetooth, Wi-Fi, USB and a serial port](images/v3-goal-app.png)
+![A companion's Connect controls: Bluetooth, Wi-Fi, USB and a serial port](images/v3-goal-app.png)
 
 | choice | what it gives |
 |---|---|
@@ -89,7 +89,7 @@ in MeshBench is closed.
 
 ### Over Bluetooth
 
-![A node's Connect tab: Phone, over Bluetooth, served as MSIM-RAK, advertised with no phone connected yet](images/phone-over-bluetooth.png)
+![A node's Connect controls: Phone, over Bluetooth, served as MSIM-RAK, advertised with no phone connected yet](images/phone-over-bluetooth.png)
 
 **Phone, over Bluetooth** puts the node on this computer's own Bluetooth
 adapter, so a phone app finds it in its device list the way it finds a radio,
@@ -101,7 +101,7 @@ and no dongle is needed.
 2. For an emulated board running the Bluetooth companion build, connect the
    workbench to it first: see *A board's own Bluetooth* below. A node built
    for this computer, or a board running the USB build, needs nothing first.
-3. Open the node's **Connect** tab and press **Phone, over Bluetooth**
+3. Open the node's **Connect** controls and press **Phone, over Bluetooth**
    (`bench.serve` with `kind` `ble`). The button then says the name the phone
    sees, and **Connected now** says *advertised, no phone connected yet*.
 4. On the phone, open the MeshCore app and pick that name from its list of
@@ -149,7 +149,7 @@ connects.
 
 :::ways
 ::gui
-On the node's **Connect** tab, press **Phone, over Bluetooth**.
+On the node's **Connect** controls, press **Phone, over Bluetooth**.
 ::socket
 ```json
 {"id":1,"method":"bench.serve","params":{"node":"AngusOutlaw1","kind":"ble"}}
@@ -196,12 +196,12 @@ Zephyr rather than Arduino, are published as one `companion_radio`.
 1. Put a board with Bluetooth on the bench, such as the RAK4631 or the
    Heltec V3, choose a companion build with Bluetooth for it, such as
    `companion_radio_ble`, and press Play.
-2. Open **Connect > Network**, or the node's **Connect** tab. Each running
+2. Open **Connect > Network**, or the node's **Connect** controls. Each running
    board with Bluetooth has a card.
 3. Type the six-digit PIN the board shows on its screen and press **Connect**.
    The screen goes dark after a while; the board's button wakes it. The card
    says **Connecting…**, then **Pairing…**, then **Connected over Bluetooth**.
-4. Connect an app to the node from its **Connect** tab, over Wi-Fi (TCP), USB
+4. Connect an app to the node from its **Connect** controls, over Wi-Fi (TCP), USB
    or a serial port. Its frames now travel over the Bluetooth link, so the app
    talks to the board's Bluetooth companion as a phone app does.
 
@@ -308,7 +308,7 @@ Both of the protocols nRF52 bootloaders speak are spoken:
 ![A RAK4631 repeater part way through an update over Bluetooth](images/node-update-bluetooth.png)
 
 1. Fetch the board's bootloader. In **Resources**, or on the node's
-   **Connect** tab, press **Fetch the bootloader** (`resource.fetch` with
+   **Connect** controls, press **Fetch the bootloader** (`resource.fetch` with
    `kind` `bootloader`). Each comes from its maker: the RAK4631's from RAK's
    repository, the Heltec T114's from Heltec's, and the one the Seeed XIAO
    nRF52840 and the SenseCAP Solar P1 share from Adafruit's releases. The
@@ -327,15 +327,15 @@ Both of the protocols nRF52 bootloaders speak are spoken:
 3. Download the update package for the build you want: the `.zip` MeshCore
    publishes beside each nRF52 release, such as
    `RAK_4631_repeater-v1.18.0-81dbae5.zip`, or a package for the protocol the
-   board's bootloader speaks, which its Device tab names under **Takes
+   board's bootloader speaks, which its Device controls name under **Takes
    updates**. A package that replaces the bootloader or SoftDevice is taken
    too: the bootloader copies it into place after a reset, which takes the
    emulated board a few minutes, and a package carrying an application as
    well sends it once the copy is done.
-4. On the node's **Connect** tab, press **Update over Bluetooth…** and choose
+4. On the node's **Connect** controls, press **Update over Bluetooth…** and choose
    the package. The card shows how much of the image the bootloader has
    confirmed, then **Updated over Bluetooth**.
-5. Press **Reset** on the node's **Device** tab (`board.reset`), then type
+5. Press **Reset** on the node's **Device** controls (`board.reset`), then type
    `ver` on its console to see the build it now runs. The bootloader starts
    the new build by jumping to it rather than by resetting the chip, as it
    does on the board, so the board's USB console stays quiet until a reset.
@@ -355,7 +355,7 @@ checked.
 
 :::ways
 ::gui
-The node's **Connect** tab: **Update over Bluetooth…**.
+Under **Connect** on the node: **Update over Bluetooth…**.
 ::socket
 ```json
 {"id":1,"method":"resource.fetch","params":{"name":"RAK_4631","kind":"bootloader"}}
@@ -418,7 +418,7 @@ receipts finds it out of room part way, answering `10 03 06`.
 
 A bootloader and SoftDevice that an update installs stay on the board, as
 they do on copper: through resets and restarts, and when the node is pinned
-to another build. The node's **Device** tab says what the board holds, under
+to another build. The node's **Device** controls say what the board holds, under
 **Beneath the application** (`node.bootloader`).
 
 ![Device > Beneath the application: Nordic's Secure Bootloader, installed by an update](images/node-bootloader-secure.png)
@@ -451,13 +451,13 @@ MeshBench lays in flash afresh. A wipe (`node.wipe`) clears the bootloader
 too, back to the maker's.
 
 An update that stops part way leaves the board the same: no firmware, waiting
-in its bootloader, as a real one does. The Device tab says *An update has
+in its bootloader, as a real one does. Its Device controls say *An update has
 cleared the board's firmware and nothing has followed it*, and either way back
 works. A node changed to another board starts on that board's own bootloader.
 
 :::ways
 ::gui
-The node's **Device** tab: **Beneath the application**.
+Under **Device** on the node: **Beneath the application**.
 ::socket
 ```json
 {"id":1,"method":"node.bootloader","params":{"node":"Rep"}}
@@ -487,7 +487,7 @@ To open a repeater's update page:
    Play.
 2. Type `start ota` in its console. The board starts its own network,
    `MeshCore-OTA`, and its update page on it.
-3. Open **Connect > Network**, or the node's **Connect** tab. The board's card
+3. Open **Connect > Network**, or the node's **Connect** controls. The board's card
    says **Running its own network, MeshCore-OTA**.
 4. Press **Open web page**. The page opens in the browser on this computer, as
    it would on a phone joined to the board's network.

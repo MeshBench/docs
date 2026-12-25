@@ -45,17 +45,17 @@ starts once everything has landed.
 
 A MeshCore app on a phone reaches a companion node over Wi-Fi.
 
-1. Pick a companion, open its **Connect** tab and press **Phone or computer, over
+1. Pick a companion, open its **Connect** controls and press **Phone or computer, over
    Wi-Fi**.
 2. The first time, **Windows Defender Firewall** asks about MeshBench. Tick the
    network this computer is on and press **Allow access**. Windows counts most
    home Wi-Fi as public unless it has been changed, so tick **Public networks**
    when unsure.
-3. Type the address the tab shows into the app. The phone has to be on the same
+3. Type the address it shows into the app. The phone has to be on the same
    network.
 
 Pressing **Cancel** at that question blocks phones from then on, and Windows does
-not ask again. The Connect tab says so, and **Let phones in** puts it right.
+not ask again. The Connect controls say so, and **Let phones in** puts it right.
 Windows asks for permission once.
 
 ![Windows Firewall is keeping phones out, with the button that lets them in](images/windows-firewall-card.png)
@@ -73,8 +73,8 @@ covers the driver, the COM port and a web flasher. The driver is needed once.
 | What happens | What to do |
 |---|---|
 | The window does not open on Windows 10 | install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), which draws the window. Windows 11 has it |
-| A phone cannot connect over Wi-Fi | open the node's **Connect** tab. It says when the firewall is in the way. Check too that the phone is not on a guest network |
-| The address shown is not one the phone can reach | the tab shows this computer's address on the local network, ahead of a VPN's. With no local network it has only the others to show: connect to the same Wi-Fi as the phone, then press the button again |
+| A phone cannot connect over Wi-Fi | open the node's **Connect** controls. It says when the firewall is in the way. Check too that the phone is not on a guest network |
+| The address shown is not one the phone can reach | it shows this computer's address on the local network, ahead of a VPN's. With no local network it has only the others to show: connect to the same Wi-Fi as the phone, then press the button again |
 | A board says it needs something first | press **Download**. The board starts by itself afterwards |
 | An emulated ESP32 board runs slowly | it runs on one processor core. On a laptop it can run at a tenth of real speed, and the top bar shows the speed it is reaching |
 

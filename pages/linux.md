@@ -48,9 +48,9 @@ starts once everything has landed.
 
 A MeshCore app on a phone reaches a companion node over Wi-Fi.
 
-1. Pick a companion, open its **Connect** tab and press **Phone or computer, over
+1. Pick a companion, open its **Connect** controls and press **Phone or computer, over
    Wi-Fi**.
-2. Type the address the tab shows into the app. The phone has to be on the same
+2. Type the address it shows into the app. The phone has to be on the same
    network.
 
 Where a firewall is on, it blocks the phone and nothing asks. The number after

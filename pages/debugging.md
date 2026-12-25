@@ -19,7 +19,7 @@ scenario, only your change differs.
 
 ![Explain, Packet: one flooded message, who relayed it, and who never heard it](images/v3-packet.png)
 
-**Every field, in the Dock** opens the same packet in the strip under the map,
+**Fields** opens the same packet in the panel under the map,
 with each receiver, how strong the signal was, and why a reception failed. The
 **Timeline** tab beside it draws every transmission as a bar, with a tick for
 each reception, red where one failed; clicking either opens its packet. The
@@ -150,7 +150,7 @@ capture after a restart until one is started again.
 
 ## Read the node's radio
 
-A node's window has a **Radio** tab: what the firmware left in the chip's
+A node's **Radio** group has what the firmware left in the chip's
 registers, and what the chip counted. Two rows answer whether the firmware could
 have seen a packet at all.
 

@@ -72,14 +72,11 @@ that looks fine and behaves wrongly.
 skipped one fails silently, later, looking like bad RF.</figcaption>
 </figure>
 
-![The Import panel: the five steps in order, and the study area they act on](images/import-panel.png)
+![Import from CoreScope after Look: how many nodes would come and how many are left out, with the ways to import in the button's menu](images/v3-import.png)
 
-The whole chain is on the Import panel, whose buttons are numbered in this
-order - and from Python or Go it is one call, `wb.live.pull(url)` /
+The whole chain is on **Build**, **Import from CoreScope** - and from Python or Go it is one call, `wb.live.pull(url)` /
 `wb.Live().Pull(ctx, url, 0, 0)`, which runs fetch, commit, inference and
 apply together. The steps below are for doing it a step at a time.
-
-![The Import panel's numbered steps](images/crop-import-steps.png)
 
 ## 1. Choose the area first
 
@@ -88,9 +85,9 @@ fetching a continent to keep a county.
 
 :::ways
 ::gui
-On the **Import** panel, type the place into *a place: Fife, Scotland,
-Ireland* and press **1. add area**. Add each area the study needs - areas
-union, so Scotland plus Ireland is two presses.
+Open **Build**, **Study area**, type the place and add it. Add each area the
+study needs - areas union, so Scotland plus Ireland is two of them. The Import
+panel shows the one in force under **Study area**.
 ::socket
 ```json
 {"id":1,"method":"boundary.set","params":{"query":"Fife"}}
@@ -110,17 +107,17 @@ Areas union, so Scotland plus Ireland is two accepts. Boundaries come from
 OpenStreetMap and are cached; a hand-drawn latitude and longitude box keeps
 null-island nodes and cuts coastline wrongly.
 
-![The Boundary panel: three accepted areas, their rings, and the 30 km margin](images/boundary-panel.png)
+![Build, Study area: Gwynedd added, with every node inside it](images/boundary-panel.png)
 
 ## 2. Fetch and commit
 
 :::ways
 ::gui
-Paste the deployment address into *a CoreScope deployment URL*, press
-**2. fetch**, read the counts it reports, then press **3. commit**. Nothing
-changes until the commit, and fetching only describes what an import would
-do. The workbench's commit replaces the current network (`replace-all`);
-keeping the current nodes alongside (`add`) is a socket or client choice.
+Paste the deployment's address and press **Look**. The panel says how many
+nodes there are to bring, how many have no position, how many fall outside the
+area and how many have only a rough position. Nothing changes until
+**Import**, which has the number on it. **▾** beside it chooses **In place of
+what is here** (`replace-all`) or **Beside what is here** (`add`).
 ::socket
 ```json
 {"id":3,"method":"import.set_source","params":{
@@ -155,9 +152,10 @@ dropped, and the counts are reported.
 
 :::ways
 ::gui
-On the **Boundary** panel, press **delete what is outside**. The margin box
-beside it keeps what is just over the line - a repeater 20 km outside the
-boundary is still heard inside it.
+**Build**, **Study area** counts the nodes that fall outside. **Remove them, keep
+15 km around** takes them off the network. The margin keeps what is just over
+the line, because a repeater a few kilometres outside the area is still heard
+inside it.
 ::socket
 ```json
 {"id":6,"method":"boundary.prune"}
@@ -183,8 +181,8 @@ nodes.
 
 :::ways
 ::gui
-In the [firmware library](firmware-library.html), press **use for role** on
-the build each role should run - it sets every node of that role at once.
+In the [firmware library](firmware-library.html), press **Use on…** on
+the build each role should run, tick its nodes and confirm.
 ::socket
 ```json
 {"id":7,"method":"firmware.set","params":{
@@ -211,8 +209,9 @@ traffic, by matching each packet's transport code against candidate region keys.
 
 :::ways
 ::gui
-On the **Import** panel, press **4. read traffic**, wait for the result line,
-then press **5. apply regions**. The panel reports how many nodes changed.
+On the Import panel, under **Regions**, choose how much **Traffic** to go by and
+press **Read**. When the result is there, press **Apply**. The panel reports how
+many nodes changed.
 ::socket
 ```json
 {"id":8,"method":"infer.run","params":{"hours":168}}
@@ -257,7 +256,7 @@ handful hold produces the same silence for the same reason.
 
 :::ways
 ::gui
-**File**, then **Save this network** (Ctrl+S, or ⌘S on a Mac).
+**File**, then **Save** (Ctrl+S, or ⌘S on a Mac).
 ::socket
 ```json
 {"id":11,"method":"project.save","params":{"name":"my-network"}}
@@ -295,7 +294,7 @@ reporting anything.
 The four silent failures above, in the order to check them:
 
 1. **Regions inferred but never applied.** Adverts flood, scoped messages
-   vanish. Press **5. apply regions**, and confirm the count.
+   vanish. Press **Apply** under **Regions**, and confirm the count.
 2. **A quiet node with no regions.** The total was healthy, one repeater was
    not. The Nodes table's region column says which; over the socket,
    `nodes.list` carries `regions` per node. No console command reads them
