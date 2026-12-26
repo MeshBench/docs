@@ -36,6 +36,8 @@ nodes it would hear, over the real ground between them.
    relays nothing for it. **Show the ground it covers** draws its coverage on
    the map, with **Get the hills** beside it where some of that ground is not
    downloaded yet, and **Open it as a node** leaves the goal with the node selected.
+   **Count the buildings** fetches the houses around the nodes and works both
+   the answer and the coverage out again with what they cost.
 4. **Keep it or try another spot.** **Done** keeps the node in the network.
    **Remove it and try another spot** deletes it and returns to step 1.
 
