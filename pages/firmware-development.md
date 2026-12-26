@@ -126,10 +126,14 @@ debug`.
 :::ways
 ::gui
 Open the node, then **Device › Debugger**, with everything shown rather than
-the guided view. On a native node the switch is **Let a debugger attach**; on an
-emulated board it is **Hold at start for a debugger**, which restarts the board
-and waits. It can be used only while the node runs. The command to attach with
-appears beneath it, with **Copy**.
+the guided view. On a Breadboard it is also under **Debugger** when [the device is
+in focus](meshbench-3.html#focus-on-one-device). Tick **Let a debugger attach**.
+On an emulated board this restarts it, and **Hold at start**, ticked first, keeps
+it at its first instruction until the debugger lets it go. It can be used only
+while the node runs. The command to attach with appears beneath it, with **Copy**.
+**Copy for VS Code** and **Copy for VSCodium** copy the settings each editor's
+debugger extension needs, to paste into `configurations` in
+`.vscode/launch.json`.
 ::socket
 ```json
 {"id":1,"method":"node.debug","params":{"node":"West Lomond"}}
@@ -147,7 +151,9 @@ ans, err := wb.Call(ctx, "node.debug", map[string]any{"node": "West Lomond"})
 The answer carries `attach`, a debugger command line, and `vscode`, a
 configuration to paste into `launch.json`. From the first call `sim.state`
 reports the run as not reproducible, because a debugger stopping a node moves
-its clock. `{"node": ..., "off": true}` stops debugging.
+its clock. `{"node": ..., "off": true}` stops debugging, and
+`{"node": ..., "show": true}` answers whether debugging is on, and changes
+nothing.
 
 ### A native node
 

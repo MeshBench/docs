@@ -89,6 +89,31 @@ The panel says **Started from its flash**, and the board joins the mesh.
 **Keep it in the library** saves what was written as a build. **Start another
 board** goes back to the first step and leaves this one running.
 
+## A board on the Breadboard
+
+A board already on a Breadboard has a USB port too, whatever it is running. This
+is the way in for an editor: the board is uploaded to and watched over the same
+port as a real one.
+
+![A board in focus, plugged in, with its port named](images/usb-bench.png)
+
+1. Select the board and press **Focus on** and its name, in the strip under the
+   bench. The board has to be running.
+2. Under **USB port**, press **Give it a USB port**, then **Plug it in**. Linux
+   asks for an administrator's password, as attaching any USB device does.
+3. The section turns to **Plugged in** and names the port. On Linux it is
+   `/dev/ttyUSB0` for a board with its own USB chip, such as the Heltec V3, and
+   `/dev/ttyACM0` for one whose processor has the port, such as the T-Deck. On
+   Windows it is a COM port. **For PlatformIO** has the line for
+   `platformio.ini`, such as `upload_port = /dev/ttyUSB0`.
+
+4. Upload from the editor, or from a web flasher. The board restarts on what was
+   written.
+
+The bench then shows the build as *flashed over USB*. **Unplug** takes the cable
+out and leaves the board running. The verbs are `bench.serve` with `kind` set to
+`usb`, and `usb.plug`.
+
 ## When USB goes wrong
 
 | What happens | What to do |

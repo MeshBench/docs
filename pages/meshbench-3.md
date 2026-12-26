@@ -204,8 +204,10 @@ running at about real time.
 
 The build it runs is the newest one already on this computer for that board
 and role; with none, the newest official release, which is offered as a
-download. A companion runs the usb build: the Bluetooth build
-answers nothing until the workbench is [connected to
+download. A companion runs its USB build where there is one on this computer.
+**Build** lists the Bluetooth build beside it, as in *v1.19.0, Bluetooth*, and
+offers whichever of the two is not downloaded yet. The Bluetooth build answers
+nothing until the workbench is [connected to
 it](app-development.html#a-board-x27-s-own-bluetooth). Templates and saved boards that name a
 board ask the same way, so a T-Deck template offers the T-Deck image rather
 than running on this computer. Declined, the node stays on this computer and
@@ -225,6 +227,33 @@ the Heltec V3 sit in their own cases; any other board sits in a plain bezel
 named after it. Until the board is running, the screen says why it is blank,
 such as "Board not started" or "Running on this computer, not its board".
 Right-click the node and choose Hide the device to put it away.
+
+A running board is worked where it is drawn: click its buttons, click or drag on
+a touch screen, and type where it has a keyboard. A board plugged into this
+computer over USB has its port, such as `/dev/ttyACM0` or `COM7`, on a tag beside
+it.
+
+### Focus on one device
+
+![A Heltec V3 in focus: its screen, its output, its USB port and debugger, and its readings](images/v3-focus.png)
+
+**Focus on** and the node's name, in the strip under the bench, fills the bench
+with that one device. So does **Focus on it** in the node's right-click menu. The
+rest of the bench keeps running.
+
+| Part | What it has |
+|---|---|
+| Along the top | a list to change device, the board and build, whether it is running, its USB port, and **Reset**, **Stop** or **Start** |
+| Screen | the display, with the board's buttons, touch and keyboard |
+| **Console** and **Output** | commands to the firmware, and what it prints |
+| **USB port** | **Give it a USB port**, then **Plug it in**, for [uploads and a serial monitor](usb-bluetooth.html#a-board-on-the-breadboard) |
+| **Debugger** | [letting a debugger attach](firmware-development.html#attaching-a-debugger), and the settings an editor needs |
+| Readings | everything the device reports, as `node.channels` gives it |
+
+**← Whole bench** or Escape goes back. A node built for this computer has no
+screen and no port to upload to, and the USB section says so: "Choose a board
+under Runs on to have both". An observer runs no firmware and cannot be put in
+focus.
 
 ## Boot settings
 
