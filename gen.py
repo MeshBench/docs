@@ -78,6 +78,7 @@ NAV = [
     ("tutorial-real-network.html", "Your real network, compared"),
     ("tutorial-firmware-branch.html", "Test a firmware branch"),
     ("tutorial-coverage.html", "Coverage maps and gaps"),
+    ("tutorial-antennas.html", "Antennas: height, type and direction"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),

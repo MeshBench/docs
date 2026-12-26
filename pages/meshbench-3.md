@@ -172,6 +172,9 @@ what Run, **Checkpoints** is for: **Keep** holds the network and its clock as
 they stand, and **Go back** replays the run to that moment (`session.checkpoint`,
 `session.restore`).
 
+Moving a node, or changing its antenna, radio or board, measures its links again.
+A coverage drawn from that node is drawn again with it.
+
 **Duplicate** puts another node beside the first, with the same board, build,
 antenna and settings. It has the next free name and an identity of its own.
 On the Breadboard it has the same links too, and an instrument can be
