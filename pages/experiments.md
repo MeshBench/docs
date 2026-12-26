@@ -148,7 +148,7 @@ real firmware, and counts how many nodes each message reached.
 
 1. Open Full, Compare, **Load sweep**.
 2. Pick the companion that sends.
-3. Press **Run the sweep** (`sweep.run`, with `node`). **Stop** ends it early.
+3. Press **Run** (`sweep.run`, with `node`). **Stop** ends it early.
 
 ![The load sweep: messages received when one is sent every 4 s, 2 s, 1 s and 500 ms, each bar shorter than twice the one above](images/load-sweep.png)
 

@@ -93,7 +93,7 @@ You are ready for [your first simulation](first-simulation.html).
 
 ## Finding the manual again
 
-System, Help holds the keys, what every run assumes, and this manual, which
+Settings, Help holds the keys, what every run assumes, and this manual, which
 it can keep a copy of on this computer. See
 [Help and the manual](meshbench-3.html#help-and-the-manual).
 

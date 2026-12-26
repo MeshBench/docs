@@ -20,7 +20,7 @@ version of that mental model.
 One binary on your machine. No service to deploy, no account, nothing to
 configure before the first run.
 
-![MeshBench 3: a small network on the map with its links drawn, one node's panel open beside it, and the timeline of what was sent and heard along the foot](images/v3-full.png)
+![MeshBench 3: a small network on the map with its links drawn, one node's properties beside it, and the timeline of what was sent and heard along the foot](images/v3-full.png)
 
 <figure>
 <svg viewBox="0 0 780 340" role="img" aria-label="Who uses MeshBench, what it gives them, and which parts are real">

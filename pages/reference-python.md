@@ -1081,6 +1081,10 @@ silent until this runs.
 
 What has to be true for a run to have passed. Live.
 
+### `Assertions.remove(index: int) -> int`
+
+Take one off, by its place in the list counted from 0.
+
 ### `Assertions.delivered(at_least: int, within: timedelta | None = None) -> None`
 
 At least this many nodes received something.
@@ -1118,6 +1122,12 @@ script should have to.
 
 Repeating traffic has worked all along and nothing said so, which to
 somebody writing a script is the same as it not existing.
+
+### `Schedule.remove(index: int) -> int`
+
+Take one off, by its place in the list counted from 0.
+
+The others keep what they have already sent.
 
 ### `Schedule.clear() -> int`
 

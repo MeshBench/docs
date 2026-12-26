@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 344 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 347 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -92,7 +92,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Links, budgets and profiles** - [`budget.for_selection`](#budget-for-selection) · [`link.pair`](#link-pair) · [`link.pair_set`](#link-pair-set) · [`link.pin`](#link-pin) · [`link.profile`](#link-profile) · [`link.profile_set`](#link-profile-set) · [`link.result`](#link-result) · [`link.unpin`](#link-unpin) · [`links.recompute`](#links-recompute) · [`links.set`](#links-set) · [`study.margin`](#study-margin)
 
-**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`energy.for_selection`](#energy-for-selection) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
+**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`coverage.totals`](#coverage-totals) · [`energy.for_selection`](#energy-for-selection) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
 
 **Boundary, import and feeds** - [`boundary.accept`](#boundary-accept) · [`boundary.list`](#boundary-list) · [`boundary.load`](#boundary-load) · [`boundary.prune`](#boundary-prune) · [`boundary.remove`](#boundary-remove) · [`boundary.set`](#boundary-set) · [`feed.failed`](#feed-failed) · [`feed.next`](#feed-next) · [`feed.pull`](#feed-pull) · [`feed.set`](#feed-set) · [`feed.stop`](#feed-stop) · [`import.commit`](#import-commit) · [`import.describe`](#import-describe) · [`import.failed`](#import-failed) · [`import.fetch`](#import-fetch) · [`import.set`](#import-set) · [`import.set_source`](#import-set-source) · [`infer.apply`](#infer-apply) · [`infer.progress`](#infer-progress) · [`infer.result`](#infer-result) · [`infer.run`](#infer-run)
 
@@ -102,7 +102,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **The radio model** - [`environ.failed`](#environ-failed) · [`environ.fetch`](#environ-fetch) · [`environ.fetched`](#environ-fetched) · [`environ.list`](#environ-list) · [`rf.environment`](#rf-environment) · [`rf.excess_loss`](#rf-excess-loss) · [`rf.mode`](#rf-mode) · [`rf.realism`](#rf-realism) · [`rf.toggle`](#rf-toggle)
 
-**Provisioning, schedule and assertions** - [`assert.add`](#assert-add) · [`assert.check`](#assert-check) · [`provisioning.apply`](#provisioning-apply) · [`provisioning.get`](#provisioning-get) · [`provisioning.set`](#provisioning-set) · [`run.needs`](#run-needs) · [`run.save`](#run-save) · [`schedule.add`](#schedule-add) · [`schedule.clear`](#schedule-clear) · [`test.clear`](#test-clear) · [`test.record`](#test-record) · [`test.results`](#test-results)
+**Provisioning, schedule and assertions** - [`assert.add`](#assert-add) · [`assert.check`](#assert-check) · [`assert.remove`](#assert-remove) · [`provisioning.apply`](#provisioning-apply) · [`provisioning.get`](#provisioning-get) · [`provisioning.set`](#provisioning-set) · [`run.needs`](#run-needs) · [`run.save`](#run-save) · [`schedule.add`](#schedule-add) · [`schedule.clear`](#schedule-clear) · [`schedule.remove`](#schedule-remove) · [`test.clear`](#test-clear) · [`test.record`](#test-record) · [`test.results`](#test-results)
 
 **Machine resources** - [`firewall.allow`](#firewall-allow) · [`firewall.asked`](#firewall-asked) · [`firewall.state`](#firewall-state) · [`gpu.set`](#gpu-set) · [`gpu.state`](#gpu-state) · [`job.cancel`](#job-cancel) · [`job.done`](#job-done) · [`job.list`](#job-list) · [`job.progress`](#job-progress) · [`resource.fetch`](#resource-fetch) · [`resource.fetched`](#resource-fetched) · [`resource.install`](#resource-install) · [`resource.licence`](#resource-licence) · [`resource.licence.hide`](#resource-licence-hide) · [`resource.list`](#resource-list) · [`resource.remove`](#resource-remove) · [`setup.check`](#setup-check) · [`terrain.allow`](#terrain-allow) · [`terrain.cache`](#terrain-cache) · [`terrain.cache_dir`](#terrain-cache-dir) · [`terrain.cache_moved`](#terrain-cache-moved) · [`terrain.ground`](#terrain-ground) · [`terrain.prefetch`](#terrain-prefetch) · [`terrain.shade`](#terrain-shade) · [`terrain.shade_failed`](#terrain-shade-failed) · [`terrain.shade_set`](#terrain-shade-set) · [`update.allow`](#update-allow) · [`update.channel`](#update-channel) · [`update.check`](#update-check) · [`update.checked`](#update-checked) · [`update.download`](#update-download) · [`update.notes`](#update-notes) · [`update.reveal`](#update-reveal) · [`update.staged`](#update-staged) · [`update.status`](#update-status) · [`warnings.dismiss`](#warnings-dismiss) · [`warnings.list`](#warnings-list) · [`warnings.raise`](#warnings-raise)
 
@@ -4618,7 +4618,7 @@ Ask one of the network-wide planning questions by name - where nobody is reached
 |---|---|---|---|
 | `mode` | string | optional, primary | one of best, best-server, gaps, redundancy or node; absent is best, an unknown one is refused, and node hands the call to coverage.compute for the selected node and refuses when nothing is selected |
 
-**Answers** `mode`, `nodes`, `started`, `ground`. It answers as soon as the job starts, with `ground` saying what it stood on in the shape `terrain.ground` returns; over bare earth nobody chose it is refused rather than answered, because a gap found over free space is somewhere a hill would have made pointless. The answer itself - gap cells, servers per covered cell, cells depending on one - arrives later through the internal `coverage.combined`, and a failure through `coverage.failed`. `nodes` is every node in the scenario, companions included, because this rasterises the lot over one shared grid rather than the infrastructure alone that `coverage.map` picks out. Mode node answers with `coverage.compute`'s keys instead of these. Each raster is a best case in both directions, with gain evaluated towards each cell and any position uncertainty carried into it.
+**Answers** `mode`, `nodes`, `started`, `ground`. It answers as soon as the job starts, with `ground` saying what it stood on in the shape `terrain.ground` returns; over bare earth nobody chose it is refused rather than answered, because a gap found over free space is somewhere a hill would have made pointless. The answer itself - gap cells, servers per covered cell, cells depending on one - is drawn on the map when the job ends, and `coverage.totals` answers it as numbers, and a failure through `coverage.failed`. `nodes` is how many repeaters and room servers went into it, the same ones `coverage.map` picks out. Mode node answers with `coverage.compute`'s keys instead of these. Each raster is a best case in both directions, with gain evaluated towards each cell and any position uncertainty carried into it.
 
 **Example** - find the ground nobody reaches
 
@@ -4629,6 +4629,26 @@ Ask one of the network-wide planning questions by name - where nobody is reached
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `wb.study.coverage(mode=)`
+
+Planned, not written: no client defines `wb.study` yet - coverage, planning and the study margin. Call the verb itself in the meantime.
+
+### `coverage.totals`
+
+Add up the coverage picture on the map: how much of it nobody reaches, how many repeaters a place hears, and how much hangs on one.
+
+**Takes** nothing.
+
+**Answers** `gap_cells`, `known_cells`, `redundancy`, `single_point_of_failure`. `gap_cells` is out of `known_cells`, the cells with ground to answer for. It is refused until `coverage.map` or `coverage.start` has drawn the whole network; one node's own picture has nothing to add up.
+
+**Example** - how much of the area is dark
+
+```json
+{"id":1,"method":"coverage.totals","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.study.totals()`
 
 Planned, not written: no client defines `wb.study` yet - coverage, planning and the study margin. Call the verb itself in the meantime.
 
@@ -5750,6 +5770,28 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 **Client** `wb.assertions.check()  ->  Report`
 
+### `assert.remove`
+
+Take one assertion off the run.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `index` | number | required, primary | its place in the list, counted from 0; absent is refused, and so is a place past the end |
+
+**Answers** `assertions`. `assertions` is how many the scenario still carries.
+
+**Example** - drop the first assertion
+
+```json
+{"id":1,"method":"assert.remove","params":{"index":0}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.assertions.remove(index)`
+
 ### `provisioning.apply`
 
 Type the current settings into the nodes that are already running, which is the difference between changing what a future run does and changing what this one is doing.
@@ -5890,7 +5932,7 @@ Have a node originate traffic on its own at a stated moment of simulated time, s
 
 ### `schedule.clear`
 
-Empty the schedule, which is what editing it amounts to: nothing removes a single send, so a schedule is rebuilt rather than amended.
+Empty the schedule in one go; schedule.remove takes a single send off.
 
 **Takes** nothing.
 
@@ -5903,6 +5945,28 @@ Empty the schedule, which is what editing it amounts to: nothing removes a singl
 ```
 
 **Client** `wb.schedule.clear()`
+
+### `schedule.remove`
+
+Take one send off the schedule; the others keep what they have already sent, so a one-off does not go out twice.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `index` | number | required, primary | its place in the list, counted from 0; absent is refused, and so is a place past the end |
+
+**Answers** `sends`. `sends` is how many the schedule still holds.
+
+**Example** - drop the first send
+
+```json
+{"id":1,"method":"schedule.remove","params":{"index":0}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.schedule.remove(index)`
 
 ### `test.clear`
 

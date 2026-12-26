@@ -383,7 +383,7 @@ Two SenseCAP Solar repeaters on a two-hop route ran at 42-53% of the engine's
 time. They relayed logins tens of seconds late, and the route looked deaf. In
 lockstep the same two boards kept engine time exactly, and the route answered.
 
-The node window's **Radio** tab shows the ratio as **firmware clock**, and
+The node's **Radio** group shows the ratio as **firmware clock**, and
 `nodes.stats` carries it as `firmware_clock`. If it is behind, slow the run
 down or set `MESHBENCH_RENODE_LOCKSTEP=1`.
 

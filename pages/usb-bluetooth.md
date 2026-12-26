@@ -97,7 +97,7 @@ board** goes back to the first step and leaves this one running.
 | The flasher says **Failed to connect** | press **Retry**. If it repeats, unplug the board in the panel and plug it in again |
 | The panel stays on **Plug it in** after the driver installs | open the page again. If it still does, restart Windows once |
 | **Only the application was written** when keeping it | flash again with **Erase device** ticked |
-| No driver can be installed on this computer | serve the node over Wi-Fi (TCP) from its **Connect** tab: a MeshCore app connects to it there, though a web flasher cannot |
+| No driver can be installed on this computer | serve the node over Wi-Fi (TCP) from its **Connect** controls: a MeshCore app connects to it there, though a web flasher cannot |
 
 ## Bluetooth
 

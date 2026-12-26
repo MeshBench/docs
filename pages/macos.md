@@ -51,18 +51,18 @@ starts once everything has landed.
 ## 4. Let a phone in
 
 A MeshCore app on a phone reaches a companion node over Bluetooth or Wi-Fi. Pick a
-companion and open its **Connect** tab.
+companion and open its **Connect** controls.
 
 **Bluetooth.** Press **Phone, over Bluetooth**. macOS asks once whether MeshBench
 may use Bluetooth: press **Allow**. The node then appears in the app's list of
-devices under the name the tab shows.
+devices under the name it shows.
 
-**Wi-Fi.** Press **Phone or computer, over Wi-Fi** and type the address the tab
+**Wi-Fi.** Press **Phone or computer, over Wi-Fi** and type the address it
 shows into the app. The phone has to be on the same network. Where the Mac's
 firewall is on, macOS asks whether to accept incoming connections: press
 **Allow**.
 
-![The Connect tab of a companion: Phone, over Bluetooth, and Phone or computer, over Wi-Fi](images/macos-connect.png)
+![The Connect controls of a companion: Phone, over Bluetooth, and Phone or computer, over Wi-Fi](images/macos-connect.png)
 
 ## 5. In place of USB
 
@@ -70,8 +70,8 @@ macOS has no way to attach a virtual USB device, so a simulated board cannot be
 plugged in on a Mac, and a web flasher cannot see one. A MeshCore app on the same
 Mac connects in either of these ways:
 
-- **Phone or computer, over Wi-Fi**, at the address the tab shows.
-- **Computer, over a serial port**. The tab names the port, for programs that take
+- **Phone or computer, over Wi-Fi**, at the address it shows.
+- **Computer, over a serial port**. It names the port, for programs that take
   a path. Browsers do not list it.
 
 To put a firmware file on a board without USB, press **Add your own > Browse…** in the
