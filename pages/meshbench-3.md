@@ -1076,6 +1076,10 @@ receptions: when, which observer heard it, the last hop, the hops and the SNR,
 sortable by any column. Hovering a row gives the full time, the node it came
 from and the packet. The verb is `validate.fetch`.
 
+**Correct to** adds the difference to every link as extra loss
+(`validate.calibrate`). The links are measured again and the comparison follows
+them without fetching. **Default** takes it off (`validate.uncalibrate`).
+
 ## Opening a file by dropping it
 
 Drop a file anywhere on the window and it goes where that kind of file is used:

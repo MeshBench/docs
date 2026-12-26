@@ -75,6 +75,8 @@ NAV = [
     ("tutorial-first-network.html", "Your first network"),
     ("tutorial-repeater-site.html", "Will a repeater here work?"),
     ("tutorial-lost-message.html", "Why did my message not arrive?"),
+    ("tutorial-real-network.html", "Your real network, compared"),
+    ("tutorial-firmware-branch.html", "Test a firmware branch"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),

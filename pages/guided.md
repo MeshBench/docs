@@ -121,7 +121,9 @@ through.
    run, three seeds for each build. Each run is its own engine, so nothing on
    the map changes.
 3. **Read the verdict.** A row for each build, with its runs, the share
-   delivered, packets sent and airtime, then the verdict in a sentence. **Open the full
+   delivered, packets sent and airtime, then the verdict in a sentence. The
+   second build is measured against the first, and a change counts when every
+   run of one build is past every run of the other. **Open the full
    results** switches to Full at Compare, Experiment.
 
 ![Step 1 with one build in the library: both lists hold the same build](images/v3-goal-compare.png)
