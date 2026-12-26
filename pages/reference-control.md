@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 354 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 355 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -92,7 +92,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Links, budgets and profiles** - [`budget.for_selection`](#budget-for-selection) · [`link.pair`](#link-pair) · [`link.pair_set`](#link-pair-set) · [`link.pin`](#link-pin) · [`link.profile`](#link-profile) · [`link.profile_set`](#link-profile-set) · [`link.result`](#link-result) · [`link.unpin`](#link-unpin) · [`links.recompute`](#links-recompute) · [`links.set`](#links-set) · [`study.margin`](#study-margin)
 
-**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.fetch_ground`](#coverage-fetch-ground) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`coverage.totals`](#coverage-totals) · [`energy.for_selection`](#energy-for-selection) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
+**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.fetch_ground`](#coverage-fetch-ground) · [`coverage.map`](#coverage-map) · [`coverage.redraw`](#coverage-redraw) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`coverage.totals`](#coverage-totals) · [`energy.for_selection`](#energy-for-selection) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
 
 **Boundary, import and feeds** - [`boundary.accept`](#boundary-accept) · [`boundary.list`](#boundary-list) · [`boundary.load`](#boundary-load) · [`boundary.prune`](#boundary-prune) · [`boundary.remove`](#boundary-remove) · [`boundary.set`](#boundary-set) · [`feed.failed`](#feed-failed) · [`feed.next`](#feed-next) · [`feed.pull`](#feed-pull) · [`feed.set`](#feed-set) · [`feed.stop`](#feed-stop) · [`import.commit`](#import-commit) · [`import.describe`](#import-describe) · [`import.failed`](#import-failed) · [`import.fetch`](#import-fetch) · [`import.file`](#import-file) · [`import.set`](#import-set) · [`import.set_source`](#import-set-source) · [`infer.apply`](#infer-apply) · [`infer.progress`](#infer-progress) · [`infer.result`](#infer-result) · [`infer.run`](#infer-run)
 
@@ -4604,7 +4604,7 @@ Turn a finished stack of rasters into the three numbers the planning question wa
 
 **Takes** nothing.
 
-**Answers** `mode`, `gap_cells`, `known_cells`, `redundancy`, `single_point_of_failure`. `known_cells` is the cells any raster had an answer for, so `gap_cells` is out of what was known rather than out of the whole grid. It refuses when the combine produced nothing.
+**Answers** `mode`, `gap_cells`, `known_cells`, `redundancy`, `single_point_of_failure`, `gap_pct`, `single_point_pct`. `known_cells` is the cells any raster had an answer for, so `gap_cells` is out of what was known rather than out of the whole grid. It refuses when the combine produced nothing.
 
 **Client** none: the raster worker publishing the network-wide answer
 
@@ -4697,6 +4697,18 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 Planned, not written: no client defines `wb.study` yet - coverage, planning and the study margin. Call the verb itself in the meantime.
 
+### `coverage.redraw`
+
+**The workbench's own callback. The socket refuses it.**
+
+Draw the coverage on the map again, asking the same question with the ground and the buildings now in force.
+
+**Takes** nothing.
+
+**Answers** `drawing`. `drawing` is the verb it was asked with. It does nothing where no coverage is on the map.
+
+**Client** none: asked by the session itself when what a path costs changes
+
 ### `coverage.resolution`
 
 Read or set how sharp every shared-grid raster is, which is the one knob that trades minutes for detail: the cost scales with the square of it.
@@ -4761,7 +4773,7 @@ Add up the coverage picture on the map: how much of it nobody reaches, how many 
 
 **Takes** nothing.
 
-**Answers** `gap_cells`, `known_cells`, `redundancy`, `single_point_of_failure`. `gap_cells` is out of `known_cells`, the cells with ground to answer for. It is refused until `coverage.map` or `coverage.start` has drawn the whole network; one node's own picture has nothing to add up.
+**Answers** `gap_cells`, `known_cells`, `redundancy`, `single_point_of_failure`, `gap_pct`, `single_point_pct`. `gap_cells` is out of `known_cells`, the cells with ground to answer for; `gap_pct` and `single_point_pct` are the gaps and the places that depend on one repeater as percentages of the same ground. It is refused until `coverage.map` or `coverage.start` has drawn the whole network; one node's own picture has nothing to add up.
 
 **Example** - how much of the area is dark
 
@@ -5745,7 +5757,7 @@ Name every building pull already on this disk, so moving between environments is
 
 **Takes** nothing.
 
-**Answers** `dirs`, `current`. `dirs` is absolute paths, sorted, each one ready to hand straight to rf.environment, and an empty list is the honest answer where nothing has been pulled yet rather than a failure: neither a missing cache directory nor an empty one is an error here. `current` is the directory in force now, empty for bare earth.
+**Answers** `dirs`, `current`, `covers`. `dirs` is absolute paths, sorted, each one ready to hand straight to rf.environment, and an empty list is the honest answer where nothing has been pulled yet rather than a failure: neither a missing cache directory nor an empty one is an error here. `current` is the directory in force now, empty for bare earth. `covers` is whether those were fetched for the nodes as they stand now: false after one is added or moved, whose surroundings are open ground until `environ.fetch` is run again.
 
 **Example** - see which environments are already downloaded
 

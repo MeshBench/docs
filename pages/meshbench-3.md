@@ -1006,13 +1006,21 @@ companion relays nothing:
 | Repeaters heard | one, two, or three or more. Where there is one, a single failure cuts the place off |
 | Strongest repeater | one colour for each repeater, over the ground it serves best |
 
-**Add up** gives the picture as three numbers: the places nobody reaches, how
-many repeaters a place hears on average, and how many places depend on one
+**Add up** gives the picture as three numbers: how much of the ground nobody
+reaches, how many repeaters a place hears on average, and how much of the
+ground one failure would cut off
 (`coverage.totals`).
 
 A large network takes a while. The panel counts the rows as they are done, and
 **Run**, **Events and jobs** stops it. The size of the picture in cells is
 **Coverage detail** in Settings, Map and ground.
+
+**Count the buildings** fetches the houses around the nodes, once, and draws the
+same question again with what the walls cost (`environ.fetch`). **Leave
+buildings out** takes them away (`rf.environment`). The same button is beside
+the answer in Guided, **Will a repeater here work?** Either way the links are
+measured again. A node placed afterwards has no buildings around it until **Get
+the new buildings** is pressed.
 
 Coverage is a best case: no multipath, and bare earth wherever the terrain is
 not downloaded. Where some of it is missing, the line under the map says how

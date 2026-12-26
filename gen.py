@@ -77,6 +77,7 @@ NAV = [
     ("tutorial-lost-message.html", "Why did my message not arrive?"),
     ("tutorial-real-network.html", "Your real network, compared"),
     ("tutorial-firmware-branch.html", "Test a firmware branch"),
+    ("tutorial-coverage.html", "Coverage maps and gaps"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
