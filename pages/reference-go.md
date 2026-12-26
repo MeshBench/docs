@@ -916,6 +916,10 @@ Check measures every assertion against the run so far.
 
 Delivered is the common one: at least this many nodes received something.
 
+### `(a Assertions) Remove(ctx context.Context, index int) error`
+
+Remove takes one off, by its place in the list counted from zero.
+
 ### `(a Assertions) Sent(ctx context.Context, node string, atLeast, atMost int) error`
 
 Sent bounds what a node - or the whole mesh - transmitted.
@@ -935,6 +939,10 @@ Repeating traffic has worked all along and nothing said so, which to somebody wr
 ### `(s Schedule) Clear(ctx context.Context) error`
 
 Clear forgets all of them.
+
+### `(s Schedule) Remove(ctx context.Context, index int) error`
+
+Remove takes one off, by its place in the list counted from zero. The others keep what they have already sent.
 
 ## Device
 

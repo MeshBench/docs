@@ -56,12 +56,13 @@ A value in the accent colour, blue to begin with, can be changed:
 - **Drag** a number left or right to change it.
 - **Click** it to type one, and press Enter.
 - **Reset**, on the group's heading once something in it has been changed, puts
-  the group back.
+  the group back to how it was when the node was opened.
 
 The **Info** box at the foot of the panel describes whatever the pointer or the
 keyboard is on. Where something cannot be used yet, the panel says how things
 stand in a line and has the button that puts it right, such as *Not running*
-and **Start**.
+and **Start**. The console, a companion's messages and **Change many nodes**
+have the same **Start**.
 
 **≡**, at the right of the tabs, is the panel's menu: help, its script commands
 and **Open in its own window**.
@@ -130,10 +131,10 @@ Buildings are a setting of the computer, so have them loaded on both or on
 neither (`rf.environment`). A network with an emulated board does not repeat exactly on
 any computer.
 
-Deleting nodes, moving one on the map, clearing the bench and putting a
-template on it can be undone: the message that says it happened has **Undo**
+Deleting nodes, keeping only some of them, moving one on the map, clearing the
+bench and putting a template on it can be undone: the message that says it happened has **Undo**
 (`nodes.undelete` for a deletion; `nodes.move` puts a node back). Starting a
-run again, and saving over another network, ask first.
+run again, saving over another network, and **Wipe** on a node, ask first.
 
 ![The question at the start: bring back your last work?](images/v3-recover.png)
 
@@ -158,9 +159,11 @@ where there is a way on, has the button for it. The ones met most often:
 | *a node called … is already running in another MeshBench window* | stop it there, or close that window. Two copies of one node would share its saved files |
 | *renode is in use by a running board, so it was left as it is* | stop the boards that use it, then try again |
 | *the board stopped or restarted, which ends its Bluetooth connection* | connect again once it is running |
-| *no node is running firmware, so there is nothing to send to* | press **Play** first |
+| *no node is running firmware, so there is nothing to send to* | **Start**, in the same panel, or press **Play** |
+| *no town or area called … was found* | check the spelling, or try a bigger place nearby |
 | *The background map cannot be reached* | nothing, unless the map is wanted: nodes, links and results do not need it. **Try again** fetches it |
-| *MeshBench is not allowed to write in …* | save it somewhere else |
+| *MeshBench is not allowed to write in …*, or *there is no folder … to save it in* | save it somewhere else |
+| *the disk … is on is full* | make some room, or save it somewhere else |
 | *… did not start within 90 seconds* | **Start them again**, or **Show me why** |
 | *Nobody sends yet, so a run would measure nothing* | add a companion under **Who sends** |
 
@@ -445,9 +448,9 @@ nRF52 board, the Nordic SoftDevice its image is built on top of.
 Before anything is fetched, a notice names what is missing, its size where
 that is known, and which nodes wait on it:
 
-1. Press Play, or choose a board for a node.
+1. Press Play, start a node, or choose a board for one.
 2. If something is missing, the notice lists it. **Download** (or **Download
-   and play**) fetches it, then carries on. **Not now** changes nothing: a node
+   and play**, or **Download and start**) fetches it, then carries on. **Not now** changes nothing: a node
    whose board image was declined stays on this computer.
 3. Each piece shows how far it has got: *Finding it in the release…* while
    MeshBench looks the file up on GitHub, then a bar in kB once its size is
@@ -461,6 +464,10 @@ Adding a part takes the run back to the beginning, and the parts already there
 run on meanwhile. A network on the
 Field pauses instead, because a run with a node missing answers a question about
 a different network.
+
+The chip beside the clock turns amber and counts the nodes missing a build
+before anything is played. Click it for the versions they want, each with its
+own **Download**, or a build already here to use instead (`firmware.needed`).
 
 ![Three pieces for an nRF52 board, the emulator part-way through its 59.5 MB](images/v3-needs-progress.png)
 
@@ -812,7 +819,7 @@ a time. Each node has a numbered row:
   start the node.
 - **▸** folds the row out into what the node sent, heard and missed, each on a
   line of its own.
-- **The bars** are transmissions and the ticks are receptions, red where one
+- **The bars** are transmissions and the ticks are receptions, amber where one
   failed. Click either to open its packet.
 
 Drag the playhead ahead to run to that time (`sim.run`), or back to open the
@@ -881,10 +888,51 @@ frames they are about. `test.results` lists them.
 repeating, and lists what must be true for the run to pass. Traffic starts from
 the nodes' own firmware: **Advert** in a node's Firmware group asks its
 firmware for one. A message carries the run's own time, shown in
-UTC, so the same run has the same messages.
+UTC, so the same run has the same messages. **×** on a line takes that message
+or that condition off the list (`schedule.remove`, `assert.remove`).
 
 **Run**, **Events and jobs** lists long work, such as measuring links or a
 download, with a button that stops it.
+
+## Coverage
+
+![Coverage of a whole network: the picture on the map, and the key to its colours in the panel](images/v3-coverage.png)
+
+**Build**, **Coverage** draws on the map where the network is heard. Choose what
+to ask, then press **Draw**:
+
+- **What one node reaches** draws one node's reach over its own 60 km square
+  (`coverage.compute`).
+- **Where anything is heard** draws the best answer from any repeater or room
+  server, over the whole network (`coverage.map`).
+- **A planning question** draws where a new repeater would help and where one
+  failure would hurt (`coverage.start`).
+
+The key under the buttons says what each colour means. For reach, the brighter
+the colour, the more there is to spare. Teal is one way: somebody there hears
+the network and cannot answer it. Ground with no colour is out of reach.
+
+![A planning question: how many repeaters each place hears, with the totals under the key](images/v3-coverage-plan.png)
+
+The planning questions count repeaters and room servers only, because a
+companion relays nothing:
+
+| Question | What it draws |
+|---|---|
+| Where nobody is reached | the gaps |
+| Repeaters heard | one, two, or three or more. Where there is one, a single failure cuts the place off |
+| Strongest repeater | one colour for each repeater, over the ground it serves best |
+
+**Add up** gives the picture as three numbers: the places nobody reaches, how
+many repeaters a place hears on average, and how many places depend on one
+(`coverage.totals`).
+
+A large network takes a while. The panel counts the rows as they are done, and
+**Run**, **Events and jobs** stops it. The size of the picture in cells is
+**Coverage detail** in Settings, Map and ground.
+
+Coverage is a best case: no multipath, and bare earth wherever the terrain is
+not downloaded.
 
 ## Routes
 
