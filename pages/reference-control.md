@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 347 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 353 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -74,9 +74,9 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Project** - [`project.copy`](#project-copy) · [`project.list`](#project-list) · [`project.new`](#project-new) · [`project.open`](#project-open) · [`project.save`](#project-save)
 
-**Nodes** - [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.start_done`](#node-start-done) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.scores`](#nodes-scores) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
+**Nodes** - [`edit.redo`](#edit-redo) · [`edit.undo`](#edit-undo) · [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_save`](#node-output-save) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.start_done`](#node-start-done) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.duplicate`](#nodes-duplicate) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.scores`](#nodes-scores) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
 
-**Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
+**Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`connect.list`](#connect-list) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
 **Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
 
@@ -94,7 +94,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`coverage.totals`](#coverage-totals) · [`energy.for_selection`](#energy-for-selection) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
 
-**Boundary, import and feeds** - [`boundary.accept`](#boundary-accept) · [`boundary.list`](#boundary-list) · [`boundary.load`](#boundary-load) · [`boundary.prune`](#boundary-prune) · [`boundary.remove`](#boundary-remove) · [`boundary.set`](#boundary-set) · [`feed.failed`](#feed-failed) · [`feed.next`](#feed-next) · [`feed.pull`](#feed-pull) · [`feed.set`](#feed-set) · [`feed.stop`](#feed-stop) · [`import.commit`](#import-commit) · [`import.describe`](#import-describe) · [`import.failed`](#import-failed) · [`import.fetch`](#import-fetch) · [`import.set`](#import-set) · [`import.set_source`](#import-set-source) · [`infer.apply`](#infer-apply) · [`infer.progress`](#infer-progress) · [`infer.result`](#infer-result) · [`infer.run`](#infer-run)
+**Boundary, import and feeds** - [`boundary.accept`](#boundary-accept) · [`boundary.list`](#boundary-list) · [`boundary.load`](#boundary-load) · [`boundary.prune`](#boundary-prune) · [`boundary.remove`](#boundary-remove) · [`boundary.set`](#boundary-set) · [`feed.failed`](#feed-failed) · [`feed.next`](#feed-next) · [`feed.pull`](#feed-pull) · [`feed.set`](#feed-set) · [`feed.stop`](#feed-stop) · [`import.commit`](#import-commit) · [`import.describe`](#import-describe) · [`import.failed`](#import-failed) · [`import.fetch`](#import-fetch) · [`import.file`](#import-file) · [`import.set`](#import-set) · [`import.set_source`](#import-set-source) · [`infer.apply`](#infer-apply) · [`infer.progress`](#infer-progress) · [`infer.result`](#infer-result) · [`infer.run`](#infer-run)
 
 **Experiments and sweeps** - [`experiment.base`](#experiment-base) · [`experiment.compare`](#experiment-compare) · [`experiment.define`](#experiment-define) · [`experiment.export`](#experiment-export) · [`experiment.finished`](#experiment-finished) · [`experiment.results`](#experiment-results) · [`experiment.seeds`](#experiment-seeds) · [`experiment.senders`](#experiment-senders) · [`experiment.start`](#experiment-start) · [`experiment.state`](#experiment-state) · [`experiment.stop`](#experiment-stop) · [`experiment.vary`](#experiment-vary) · [`sweep.results`](#sweep-results) · [`sweep.run`](#sweep-run) · [`sweep.set`](#sweep-set)
 
@@ -501,6 +501,42 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 ## Nodes
 
+### `edit.redo`
+
+Do the last undone change again.
+
+**Takes** nothing.
+
+**Answers** `what`, `nodes`, `undo`, `redo`. Works until another change is made, which leaves nothing to redo.
+
+**Example** - undo went one step too far
+
+```json
+{"id":1,"method":"edit.redo","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.call("edit.redo")`
+
+### `edit.undo`
+
+Take back the last change to the network.
+
+**Takes** nothing.
+
+**Answers** `what`, `nodes`, `undo`, `redo`. Up to 50 changes back since the network was opened: nodes placed, copied, moved, removed or renamed, their boards, builds, antennas, radios and regions, pinned links, scheduled sends and checks. What was undone is in what, and undo and redo say what is next each way. A node moved back stays running; a change to which nodes there are, or what they run, starts the run again as making it did. Refused when there is nothing to undo. What a node was told over its own console is the firmware's, and is not undone.
+
+**Example** - put back a node dragged by mistake
+
+```json
+{"id":1,"method":"edit.undo","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.call("edit.undo")`
+
 ### `node.aim`
 
 Turn a node's antenna towards another node, and say what that won it.
@@ -772,6 +808,30 @@ Read what a node's serial port, emulator or radio model has printed.
 ```
 
 **Client** `node.output(source)`
+
+### `node.output_save`
+
+Write everything a node has printed to a file.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the node |
+| `to` | string | required | the file to write, replacing one already there |
+| `source` | string | optional | which voice: serial, rom, emulator, radio; serial when absent, and anything else is refused |
+
+**Answers** `node`, `source`, `lines`, `path`. The whole file rather than the tail node.output answers with. Refused where the node has printed nothing there, or its backend has no such source.
+
+**Example** - keep a board's boot messages for a bug report
+
+```json
+{"id":1,"method":"node.output_save","params":{"node":"West Lomond","to":"/tmp/west-lomond.log"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.call("node.output_save", ...)`
 
 ### `node.output_window`
 
@@ -1308,6 +1368,28 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 **Client** `wb.nodes.delete()`
 
+### `nodes.duplicate`
+
+Make another of a node beside it, with the same board, build, antenna, radio and regions.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `names` | array | required, primary | the nodes to copy: a list of names, or one name |
+
+**Answers** `made`, `nodes`. Each copy stands 150 m to the south east and takes the next free name: Repeater, Repeater 2, Repeater 3. It is another device: the firmware makes its own identity, and nothing the original has stored goes with it. The copies are selected. The network is put together again, so running firmware restarts.
+
+**Example** - a second repeater like the first
+
+```json
+{"id":1,"method":"nodes.duplicate","params":{"names":["R1"]}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.call("nodes.duplicate", ...)`
+
 ### `nodes.keep`
 
 Cut a network down to the nodes named and remove everything else, which is how trimming a fixture is actually said.
@@ -1405,7 +1487,7 @@ Put one node down at a position, which is how a repeater a feed never carried ge
 | `height_m` | number | optional | antenna height above ground in metres; absent is 10 |
 | `tx_dbm` | number | optional | transmit power in decibel-milliwatts; absent is 22 |
 
-**Answers** `placed`, `kind`, `regions`, `board`, `nodes`. `regions` and the firmware build are inherited from the neighbours rather than left empty: a node holding a region its neighbours do not is as silent as one holding none. So is the radio: the modem most of its ten nearest neighbours are on, or EU/UK (Narrow) where none has a majority, since a node on a channel nobody else uses hears nobody. `nodes` is the whole network's count afterwards. The links are not in the answer, because measuring them is a worker's job and this returns before it.
+**Answers** `placed`, `kind`, `regions`, `board`, `nodes`. `regions` and the firmware build are inherited from the neighbours rather than left empty, and the first of its kind runs the newest build: a node holding a region its neighbours do not is as silent as one holding none. So is the radio: the modem most of its ten nearest neighbours are on, or EU/UK (Narrow) where none has a majority, since a node on a channel nobody else uses hears nobody. `nodes` is the whole network's count afterwards. The links are not in the answer, because measuring them is a worker's job and this returns before it.
 
 **Example** - put a repeater on the hill and see what it wins
 
@@ -1866,6 +1948,22 @@ Put a finger on the board's panel at a point, or take it off, in the panel's own
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.device.touch(x, y, down) / .tap_at(x, y)`
+
+### `connect.list`
+
+List everything connected to a node, or waiting to be, however it is connected.
+
+**Takes** nothing.
+
+**Answers** `count`, `connections`. Each of `connections` has the `node`; `over`, which is tcp, serial, usb, phone (this computer's own Bluetooth), bluetooth (MeshBench to an emulated board's), wifi or meshbench (Messages holds the companion); `attached`, whether anything is at the other end now; `at`, the address, port or network; and `end`, the command that ends it given the node, absent where only the firmware can.
+
+**Example** - see what is holding a companion before serving it to an app
+
+```json
+{"id":1,"method":"connect.list","params":{}}
+```
+
+**Client** `wb.call("connect.list")`
 
 ### `wifi.set`
 
@@ -5021,8 +5119,10 @@ Read a deployment's nodes and say what committing them would change, before anyt
 | parameter | type | | what |
 |---|---|---|---|
 | `url` | string | optional, primary | the deployment to read, remembered as the source; absent, the source already set is used, and the fetch is refused when there is none |
+| `kind` | string | optional | what the site is: corescope, which it is taken for when absent, or beacon |
+| `token` | string | optional | the key a private Beacon asks for; not kept |
 
-**Answers** `records`, `nodes`, `skipped_no_position`, `uncertain`. `records` is what the deployment published and `nodes` what survived: a node with no position is dropped, and one outside an accepted study area and its margin is dropped too. `uncertain` counts the ones placed more loosely than a kilometre, which are kept and marked rather than dropped, because a node imported at plus or minus 5 km cannot be given a confident answer and the mark is what carries that. Nothing is committed until import.commit.
+**Answers** `records`, `nodes`, `skipped_no_position`, `uncertain`. `records` is what the deployment published and `nodes` what survived: a node with no position is dropped, and one outside an accepted study area and its margin is dropped too. `uncertain` counts the ones placed more loosely than a kilometre, which are kept and marked rather than dropped, because a node imported at plus or minus 5 km cannot be given a confident answer and the mark is what carries that. Nothing is committed until import.commit. A Beacon gives nodes and no traffic, so regions cannot be inferred from it.
 
 **Example** - see what a deployment holds before taking it
 
@@ -5035,6 +5135,28 @@ Not made by the test suite: this call needs more than the two-node headless sess
 **Client** `wb.import_.fetch(url)`
 
 Planned, not written: no client defines `wb.import_` yet - bringing a real deployment in; wb.live carries the feed half of it. Call the verb itself in the meantime.
+
+### `import.file`
+
+Read node positions from a CSV, KML, KMZ or GPX file and say what committing them would change.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `path` | string | required, primary | the file. A CSV's first line names its columns: lat and lon, and optionally name, height in metres above the ground, and kind |
+
+**Answers** `records`, `nodes`, `skipped_no_position`, `uncertain`. As import.fetch, from a file: nothing is committed until import.commit. A KML's points and a GPX's waypoints are taken, and lines, outlines and tracks are not. A place with no kind is a repeater, and one with no name is Place 1, Place 2 and on. A position off the Earth refuses the file, because its columns are most likely the wrong way round.
+
+**Example** - bring in a list of sites from a spreadsheet
+
+```json
+{"id":1,"method":"import.file","params":{"path":"/home/you/sites.csv"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.call("import.file", ...)`
 
 ### `import.set`
 

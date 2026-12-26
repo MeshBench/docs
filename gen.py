@@ -71,6 +71,9 @@ NAV = [
     ("guided.html", "Guided: start from a question"),
     ("results.html", "Reading a result"),
 
+    ("SECTION", "Tutorials"),
+    ("tutorial-first-network.html", "Your first network"),
+
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
     ("fixtures.html", "Shipped networks"),

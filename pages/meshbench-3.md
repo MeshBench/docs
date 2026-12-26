@@ -115,6 +115,22 @@ are drawn. **Change…** goes back to the form with what was typed, and **Run
 again** repeats it. A command that only acts, such as Play, closes its form and
 says what it did.
 
+## Adding nodes to the map
+
+Right-click the map and choose **Add a repeater here**, or a companion, a room
+server or an observer. It is added where the pointer is, with the next free
+name, and selected so its name, height and antenna can be changed. **Network ›
+Add a node** puts one in the middle of the map, and **With exact settings…**
+there asks for the position, board, height and power first. The verb is
+`nodes.place`.
+
+A new node takes the regions of its neighbours and the build most of its kind
+run. The first of its kind gets the newest build on this computer.
+
+**New bench**, **Start empty over a place** opens an empty map over a town, a
+hill or a region. A place with an outline becomes the study area; a hill, or a
+village with none, gives the 12 km square round it.
+
 ## Saving, undoing and getting work back
 
 **Save** is in the File menu, and a dot on the tab marks a network

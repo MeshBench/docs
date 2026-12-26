@@ -13,8 +13,8 @@ real ones hold. Then switch to **Full**.
 
 :::ways
 ::gui
-Right-click the map where the site is and choose **Place a node here**, name it
-and leave its kind as a repeater. Click it, and its properties open at the right, with its name, antenna, gain and height.
+Right-click the map where the site is and choose **Add a repeater here**. Its
+properties open at the right, with its name, antenna, gain and height.
 Height above ground matters more than power on almost every link.
 
 A position, height or power that cannot be is refused, and the message says
