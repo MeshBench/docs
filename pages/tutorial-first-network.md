@@ -76,5 +76,5 @@ stand open again as they were left.
 
 ## Next
 
-[Will a repeater here work?](testing-repeaters.html) tries a site before
+[Will a repeater here work?](tutorial-repeater-site.html) tries a site before
 anybody climbs it.

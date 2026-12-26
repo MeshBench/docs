@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 353 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 354 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -92,7 +92,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Links, budgets and profiles** - [`budget.for_selection`](#budget-for-selection) · [`link.pair`](#link-pair) · [`link.pair_set`](#link-pair-set) · [`link.pin`](#link-pin) · [`link.profile`](#link-profile) · [`link.profile_set`](#link-profile-set) · [`link.result`](#link-result) · [`link.unpin`](#link-unpin) · [`links.recompute`](#links-recompute) · [`links.set`](#links-set) · [`study.margin`](#study-margin)
 
-**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`coverage.totals`](#coverage-totals) · [`energy.for_selection`](#energy-for-selection) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
+**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.fetch_ground`](#coverage-fetch-ground) · [`coverage.map`](#coverage-map) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`coverage.totals`](#coverage-totals) · [`energy.for_selection`](#energy-for-selection) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
 
 **Boundary, import and feeds** - [`boundary.accept`](#boundary-accept) · [`boundary.list`](#boundary-list) · [`boundary.load`](#boundary-load) · [`boundary.prune`](#boundary-prune) · [`boundary.remove`](#boundary-remove) · [`boundary.set`](#boundary-set) · [`feed.failed`](#feed-failed) · [`feed.next`](#feed-next) · [`feed.pull`](#feed-pull) · [`feed.set`](#feed-set) · [`feed.stop`](#feed-stop) · [`import.commit`](#import-commit) · [`import.describe`](#import-describe) · [`import.failed`](#import-failed) · [`import.fetch`](#import-fetch) · [`import.file`](#import-file) · [`import.set`](#import-set) · [`import.set_source`](#import-set-source) · [`infer.apply`](#infer-apply) · [`infer.progress`](#infer-progress) · [`infer.result`](#infer-result) · [`infer.run`](#infer-run)
 
@@ -4300,7 +4300,7 @@ Say who relayed one message and in what order, who heard a copy and never sent o
 | `node` | string | optional, primary | the node that sent it: the newest message it started itself is taken, never its relay of somebody else's |
 | `id` | number | optional | a transmission's id instead, as the Timeline and Events give it; any copy of the message names the whole message |
 
-**Answers** `id`, `origin`, `kind`, `route`, `transmissions`, `relayed_by`, `heard_not_relayed`, `not_relayed_why`, `never_heard`, `hops`. `relayed_by` is each node that put a copy back on the air, in the order it first did, the origin left out. `heard_not_relayed` heard at least one copy and sent none, which is where a region filter, a hop limit or a duplicate shows, and `not_relayed_why` says of each by name what is known to have ruled a relay out - the kind of node it is, a set route, a region it is not in - or that its firmware does not say; `never_heard` was within reach of a copy and decoded none. `hops` has a row per transmission in time order: `by`, `at_ms`, `hops` (the path length on that copy), `packet` (its id), `heard`, `missed` and `why`, the engine's own reason for each miss. Refused with neither a node nor an id, where no engine is built, and where the message has left the event log.
+**Answers** `id`, `origin`, `kind`, `route`, `transmissions`, `relayed_by`, `heard_not_relayed`, `not_relayed_why`, `never_heard`, `not_reached`, `hops`. `relayed_by` is each node that put a copy back on the air, in the order it first did, the origin left out. `heard_not_relayed` heard at least one copy and sent none, which is where a region filter, a hop limit or a duplicate shows, and `not_relayed_why` says of each by name what is known to have ruled a relay out - the kind of node it is, a set route, a region it is not in - or that its firmware does not say; `never_heard` was within reach of a copy and decoded none; `not_reached` is every other node, which no copy got near. `hops` has a row per transmission in time order: `by`, `at_ms`, `hops` (the path length on that copy), `packet` (its id), `heard`, `missed` and `why`, the engine's own reason for each miss. Refused with neither a node nor an id, where no engine is built, and where the message has left the event log.
 
 **Example** - see who carried R3's last flood
 
@@ -4643,6 +4643,30 @@ Say on the status line why a raster job gave up, because a job that ends with no
 **Answers** Answers nothing.
 
 **Client** none: the raster worker reporting a failure
+
+### `coverage.fetch_ground`
+
+Download the ground missing under the coverage last drawn, then draw the same coverage again over it.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `estimate` | bool | optional | true to only say how many tiles are missing and roughly how big they are, starting nothing |
+
+**Answers** `tiles`, `to_fetch`, `bytes_rough`, `allowed`. `tiles` is how many the coverage stands on, `to_fetch` how many of them are not on this computer and `bytes_rough` an estimate of the download that errs high. `allowed` comes with an estimate only, and says whether terrain downloads are on. The download is the `tiles` job and can be stopped; when it finishes the coverage is drawn again with what it was first asked with. Refused before any coverage has been drawn, while another terrain download is running, and where downloads are off.
+
+**Example** - see what the missing hills would cost
+
+```json
+{"id":1,"method":"coverage.fetch_ground","params":{"estimate":true}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.study.fetch_ground()`
+
+Planned, not written: no client defines `wb.study` yet - coverage, planning and the study margin. Call the verb itself in the meantime.
 
 ### `coverage.map`
 

@@ -1015,7 +1015,9 @@ A large network takes a while. The panel counts the rows as they are done, and
 **Coverage detail** in Settings, Map and ground.
 
 Coverage is a best case: no multipath, and bare earth wherever the terrain is
-not downloaded.
+not downloaded. Where some of it is missing, the line under the map says how
+much, and **Get the hills** beside it gives the size of the download, fetches
+the ground and draws the same coverage again (`coverage.fetch_ground`).
 
 ## Routes
 

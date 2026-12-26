@@ -73,6 +73,8 @@ NAV = [
 
     ("SECTION", "Tutorials"),
     ("tutorial-first-network.html", "Your first network"),
+    ("tutorial-repeater-site.html", "Will a repeater here work?"),
+    ("tutorial-lost-message.html", "Why did my message not arrive?"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
@@ -411,6 +413,7 @@ def inline(t):
     t = html.escape(t)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\w*])", r"<em>\1</em>", t)
     t = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1">', t)
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
     return t

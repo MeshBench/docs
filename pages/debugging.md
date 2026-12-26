@@ -14,8 +14,10 @@ scenario, only your change differs.
 1. Pause the run.
 2. Open **Full**, **Explain**, **Packet**. The list holds the latest
    transmissions, newest first; pick the one that went missing.
-3. Read the four rows under it: **Sent by**, **Relayed by**, **Heard, did not
-   relay** and **Never heard it**.
+3. Read the five rows under it: **Sent by**, **Relayed by**, **Heard, did not
+   relay** and **Never heard it**, which is a node a copy got
+   near and that did not decode it, and **No copy reached**, which is every node
+   too far or too shaded for that.
 
 ![Explain, Packet: one flooded message, who relayed it, and who never heard it](images/v3-packet.png)
 

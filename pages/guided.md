@@ -34,7 +34,8 @@ nodes it would hear, over the real ground between them.
    strongly and how many with little to spare. A link counts only when both
    directions close, because a repeater that hears a node it cannot reach
    relays nothing for it. **Show the ground it covers** draws its coverage on
-   the map, and **Open it as a node** leaves the goal with the node selected.
+   the map, with **Get the hills** beside it where some of that ground is not
+   downloaded yet, and **Open it as a node** leaves the goal with the node selected.
 4. **Keep it or try another spot.** **Done** keeps the node in the network.
    **Remove it and try another spot** deletes it and returns to step 1.
 
