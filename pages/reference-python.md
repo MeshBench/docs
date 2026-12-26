@@ -407,7 +407,7 @@ feedlines without restating what is on top of the masts.
 
 The named parameters are `pattern`, `gain_dbi_peak`,
 `beamwidth_deg`, `front_to_back_db`, `bearing_deg`,
-`downtilt_deg`, `polarisation` and `feedline_db`.
+`downtilt_deg`, `polarisation`, `feedline_db` and `height_m`.
 
 ## Node
 
@@ -469,7 +469,7 @@ What is not named is left alone, so turning a beam does not restate the
 beam. The named parameters are `pattern` (isotropic, dipole,
 collinear or yagi), `gain_dbi_peak`, `beamwidth_deg`,
 `front_to_back_db`, `bearing_deg`, `downtilt_deg`,
-`polarisation` and `feedline_db`.
+`polarisation`, `feedline_db` and `height_m`.
 
 ### `Node.aim(at: Node | str) -> Aimed`
 
@@ -1452,6 +1452,7 @@ difference between a link and no link.
 - `downtilt_deg: float`
 - `polarisation: str`
 - `feedline_db: float`
+- `height_m: float`
 - `peak_dbi: float`
 
 ### Build

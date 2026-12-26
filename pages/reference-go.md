@@ -1251,6 +1251,8 @@ DowntiltDeg float64 `json:"downtilt_deg"`
 Polarisation string `json:"polarisation"`
 // FeedlineDB is cable and connector loss, as a positive number.
 FeedlineDB float64 `json:"feedline_db"`
+// HeightM is how high the antenna stands above the ground.
+HeightM float64 `json:"height_m"`
 // PeakDBi is what the pattern manages on its own boresight, before the
 // feedline.
 PeakDBi float64 `json:"peak_dbi"`
@@ -1269,6 +1271,7 @@ BearingDeg    *float64
 DowntiltDeg   *float64
 Polarisation  *string
 FeedlineDB    *float64
+HeightM       *float64
 ```
 
 ### Assertion
