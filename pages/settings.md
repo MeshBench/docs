@@ -22,7 +22,7 @@ box along the foot describes the one under the pointer.
 
 ## Theme and accent colour
 
-![Settings, Interface: seven themes and seven accent colours](images/v3-themes.png)
+![Settings, Interface: the themes and accent colours](images/v3-themes.png)
 
 Settings, Interface has **Theme**, for the colours of the window, and **Accent
 colour**, for the values that can be changed and the control in use.
@@ -32,9 +32,11 @@ colour**, for the values that can be changed and the control in use.
 | Standard | flat grey in Full, MeshBench's own colours in Guided |
 | MeshBench, Grey, Black, Slate, Warm | the same colours in both |
 | High contrast | the brightest text on the darkest ground |
+| Light | dark text on a light window |
 
-**The theme's own** goes back to the accent the theme comes with. The map and
-the logo keep their colours under every theme. Both choices are kept between
+**The theme's own** goes back to the accent the theme comes with. The map,
+the bench and the logo keep their colours under every theme, and on Windows the
+title bar stays dark. Both choices are kept between
 sessions.
 
 ## This computer

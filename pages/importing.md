@@ -12,7 +12,8 @@ below, and [the concepts page](concepts.html) has the full table.
 | source | what it provides |
 |---|---|
 | CoreScope | nodes, positions, and the packet history regions are inferred from |
-| Beacon | nodes and positions |
+| Beacon | nodes, positions and default scopes |
+| a CSV, KML, KMZ or GPX file | named places, such as a survey or a map's own export |
 | a JSON export | a network somebody else built |
 
 ## The order, which matters
@@ -72,11 +73,39 @@ that looks fine and behaves wrongly.
 skipped one fails silently, later, looking like bad RF.</figcaption>
 </figure>
 
-![Import from CoreScope after Look: how many nodes would come and how many are left out, with the ways to import in the button's menu](images/v3-import.png)
+![Import a network after Look: how many nodes would come and how many are left out, with the ways to import in the button's menu](images/v3-import.png)
 
-The whole chain is on **Build**, **Import from CoreScope** - and from Python or Go it is one call, `wb.live.pull(url)` /
+The whole chain is on **Build**, **Import a network** - and from Python or Go it is one call, `wb.live.pull(url)` /
 `wb.Live().Pull(ctx, url, 0, 0)`, which runs fetch, commit, inference and
 apply together. The steps below are for doing it a step at a time.
+
+### From a Beacon server
+
+1. In **Build**, **Import a network**, set **From** to **Beacon**.
+2. Type the server's address. **Access token** is only for a server that asks
+   for one: it is used for that look and not kept.
+3. **Look**, then **Import**.
+
+Beacon does not say how good a position is, so every node it gives counts under
+**Rough position**. It does not give the packets its observers heard, so
+regions cannot be worked out from it: *regions are read from a CoreScope site's
+traffic*. Each node does arrive with the default scope the server knows. The
+verb is `import.fetch` with `kind` set to `beacon`.
+
+### From a file of positions
+
+![Three places read from a CSV file, ready to import](images/v3-import-file.png)
+
+Set **From** to **A file** and choose it, or drop the file on the window. The
+verb is `import.file`.
+
+| file | what is read |
+|---|---|
+| CSV, TSV or TXT | a row for each place, under a first line naming the columns, such as `name,lat,lon,height`. The latitude and longitude are in degrees; a mast height in metres and a kind are read where there are columns for them |
+| KML or KMZ | every placemark that is a point, as Google Earth and My Maps export them |
+| GPX | every waypoint |
+
+A row with no position is counted under **No position** and left out.
 
 ## 1. Choose the area first
 

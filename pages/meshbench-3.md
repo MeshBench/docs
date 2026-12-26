@@ -131,10 +131,38 @@ Buildings are a setting of the computer, so have them loaded on both or on
 neither (`rf.environment`). A network with an emulated board does not repeat exactly on
 any computer.
 
-Deleting nodes, keeping only some of them, moving one on the map, clearing the
-bench and putting a template on it can be undone: the message that says it happened has **Undo**
-(`nodes.undelete` for a deletion; `nodes.move` puts a node back). Starting a
-run again, saving over another network, and **Wipe** on a node, ask first.
+### Undo, redo and duplicate
+
+![The Edit menu, naming the change that Undo takes back](images/v3-undo.png)
+
+**Edit › Undo** takes back the last change to the network or the bench, and
+names it: *Undo move*, *Undo duplicate*. **Redo** puts it back.
+
+| keys | what they do |
+|---|---|
+| Ctrl Z | undo (`edit.undo`) |
+| Ctrl Shift Z, or Ctrl Y | redo (`edit.redo`) |
+| Ctrl D | duplicate what is selected (`nodes.duplicate`) |
+| Delete | remove what is selected |
+
+On a Mac they use Command. Fifty changes are kept, and opening another network
+starts afresh. In a text box the same keys undo the typing.
+
+What undo covers is what the bench is: its nodes and their settings, measured
+losses, scheduled messages and checks, and a script's changes to them. It does
+not cover what the run did. The clock is not turned back, and a node brought
+back starts its firmware again. Going back to an earlier moment of the run is
+what Run, **Checkpoints** is for: **Keep** holds the network and its clock as
+they stand, and **Go back** replays the run to that moment (`session.checkpoint`,
+`session.restore`).
+
+**Duplicate** puts another node beside the first, with the same board, build,
+antenna and settings. It has the next free name and an identity of its own.
+On the Breadboard it has the same links too, and an instrument can be
+duplicated from its right-click menu.
+
+Starting a run again, saving over another network, and **Wipe** on a node, ask
+first.
 
 ![The question at the start: bring back your last work?](images/v3-recover.png)
 
@@ -245,7 +273,7 @@ rest of the bench keeps running.
 |---|---|
 | Along the top | a list to change device, the board and build, whether it is running, its USB port, and **Reset**, **Stop** or **Start** |
 | Screen | the display, with the board's buttons, touch and keyboard |
-| **Console** and **Output** | commands to the firmware, and what it prints |
+| **Console** and **Output** | commands to the firmware, and what it prints. **Save…** writes all of it to a file (`node.output_save`) |
 | **USB port** | **Give it a USB port**, then **Plug it in**, for [uploads and a serial monitor](usb-bluetooth.html#a-board-on-the-breadboard) |
 | **Debugger** | [letting a debugger attach](firmware-development.html#attaching-a-debugger), and the settings an editor needs |
 | Readings | everything the device reports, as `node.channels` gives it |
@@ -254,6 +282,9 @@ rest of the bench keeps running.
 screen and no port to upload to, and the USB section says so: "Choose a board
 under Runs on to have both". An observer runs no firmware and cannot be put in
 focus.
+
+A node on the map has the same view: **Focus** in its properties, or **Focus on
+it** in its right-click menu. **Whole map**, or Escape, goes back.
 
 ## Boot settings
 
@@ -856,6 +887,13 @@ last packet sent by then. The list beside the clock sets how much time the
 ruler covers, and the magnifier keeps only the rows whose name has what is
 typed.
 
+### Under the Breadboard
+
+![A chain of five repeaters on the Breadboard, with the timeline of one advert passing along it](images/v3-bench-timeline.png)
+
+The same tabs are under the Breadboard, for the run on the bench, and picking a
+row there selects the part. **Record** keeps the bench's packets the same way.
+
 ### The other tabs
 
 **Events** lists what happened, newest first. The search box keeps only events
@@ -1013,12 +1051,25 @@ verbs are `experiment.define`, `experiment.vary`, `experiment.start` and
 
 ## What the real network heard
 
-Compare, Against the real network fetches what a CoreScope deployment's
+**Against the real network**, in Compare and in Run, fetches what a CoreScope deployment's
 observers heard and compares it with what the model predicts for the same
 links. Under the verdict, **What the real network heard** lists the
 receptions: when, which observer heard it, the last hop, the hops and the SNR,
 sortable by any column. Hovering a row gives the full time, the node it came
 from and the packet. The verb is `validate.fetch`.
+
+## Opening a file by dropping it
+
+Drop a file anywhere on the window and it goes where that kind of file is used:
+
+| file | what happens |
+|---|---|
+| `.json` | the network opens, beside any already open |
+| `.uf2` `.bin` `.hex` `.elf` `.zip` | the build is read and listed in Firmware, ready to import |
+| `.csv` `.tsv` `.kml` `.kmz` `.gpx` | the places are read, ready to import as nodes |
+| `.geojson` | the area is added to the study area |
+
+Anything else is refused by name, with the list of what is taken.
 
 ## Panels and windows
 
@@ -1031,7 +1082,7 @@ at, and none takes the last of the map. The sizes are kept between sessions.
 
 | what | where it is |
 |---|---|
-| a panel, a node, or a tab under the map | its **≡** menu |
+| a panel, a node, or a tab under the map or the bench | its **≡** menu |
 | a node | also its right-click menu on the map |
 | the map | the right end of the strip under it, or the Window menu |
 
