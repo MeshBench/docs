@@ -440,11 +440,16 @@ first". The verb is `power.year`, which answers `draw_ma` and `measured_by`.
 ![A year at one node on the map: lowest charge, days flat, and the weather used](images/v3-year-at-node.png)
 
 A node on the map has the same study for itself. Select it, open **Power** and
-press **Run the year** under **A year at this node**. It uses the share of time
-the run measured the node transmitting, and says so when it has sent nothing.
-The first time, it fetches the measured sunshine for the node's place, which
-needs a connection. The verb is `node.energy`; `node.power` is what fetches the
-weather.
+press **Run the year** under **A year at this node**. The first line says
+whether it lasts the year, or on how many days it goes flat. It runs at the
+current the run measured for the node, and **Drawing** says whether that came
+from an emulated board's own hardware or from its airtime. Changing the battery
+or the panel runs the year again. A node that has run less than a minute is
+refused in the same words as above, and **Run at that** beside the message uses
+a share of the time spent sending instead. The first time, it fetches the
+measured sunshine for the node's place, which needs a connection. The verb is
+`power.year`; `node.power` is what fetches the weather.
+[Will my solar repeater last the winter?](tutorial-solar.html) goes through it.
 
 The line under the chart names the weather used:
 
