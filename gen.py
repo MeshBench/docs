@@ -80,6 +80,7 @@ NAV = [
     ("tutorial-coverage.html", "Coverage maps and gaps"),
     ("tutorial-antennas.html", "Antennas: height, type and direction"),
     ("tutorial-ground.html", "Terrain, buildings and study area"),
+    ("tutorial-weak-points.html", "The repeater everything depends on"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),

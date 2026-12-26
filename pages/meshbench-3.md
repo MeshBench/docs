@@ -1062,6 +1062,17 @@ selected nodes.
 
 ![Explain, Routes: no links join the two, with the nearest pair and the distance between](images/v3-route-gap.png)
 
+## Weak points
+
+![Explain, Weak points: a repeater and the nodes that depend on it, with the rest of the map dimmed](images/tut-weak-row.png)
+
+Explain, Weak points lists the repeaters whose loss would cut other nodes off
+from the largest part of the network, worst first. Pressing one names those
+nodes and dims the rest of the map. It counts links that close in both
+directions, follows the links as they change, and needs no firmware running. The
+verb is `plan.weak_points`, and
+[the tutorial](tutorial-weak-points.html) goes through it.
+
 ## Setting up an experiment
 
 ![Compare, Experiment, Set up: two builds compared, the senders, seeds and run length](images/v3-experiment.png)

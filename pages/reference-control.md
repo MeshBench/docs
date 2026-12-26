@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 355 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 356 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -92,7 +92,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Links, budgets and profiles** - [`budget.for_selection`](#budget-for-selection) · [`link.pair`](#link-pair) · [`link.pair_set`](#link-pair-set) · [`link.pin`](#link-pin) · [`link.profile`](#link-profile) · [`link.profile_set`](#link-profile-set) · [`link.result`](#link-result) · [`link.unpin`](#link-unpin) · [`links.recompute`](#links-recompute) · [`links.set`](#links-set) · [`study.margin`](#study-margin)
 
-**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.fetch_ground`](#coverage-fetch-ground) · [`coverage.map`](#coverage-map) · [`coverage.redraw`](#coverage-redraw) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`coverage.totals`](#coverage-totals) · [`energy.for_selection`](#energy-for-selection) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
+**Coverage and planning** - [`coverage.clear`](#coverage-clear) · [`coverage.combined`](#coverage-combined) · [`coverage.compute`](#coverage-compute) · [`coverage.failed`](#coverage-failed) · [`coverage.fetch_ground`](#coverage-fetch-ground) · [`coverage.map`](#coverage-map) · [`coverage.redraw`](#coverage-redraw) · [`coverage.resolution`](#coverage-resolution) · [`coverage.set`](#coverage-set) · [`coverage.start`](#coverage-start) · [`coverage.totals`](#coverage-totals) · [`energy.for_selection`](#energy-for-selection) · [`plan.routes`](#plan-routes) · [`plan.set`](#plan-set) · [`plan.weak_points`](#plan-weak-points) · [`power.weather`](#power-weather) · [`power.year`](#power-year)
 
 **Boundary, import and feeds** - [`boundary.accept`](#boundary-accept) · [`boundary.list`](#boundary-list) · [`boundary.load`](#boundary-load) · [`boundary.prune`](#boundary-prune) · [`boundary.remove`](#boundary-remove) · [`boundary.set`](#boundary-set) · [`feed.failed`](#feed-failed) · [`feed.next`](#feed-next) · [`feed.pull`](#feed-pull) · [`feed.set`](#feed-set) · [`feed.stop`](#feed-stop) · [`import.commit`](#import-commit) · [`import.describe`](#import-describe) · [`import.failed`](#import-failed) · [`import.fetch`](#import-fetch) · [`import.file`](#import-file) · [`import.set`](#import-set) · [`import.set_source`](#import-set-source) · [`infer.apply`](#infer-apply) · [`infer.progress`](#infer-progress) · [`infer.result`](#infer-result) · [`infer.run`](#infer-run)
 
@@ -4844,6 +4844,24 @@ Take a finished route search onto the world, which is the only place the paths b
 **Answers** `routes`. Anything that is not a search's own answer is refused, so a caller from outside the process cannot erase the routes - which is also why the socket is not allowed to reach it.
 
 **Client** none: the planner publishing its answer, or why it failed
+
+### `plan.weak_points`
+
+Find the repeaters whose loss would cut other nodes off from the rest of the network, worst first.
+
+**Takes** nothing.
+
+**Answers** `weak`, `spare`, `alone`. `weak` is one row for each such repeater: its `node` name and `cut_off`, the nodes that could no longer reach the largest part of the network without it. `spare` is how many of the connected repeaters could be lost with nobody else cut off. `alone` is who cannot reach the largest part already. Only links that close in both directions count, and only repeaters pass messages on. It is worked out from the measured links rather than from a run, so it says nothing about how busy a repeater is, and it refuses while the links are still being measured.
+
+**Example** - find the repeater everything depends on
+
+```json
+{"id":1,"method":"plan.weak_points","params":{}}
+```
+
+**Client** `wb.study.weak_points()`
+
+Planned, not written: no client defines `wb.study` yet - coverage, planning and the study margin. Call the verb itself in the meantime.
 
 ### `power.weather`
 
