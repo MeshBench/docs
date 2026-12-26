@@ -37,8 +37,8 @@ ground around the nodes, and are switched on when they land (`environ.fetch`).
 
 ![Buildings switched on](images/tut-ground-buildings.png)
 
-Here the network goes from 17 links to 12: five of them crossed a town and had
-nothing to spare. **Turn off** leaves the buildings out again without removing
+Here the network goes from 17 links to 12: the other five lose too much in the
+houses they cross to be counted. **Turn off** leaves the buildings out again without removing
 them. A download made for somewhere else is marked **Another area**, because its
 buildings are not around these nodes.
 
