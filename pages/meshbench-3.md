@@ -482,6 +482,9 @@ The recorder charts any reading a node publishes, over the run's time.
 5. **Save PNG** writes the chart with its title and key. **Save CSV** writes
    every reading.
 
+Every channel is recorded from the start, ticked or not: a tick decides what is
+drawn and saved, so a channel ticked later shows its past too.
+
 Channels of the same unit share a chart. With **Stack** ticked, a node's
 current is drawn as the parts it is made of: transmitting, receiving, the radio
 idle, the processor running and asleep, and the board itself. Each part keeps
