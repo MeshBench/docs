@@ -567,6 +567,8 @@ If a download fails, its row says why in plain words and the notice offers
 |---|---|
 | the connection dropped part-way through; trying again usually works | the file stopped arriving |
 | this computer could not reach GitHub; is it offline? | no network, or a slow or broken one |
+| this network's proxy will not connect to GitHub | an office or school network does not allow it; whoever runs the network can |
+| this computer could not reach this network's proxy; is it offline? | the proxy this computer is set to use is not answering |
 | something other than GitHub answered; does this network have a sign-in page? | a hotel or office network is waiting for somebody to sign in |
 | GitHub is limiting how often this computer may ask | too many requests from this address; what is already downloaded keeps working, and it lets more through within the hour |
 | this computer's disk is full; make some room and try again | the file did not fit |

@@ -78,7 +78,7 @@ one. Windows has no virtual serial port of this kind, so the button is not there
 
 | what you see | what to do |
 |---|---|
-| **runs no firmware, so it has no companion interface to expose** | press **Play**, and wait for the node to start |
+| **is not running, so there is nothing for an app to connect to** | press **Play**, and wait for the node to start |
 | connection refused | the port is a new one each time it is offered. Read it from the button again |
 | **Windows Firewall is keeping phones out** | press **Let phones in** and answer Yes. Apps on this computer connect without it |
 | a phone cannot reach the address | put it on the same network as this computer. A guest Wi-Fi network usually keeps devices apart |
