@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 357 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 358 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -78,7 +78,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`connect.list`](#connect-list) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
-**Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
+**Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.clock`](#sim-clock) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
 
 **Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.build_ref`](#firmware-build-ref) · [`firmware.build_result`](#firmware-build-result) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.built_record`](#firmware-built-record) · [`firmware.choices`](#firmware-choices) · [`firmware.comeback`](#firmware-comeback) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.devices`](#firmware-devices) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.fleet`](#firmware-fleet) · [`firmware.import`](#firmware-import) · [`firmware.import_many`](#firmware-import-many) · [`firmware.inspect`](#firmware-inspect) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.reload`](#firmware-reload) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.shelf`](#firmware-shelf) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.watch`](#firmware-watch) · [`firmware.watching`](#firmware-watching) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
 
@@ -877,8 +877,8 @@ Set and read what powers one node - its battery, its solar panel as mounted, a U
 | `facing_deg` | number | optional | the compass bearing the panel faces: 180 is south |
 | `usb` | string | optional | none, adapter, computer, bank or bench; an adapter or a computer charges and the node never goes flat, a bank adds its capacity to the pack's, and bench is the bench supply a breadboard node with nothing wired to it runs on |
 | `bank_mah` | number | optional | the power bank's capacity, used when usb is bank |
-| `day` | string | optional | the real day the run's clock starts on, YYYY-MM-DD; it must be in a year the weather archive holds whole |
-| `start` | string | optional | the time of day, UTC, the run's clock starts at on that day, like 22:00, to match a recorded day flown from a later hour; absent means midnight |
+| `day` | string | optional | a day for this node's sun alone, YYYY-MM-DD, in place of the bench's date, which `sim.clock` sets; it must be in a year the weather archive holds whole |
+| `start` | string | optional | the time of day, UTC, this node's own sun starts at, like 22:00, in place of the bench's |
 | `lat` | number | optional | where the panel stands, for a node with no real place such as one on a breadboard; give lon with it. Absent, the node's own position is used |
 | `lon` | number | optional | the longitude to go with lat |
 
@@ -2225,6 +2225,28 @@ Not made by the test suite: this call needs more than the two-node headless sess
 **Client** `wb.replay.stop()`
 
 Planned, not written: no client defines `wb.replay` yet - flying a recorded day of traffic from a feeder node. Call the verb itself in the meantime.
+
+### `sim.clock`
+
+Read the date and time the run stands for, or set it: the nodes' own clocks, their satellite receivers, the stamps on messages and the sun on every panel all follow it.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `at` | string | optional | the date and time it is now, like 2026-12-21 18:30, in UTC unless it names an offset; absent, nothing is set. Before a run this is when the run starts. During one the clock moves forward and every running node is told; an earlier time is refused, because MeshCore does not put a clock back |
+| `local` | bool | optional | read `at` in the local time of the place chosen |
+| `zone` | string | optional | the place whose local time is shown beside UTC, by its time zone, like Europe/London; UTC or empty for none. The nodes keep UTC whatever it says |
+
+**Answers** `now`, `starts`, `now_ms`, `zone`, `local`. `now` is the time the run has reached and `starts` the time it starts at, in UTC. `now_ms` is how long it has run. `local` is `now` at the place in `zone`, and empty where none is chosen. A place has its summer time where it keeps one.
+
+**Example** - make it half past six on midwinter's evening
+
+```json
+{"id":1,"method":"sim.clock","params":{"at":"2026-12-21 18:30"}}
+```
+
+**Client** `wb.sim.clock(at=None, zone=None, local=False)`
 
 ### `sim.faster`
 

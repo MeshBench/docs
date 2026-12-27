@@ -293,7 +293,7 @@ rest of the bench keeps running.
 | Part | What it has |
 |---|---|
 | Along the top | a list to change device, the board and build, whether it is running, its USB port, and **Reset**, **Stop** or **Start** |
-| Screen | the display, with the board's buttons, touch and keyboard |
+| Screen | the display, as large as fits without scrolling, with the board's buttons, touch and keyboard |
 | **Console** and **Output** | commands to the firmware, and what it prints. **Save…** writes all of it to a file (`node.output_save`) |
 | **USB port** | **Give it a USB port**, then **Plug it in**, for [uploads and a serial monitor](usb-bluetooth.html#a-board-on-the-breadboard) |
 | **Debugger** | [letting a debugger attach](firmware-development.html#attaching-a-debugger), and the settings an editor needs |
@@ -378,13 +378,13 @@ the same one a script reads.
 | Instrument | Shows | Verb |
 |---|---|---|
 | Battery | Charge, voltage, mAh used and time left. Its settings choose the chemistry, the cells fitted and their capacity | `node.power` |
-| Solar panel | Watts from a real day of sun at a place, by its tilt and facing | `node.power` |
+| Solar panel | Watts from measured sun at a place, by its tilt and facing, on the day the [bench clock](#the-bench-clock) says. A date later than the weather archive has the same day of its last whole year | `node.power` |
 | USB | An adapter, a power bank or a computer; a node on USB never goes flat | `node.power` |
 | Current meter | What the node drew over its last ten seconds | `node.channels` |
 | Airtime | The share of the run spent transmitting, against the 10% limit | `node.channels` |
 | Signal scope | The signal-to-noise ratio of each of the last frames the node heard. A frame it did not decode is red; hovering over a bar says who sent it and why it was lost | `node.heard` |
 | Data recorder | Any of the node's channels over time; see below | `node.channels` |
-| Traffic generator | Flies a recorded day of frames into the repeaters wired to it, between two times of day. The card draws the day's frames by hour and the three commonest packet types | `replay.frames`, `replay.status` |
+| Traffic generator | Flies a recorded day of frames into the repeaters wired to it, between two times of day. **From** also sets the bench clock's time of day. The card draws the day's frames by hour and the three commonest packet types | `replay.frames`, `replay.status` |
 
 A traffic generator needs a recorded day. It comes from one of two places:
 
@@ -897,6 +897,39 @@ The verbs are `board.touch`, `board.key` and `board.press`. `board.touch` with
 ## Watching a run
 
 ![The Events tab, searched for one node and paused, with the count of events held back](images/v3-events.png)
+
+### The bench clock
+
+![The bench clock open: the time since the start, UTC and London, with the date and time to set](images/v3-clock.png)
+
+A run stands for a date and time, shown beside **Play** in UTC. Click it to read
+all three times and to set it:
+
+| Time | What it is |
+|---|---|
+| Since the start | how long the run has gone on |
+| UTC | the date and time the run has reached. MeshCore keeps its own clock in UTC |
+| Local time | the same moment at a place, summer time included. **Choose a place** finds one by its city |
+
+1. Put in the **Date** and the **Time**. The time is the chosen place's where
+   there is one, and UTC where there is not.
+2. Press **Set the clock**. **Use the time now** takes this computer's date and
+   time instead.
+
+The nodes' own clocks, their GPS, the stamps on messages and the sun on every
+panel follow the bench clock. Before a run it is when the run starts, which is
+midnight on 21 December 2026 until it is set: the shortest day, when a solar
+node is most likely to fail. During a run the clock moves forward and every
+running node is told. A companion takes the time from the app connected to it,
+and one with no app takes it when one connects.
+
+An earlier time than the bench has reached is refused: "the nodes' clocks are
+already past that, and MeshCore does not put a clock back: start the run again
+to use an earlier time". **Start again** does both at once. MeshCore's own clock
+starts on 15 May 2024, so nothing before that is taken.
+
+The date, time and place are saved with a network and with a Breadboard. The
+verb is `sim.clock`.
 
 ### The timeline
 

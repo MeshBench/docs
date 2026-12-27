@@ -17,6 +17,10 @@ the firmware's own formula. How long that takes *you* depends on the machine:
 a small native network runs faster than the wall clock, a large one slower,
 and neither changes the result.
 
+The simulated clock also stands for a date and time of day, which the nodes,
+their GPS and the sun follow. [The bench clock](meshbench-3.html#the-bench-clock)
+sets it.
+
 ## Wall time
 
 Timeouts, waits and your patience are wall time. The clients keep the two

@@ -29,12 +29,13 @@ colour**, for the values that can be changed and the control in use.
 
 | theme | what it is |
 |---|---|
-| Standard | flat grey in Full, MeshBench's own colours in Guided |
-| MeshBench, Grey, Black, Slate, Warm | the same colours in both |
+| Standard | flat grey with a blue accent |
+| MeshBench | the purple of the logo |
+| Black, Slate, Warm | darker, cooler and warmer than Standard |
 | High contrast | the brightest text on the darkest ground |
 | Light | dark text on a light window |
 
-**The theme's own** goes back to the accent the theme comes with. The map,
+Guided and Full wear the same theme. **The theme's own** goes back to the accent the theme comes with. The map,
 the bench and the logo keep their colours under every theme, and on Windows the
 title bar stays dark. Both choices are kept between
 sessions.

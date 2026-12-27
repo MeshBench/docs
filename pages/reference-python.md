@@ -671,6 +671,15 @@ checks each one.
 Step a paused run, which is how a command gets the time it needs to
 be answered without starting the clock.
 
+### `Sim.clock(at: str | datetime | None = None, *, zone: str | None = None, local: bool = False) -> dict[str, Any]`
+
+The date and time the run stands for, set first if `at` is given.
+
+The nodes' own clocks, their satellite receivers and the sun follow
+it. `at` is UTC unless it names an offset, or `local` says it is
+the time at `zone`. During a run it only moves forward: MeshCore
+does not put a clock back.
+
 ### `property Sim.seed() -> int`
 
 ### `Sim.seed(value: int) -> None`

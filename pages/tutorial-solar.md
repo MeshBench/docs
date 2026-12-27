@@ -27,6 +27,8 @@ panel lying flat.
 
 ## 2. Press Play
 
+The sun is that of the date beside **Play**. Click it to try another day.
+
 Let the run go on for at least a minute, so there is something to measure. A
 busy repeater draws more than a quiet one, so a run with ordinary traffic in it
 gives a better answer than a silent one.

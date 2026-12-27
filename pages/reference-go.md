@@ -36,7 +36,7 @@ Every exported type in the Go client, its methods, and the shape of each call - 
 
 **Errors** · [ProtocolMismatch](#protocolmismatch) · [Refused](#refused) · [Timeout](#timeout) · [VersionMismatch](#versionmismatch)
 
-**Values** · [Aimed](#aimed) · [Antenna](#antenna) · [AntennaChange](#antennachange) · [Assertion](#assertion) · [BluetoothConnection](#bluetoothconnection) · [Bootloader](#bootloader) · [Build](#build) · [BuildChange](#buildchange) · [BuildDetails](#builddetails) · [BuildFilter](#buildfilter) · [BuildID](#buildid) · [CardChange](#cardchange) · [CardSlot](#cardslot) · [Check](#check) · [Checkpoint](#checkpoint) · [Choice](#choice) · [Describe](#describe) · [Event](#event) · [FileRow](#filerow) · [FirewallState](#firewallstate) · [FirmwareState](#firmwarestate) · [Ground](#ground) · [Hello](#hello) · [ImportItem](#importitem) · [ImportPreview](#importpreview) · [Imported](#imported) · [JobInfo](#jobinfo) · [Journal](#journal) · [JournalEntry](#journalentry) · [Match](#match) · [NameMatch](#namematch) · [Neighbour](#neighbour) · [NodeInfo](#nodeinfo) · [NodeStat](#nodestat) · [Notification](#notification) · [Placement](#placement) · [Provenance](#provenance) · [Report](#report) · [Restored](#restored) · [RoleNeed](#roleneed) · [Screen](#screen) · [Send](#send) · [Session](#session) · [Shot](#shot) · [SimState](#simstate) · [Subscription](#subscription) · [Watched](#watched) · [WiFi](#wifi)
+**Values** · [Aimed](#aimed) · [Antenna](#antenna) · [AntennaChange](#antennachange) · [Assertion](#assertion) · [BluetoothConnection](#bluetoothconnection) · [Bootloader](#bootloader) · [Build](#build) · [BuildChange](#buildchange) · [BuildDetails](#builddetails) · [BuildFilter](#buildfilter) · [BuildID](#buildid) · [CardChange](#cardchange) · [CardSlot](#cardslot) · [Check](#check) · [Checkpoint](#checkpoint) · [Choice](#choice) · [Clock](#clock) · [Describe](#describe) · [Event](#event) · [FileRow](#filerow) · [FirewallState](#firewallstate) · [FirmwareState](#firmwarestate) · [Ground](#ground) · [Hello](#hello) · [ImportItem](#importitem) · [ImportPreview](#importpreview) · [Imported](#imported) · [JobInfo](#jobinfo) · [Journal](#journal) · [JournalEntry](#journalentry) · [Match](#match) · [NameMatch](#namematch) · [Neighbour](#neighbour) · [NodeInfo](#nodeinfo) · [NodeStat](#nodestat) · [Notification](#notification) · [Placement](#placement) · [Provenance](#provenance) · [Report](#report) · [Restored](#restored) · [RoleNeed](#roleneed) · [Screen](#screen) · [Send](#send) · [Session](#session) · [Shot](#shot) · [SimState](#simstate) · [Subscription](#subscription) · [Watched](#watched) · [WiFi](#wifi)
 
 **Options and functions** · [Option](#option) · [CodeOf](#codeof)
 
@@ -520,6 +520,10 @@ A board keeps what it was told between runs, as hardware does, so a node configu
 
 Sim is the run. Live.
 
+### `(s Sim) Clock(ctx context.Context) (Clock, error)`
+
+Clock reads the date and time the run stands for.
+
 ### `(s Sim) Pause(ctx context.Context) error`
 
 ### `(s Sim) Play(ctx context.Context) error`
@@ -535,6 +539,14 @@ Reset puts the clock and the counters back to the start of the run.
 Run advances the mesh's own clock by this much and waits for it to finish.
 
 Simulated time, not yours. Five minutes here is five minutes of the mesh's clock; on 155 emulated nodes that is a great deal longer than five of yours, which is why the wait's own timeout is separate and generous.
+
+### `(s Sim) SetClock(ctx context.Context, at time.Time) error`
+
+SetClock makes now this date and time. The nodes' own clocks, their satellite receivers and the sun follow it. During a run it only moves forward: MeshCore does not put a clock back.
+
+### `(s Sim) SetPlace(ctx context.Context, zone string) error`
+
+SetPlace shows the local time at a place, by its time zone, beside UTC.
 
 ### `(s Sim) SetRealFirmware(ctx context.Context, on bool) error`
 
@@ -1525,6 +1537,17 @@ Bytes   int64  `json:"bytes"`
 Current bool   `json:"current"`
 Release bool   `json:"release"`
 Newest  bool   `json:"newest"`
+```
+
+### Clock
+
+Clock is the date and time a run stands for, in UTC, and the local time at the place chosen, which is empty where none is.
+
+```go
+Now    time.Time `json:"now"`
+Starts time.Time `json:"starts"`
+Zone   string    `json:"zone"`
+Local  string    `json:"local"`
 ```
 
 ### Describe
