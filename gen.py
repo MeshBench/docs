@@ -91,6 +91,7 @@ NAV = [
     ("tutorial-experiments.html", "Is it better, or was it luck?"),
     ("tutorial-busy-mesh.html", "When does a mesh get too busy?"),
     ("tutorial-crash.html", "When your build crashes"),
+    ("tutorial-linux-board.html", "Run a Raspberry Pi build"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),

@@ -720,6 +720,7 @@ directly; Windows and macOS run it in a small Linux virtual machine (see
 1. In Settings › Firmware, import the program as a build for this computer
    (no board).
 2. Click it in the library to open its details, and tick **Linux program**.
+   On Windows and macOS a program built for Linux arrives with it ticked.
    The fields fill in from the first preset; **Start from** offers the others.
 3. Check **Arguments**, the program's command line. Names in braces are filled
    in for each node: `{data}` is the node's own directory, `{freq_mhz}`,
@@ -799,9 +800,6 @@ Untick it to go back to the build's. The verb is `node.linux`, which also
 answers which of the two the node starts with. It refuses *… is not a Linux
 program: tick Linux program in that build's details first* for a node whose
 build is an ordinary one.
-
-MeshCore's Linux port reads a typed line's carriage return and line feed as two
-lines, so its console answers each command and then *Unknown command* once.
 
 ## Changing a node's build
 
