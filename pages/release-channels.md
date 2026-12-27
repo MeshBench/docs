@@ -11,12 +11,10 @@ thing before you have found the setting.
 | where it is published | the release page, the apt repository, the Homebrew tap | the release page only, marked pre-release |
 | who is offered it | every stable build | builds on the development channel |
 
-The version in the status bar says which you are running. A development build
-reads `v0.0.11-dev.1 · development build`; a stable one reads its tag alone.
-That word is there because a screenshot of a development build looks exactly
-like a release, and a screenshot is what reaches an issue.
+**Help**, **Updates…** says which version is running and which channel it
+follows. The version is what an issue needs first.
 
-![The right end of the status bar on a development build](images/development-build-status.png)
+![The update controls on an alpha](images/updates-alpha.png)
 
 ## The MeshBench 3 alphas
 
@@ -31,9 +29,6 @@ followed by `3.0.0`.
   MeshBench 3 when `3.0.0` is released.
 - To go back, remove MeshBench 3 and install MeshBench 2 again. A network saved
   by MeshBench 3 may be refused by MeshBench 2, so keep a copy.
-
-The version is under **Help**, **Updates…**: *This is MeshBench
-3.0.0-alpha.1.*
 
 ## Choosing a channel
 
