@@ -658,8 +658,10 @@ switch restarts a running board.
 ### Faults
 
 **Connect**, **Fault injection** puts traffic into a companion's stream that
-the application did not ask for: bytes of your choosing, or rubbish. Each
-reports what the firmware did in that node's console.
+the application did not ask for: bytes of your choosing, or rubbish. The bytes
+are a command and what follows it; the framing round them is added. The
+firmware's answer appears under them.
+[Break it, then go back](tutorial-break.html) goes through it.
 
 ![Connect, Fault injection](images/v3-faults.png)
 

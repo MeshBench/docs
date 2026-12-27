@@ -100,6 +100,7 @@ NAV = [
     ("tutorial-timeline.html", "Timeline and Scoreboard"),
     ("tutorial-wireshark.html", "Capture to Wireshark"),
     ("tutorial-replay.html", "Replay real traffic"),
+    ("tutorial-break.html", "Break it, then go back"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),

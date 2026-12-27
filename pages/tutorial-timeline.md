@@ -39,7 +39,8 @@ Choose **10 min**, **1 hour** or **Whole run** at the top of the Timeline.
 
 Drag the blue marker ahead to run to that time. Drag it back to open the last
 packet sent by then. A run only goes forward, so this does not rewind it. **Run**,
-**Checkpoints** keeps a moment to go back to.
+**Checkpoints** keeps a moment to go back to:
+[Break it, then go back](tutorial-break.html) shows how.
 
 ## 5. Open the Scoreboard
 

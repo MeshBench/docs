@@ -188,9 +188,11 @@ firmware or its chip does not read that kind.
 
 :::ways
 ::gui
-**Connect**, **Fault injection**, **A radio receives a bad packet**. Pick the
+**Connect**, **Fault injection**, **Bad packet to a radio**. Pick the
 node, pick a packet from the run or **Paste bytes instead**, choose **Fine**,
 **Bad checksum**, **Bad header** or **No checksum**, and press **Deliver**.
+**Ask its counts** then asks a repeater for `stats-packets`, where
+`recv_errors` counts what it could not read.
 The two timing kinds are for scripts.
 
 ![Connect, Fault injection: a packet handed to one node's radio with a bad checksum](images/v3-faults.png)
