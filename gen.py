@@ -87,6 +87,7 @@ NAV = [
     ("tutorial-recorder.html", "See what your repeater is doing"),
     ("tutorial-debugging.html", "Stop firmware on a breakpoint"),
     ("tutorial-auto-reload.html", "Auto-reload when you build"),
+    ("tutorial-custom-firmware.html", "Run somebody else's firmware"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
