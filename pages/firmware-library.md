@@ -149,7 +149,8 @@ first, from its bytes rather than its name, and shown as a row.
    image and its chip; an Intel HEX or ELF image; an update package; or a
    program for a computer. A file that will not run says why, in red.
 3. Check the **Board** and **Application**. Both are read from the file's name
-   where it follows MeshCore's naming, otherwise the board is the one most of
+   where it follows MeshCore's naming, or from the folder PlatformIO built it
+   in, such as `Heltec_v3_repeater`; otherwise the board is the one most of
    the bench's nodes of that chip are, and the application the one they all
    run. Change either, and the row is judged again.
 4. **Nodes it fits** lists the bench's nodes on that board running that
@@ -161,6 +162,12 @@ first, from its bytes rather than its name, and shown as a row.
 
 Intel HEX and ARM ELF images are stored as the UF2 an nRF52 board starts from,
 so they boot exactly as a published build does.
+
+An ESP32 board starts from its bootloader, so the application alone is not
+enough. PlatformIO leaves the other two parts, `bootloader.bin` and
+`partitions.bin`, beside `firmware.bin`, and MeshBench joins the three as an
+upload to the board would. Choose `firmware.bin` as `pio run` made it: there is
+no merge step.
 
 :::ways
 ::gui
@@ -182,8 +189,9 @@ wb.firmware.import_many([{"path": r["path"]} for r in rows if r["runs"]], pin=Tr
 - `an update package, which a running board takes over Bluetooth (Update over
   Bluetooth) rather than a build to start from` for a DFU `.zip`.
 - `the application on its own, with no partition table: the release publishes
-  the whole flash beside it, named -merged.bin or .factory.bin` for an ESP32
-  application `.bin`.
+  the whole flash beside it, named -merged.bin or .factory.bin, and a build of
+  your own runs with its bootloader.bin and partitions.bin beside it` for an
+  ESP32 application `.bin` on its own.
 - `built for nRF52840, and this is an ESP32-S3 board`, and the same for any
   other mismatch of chip and board.
 - `starts at 0x..., which is neither the start of flash nor above a SoftDevice
