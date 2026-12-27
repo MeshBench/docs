@@ -1710,7 +1710,7 @@ Entries   []JournalEntry `json:"entries"`
 
 ### JournalEntry
 
-JournalEntry is one command the workbench was driven with: its sequence, the wall-clock time it ran, the verb, and a compact rendering of its argument.
+JournalEntry is one command the workbench was driven with: its sequence, the wall-clock time it ran, the verb, and a compact rendering of its argument. NowMs is the run's own clock when it was given, and Playing whether that clock was moving.
 
 ```go
 Seq   uint64 `json:"seq"`
@@ -1719,6 +1719,8 @@ Verb  string `json:"verb"`
 Nodes int    `json:"nodes"`
 Err   string `json:"err,omitempty"`
 Arg   string `json:"arg,omitempty"`
+NowMs   uint32 `json:"now_ms"`
+Playing bool   `json:"playing,omitempty"`
 ```
 
 ### Match

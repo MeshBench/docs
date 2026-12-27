@@ -101,6 +101,8 @@ NAV = [
     ("tutorial-wireshark.html", "Capture to Wireshark"),
     ("tutorial-replay.html", "Replay real traffic"),
     ("tutorial-break.html", "Break it, then go back"),
+    ("tutorial-script.html", "Drive it from a script"),
+    ("tutorial-clicks.html", "Turn clicks into a script"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
