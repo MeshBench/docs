@@ -99,6 +99,7 @@ NAV = [
     ("tutorial-read-packet.html", "Read a packet"),
     ("tutorial-timeline.html", "Timeline and Scoreboard"),
     ("tutorial-wireshark.html", "Capture to Wireshark"),
+    ("tutorial-replay.html", "Replay real traffic"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
