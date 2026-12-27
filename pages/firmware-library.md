@@ -96,6 +96,21 @@ build, and the panel says when no node of that role is on the network.
 **Details** on a downloaded build shows its file, removes it from this
 computer, and holds what MeshBench has been told about it.
 
+### Finding a build for one node
+
+**More firmware**, beside a Breadboard part's **Build** and in a node's
+**Change build**, opens this page on what that node can run: its board and its
+role, from every publisher.
+
+1. Press **More firmware**.
+2. Press **Use on** the node beside a build. One that is not on this computer
+   is downloaded first, and the page closes with the node on it.
+3. Where the build is not listed, press **Check for new releases**, or add
+   whoever publishes it under **Sources**. **Back to** the node leaves it as it
+   was.
+
+![The Firmware page opened from a repeater on a SenseCAP Solar, with a Use on Repeater button beside each build](images/v3-more-firmware.png)
+
 ### What a node remembers
 
 Nodes keep their identity and preferences between runs, as hardware does, and
@@ -108,12 +123,29 @@ the run's seed, so a wipe costs nothing but the next boot.
 ## Sources
 
 **Sources** lists where builds come from, with how many each has and how many
-run here. MeshCore's own releases, the builds for this computer, and four
-projects come with MeshBench: jhuebert, EasySkyMesh, wadamesh and ZephCore,
-which is MeshCore on Zephyr instead of Arduino. **Add a source…** takes a
+run here. MeshCore's own releases, the builds for this computer, and five
+projects come with MeshBench: jhuebert, EasySkyMesh, wadamesh, ZephCore,
+which is MeshCore on Zephyr instead of Arduino, and mesh-rs, which is MeshCore
+written in Rust. **Add a source…** takes a
 GitHub owner and name, or a folder; [where firmware comes
 from](meshbench-3.html#where-firmware-comes-from) has the steps and what it
 refuses.
+
+### mesh-rs
+
+mesh-rs has no GitHub releases, so **Check** reads the downloads page on its
+own site.
+
+- **Its nRF52 builds need its own bootloader**, with SoftDevice s140 7.3.0, in
+  place of the one the board's maker put there. Downloading one of these builds
+  fetches that bootloader too, and a node running the build starts behind it.
+  The node's **Device** controls name it, with *Comes with its build* beside
+  **Came from** (`node.bootloader`). A build that runs behind the maker's
+  bootloader gets the maker's.
+- **Its ESP32 repeaters and room servers** carry their bootloader in the image.
+- **Its ESP32 companions**, the T-Deck's among them, say *Real hardware only*:
+  *it starts the ESP32's own Bluetooth in a way MeshBench does not emulate yet,
+  and waits for it for ever*.
 
 ## Getting a build in from outside
 

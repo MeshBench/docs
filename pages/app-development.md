@@ -323,7 +323,9 @@ Both of the protocols nRF52 bootloaders speak are spoken:
    another's SoftDevice. A build linked at `0x26000` needs s140 6.1.1 and one
    at `0x27000` s140 7.x. A build for another SoftDevice than the bootloader's
    boots on its own, as on a board whose firmware installed its own
-   bootloader, and takes no update over Bluetooth.
+   bootloader, and takes no update over Bluetooth. A build that brings its
+   bootloader, as [mesh-rs's](firmware-library.html#mesh-rs) do, boots behind
+   that one.
 3. Download the update package for the build you want: the `.zip` MeshCore
    publishes beside each nRF52 release, such as
    `RAK_4631_repeater-v1.18.0-81dbae5.zip`, or a package for the protocol the

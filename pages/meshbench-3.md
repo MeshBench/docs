@@ -665,11 +665,11 @@ board's peripherals) are not in* the folder it looked in. `MESHBENCH_RENODE_SUPP
 ![Settings, Firmware, Sources: each source, how many builds it has and how many run here](images/v3-sources.png)
 
 Settings › Firmware › **Sources** lists where builds come from: MeshCore's own
-releases, the builds for this computer, four projects (jhuebert, EasySkyMesh,
-wadamesh and ZephCore) and any you add.
+releases, the builds for this computer, five projects (jhuebert, EasySkyMesh,
+wadamesh, ZephCore and mesh-rs) and any you add.
 
 1. Press **Check for new releases**, or **Check** beside one source. MeshBench
-   asks GitHub what each one has published; it asks at no other time. A folder
+   asks GitHub, or for mesh-rs its own site, what each one has published; it asks at no other time. A folder
    needs no check, because it is read each time it is shown.
 2. Press **See builds** beside a source for its builds alone, or **Builds** for
    every source's together, then choose a device down the side.
