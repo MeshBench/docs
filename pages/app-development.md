@@ -331,7 +331,8 @@ Both of the protocols nRF52 bootloaders speak are spoken:
    updates**. A package that replaces the bootloader or SoftDevice is taken
    too: the bootloader copies it into place after a reset, which takes the
    emulated board a few minutes, and a package carrying an application as
-   well sends it once the copy is done.
+   well sends it once the copy is done. One that carries none leaves the
+   board with no firmware, and the card says to choose a build or send one.
 4. On the node's **Connect** controls, press **Update over Bluetooth…** and choose
    the package. The card shows how much of the image the bootloader has
    confirmed, then **Updated over Bluetooth**.

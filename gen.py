@@ -94,6 +94,8 @@ NAV = [
     ("tutorial-linux-board.html", "Run a Raspberry Pi build"),
     ("tutorial-wifi-update.html", "Update a repeater over Wi-Fi"),
     ("tutorial-connect-app.html", "Connect an app over Wi-Fi or serial"),
+    ("tutorial-bluetooth-update.html", "Update a board over Bluetooth"),
+    ("tutorial-bootloader.html", "Change a board's bootloader"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
