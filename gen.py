@@ -83,6 +83,7 @@ NAV = [
     ("tutorial-weak-points.html", "The repeater everything depends on"),
     ("tutorial-regions.html", "Regions and flood scope"),
     ("tutorial-solar.html", "Will my solar repeater last the winter?"),
+    ("tutorial-power.html", "Which build is easier on the battery?"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
