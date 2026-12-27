@@ -104,7 +104,7 @@ meshbench test -fixture fixtures/fixture-fife-strict.json -junit out.xml
 
 Real firmware on every node, the fixture's assertions checked, JUnit written,
 and a non-zero exit if anything failed. The assertion shipped with each fixture
-is deliberately one: "at least ten unique deliveries", which fails the moment a
+is deliberately one: "at least 10 nodes hear something", which fails the moment a
 mesh stops relaying.
 
 There is no duty-cycle assertion, on purpose. The runner adverts every node

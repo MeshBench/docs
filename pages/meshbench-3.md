@@ -134,7 +134,9 @@ village with none, gives the 12 km square round it.
 ## Saving, undoing and getting work back
 
 **Save** is in the File menu, and a dot on the tab marks a network
-with unsaved changes. A save that fails says why and offers **Save it somewhere
+with unsaved changes. **Save a copy…** (`project.copy`) writes the network to a
+file anywhere on the computer, to send to somebody or keep with your code, and
+leaves the open one as it was. A save that fails says why and offers **Save it somewhere
 else**.
 
 A saved network holds the whole study: the nodes and their settings, the study
