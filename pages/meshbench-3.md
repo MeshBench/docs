@@ -131,6 +131,43 @@ run. The first of its kind gets the newest build on this computer.
 hill or a region. A place with an outline becomes the study area; a hill, or a
 village with none, gives the 12 km square round it.
 
+## Selecting several nodes
+
+![Three nodes selected, with the ground between the second and the third drawn in the panel and marked on the map](images/v3-selected.png)
+
+Click a node, then **Ctrl-click** others to add them, on the map, in **Select and
+arrange**, in the timeline or in the list of nodes. Ctrl-clicking one that is
+selected takes it out. Cmd does the same on a Mac, and Shift on every system.
+Dragging with Shift held selects every node inside the box.
+
+The panel on the right lists the nodes in the order they were picked. **↑** moves
+one up the list and **×** takes it out. **Keep**, **Duplicate** and **Remove** act
+on all of them.
+
+### Line of sight
+
+**Line of sight**, between each node in the list and the next, draws the ground
+between the two. With three or more, the list is a chain and each hop has its
+own. **Any two**, at the foot, has the same for two that are not next to each
+other.
+
+| What it says | What it means |
+|---|---|
+| "They can see each other" | the ground stays clear of the line, and where it comes closest |
+| "They can see each other, but only just" | the line is clear, with less than 60% of the space the signal needs around it |
+| "The ground is in the way" | how far the ground stands above the line, and where |
+
+The line is drawn on the map while it is open, with a dot where the ground is
+worst. Pointing at a place on the drawing marks the same place on the map.
+**What would change it** says whether height or power would help. Where no hills
+are downloaded the drawing is of flat ground and says so, with **Get the hills**
+beside it.
+
+**Routes**, beside it, lists the paths a message could take between the same two,
+best first. Pointing at one draws it on the map.
+
+The verbs are `link.pair`, `link.result` and `plan.routes`.
+
 ## Saving, undoing and getting work back
 
 **Save** is in the File menu, and a dot on the tab marks a network
@@ -1081,8 +1118,8 @@ Explain, Routes lists the paths a message could take between two nodes, picked
 from two lists, best first, with the hops each passes through and its longest
 hop. **Draw** shows them on the map without changing what is
 selected, so the panel stays open; hovering a route on the map draws it alone.
-Selecting two nodes on the map, Shift-clicking the second, shows the same
-routes there. A pair with no path says
+With nodes selected on the map, **Routes** between two of them in the panel
+lists the same. A pair with no path says
 where the way between them breaks: the nearest two nodes either side of the
 gap, and how far apart they are. It then looks for places new masts would join
 them, and says if there are none.
