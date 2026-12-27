@@ -78,6 +78,9 @@ board restarts as it left the factory, and keeps what its firmware stored.
 | the board does not start after step 5 | it has no firmware. Do step 6 |
 | the new bootloader is not used after step 6 | the build is made for another SoftDevice. **Beneath the application** says so |
 
+[Custom bootloaders](custom-bootloaders.html) has the quicker ways: choosing one
+for a build, and flashing one over USB.
+
 From a script, `node.bootloader` answers what the board holds,
 `node.bootloader_restore` puts the maker's back, and `bluetooth.state` answers
 `needs_firmware` after step 4. More is under

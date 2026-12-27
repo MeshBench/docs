@@ -118,6 +118,7 @@ NAV = [
     ("importing.html", "Importing a network"),
     ("debugging.html", "Debugging packet delivery"),
     ("firmware-library.html", "Firmware library"),
+    ("custom-bootloaders.html", "Custom bootloaders"),
     ("release-channels.html", "Release channels"),
     ("firmware-development.html", "Firmware development"),
     ("board-view.html", "The board view"),
