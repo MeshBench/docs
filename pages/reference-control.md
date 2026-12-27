@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 361 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 362 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -76,7 +76,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Nodes** - [`edit.redo`](#edit-redo) · [`edit.undo`](#edit-undo) · [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_save`](#node-output-save) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.start_done`](#node-start-done) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.duplicate`](#nodes-duplicate) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.scores`](#nodes-scores) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
 
-**Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`connect.list`](#connect-list) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
+**Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.pin`](#bluetooth-pin) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`connect.list`](#connect-list) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
 **Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.clock`](#sim-clock) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
 
@@ -1649,9 +1649,10 @@ Connect the workbench to a running board's Bluetooth the way a phone would, pair
 | parameter | type | | what |
 |---|---|---|---|
 | `node` | string | required, primary | the board to connect to; refused when absent, when the node is not running, when it is already connected or connecting, or when its build has no Bluetooth, or (on an ESP32 board) its build's Bluetooth controller is not one the workbench can find |
-| `pin` | string | optional | the six-digit PIN to pair with: the one on the board's screen, which MeshCore draws at random each boot when a display is fitted, or the build's own where it has none. Absent connects without pairing, which a MeshCore companion answers by refusing its serial service; a PIN that is not six digits is refused |
+| `pin` | string | optional | the six-digit PIN to pair with: the one on the board's screen, which MeshCore draws at random each boot when a display is fitted, or the build's own where it has none. Absent, with `ask` off, connects without pairing, which a MeshCore companion answers by refusing its serial service; a PIN that is not six digits is refused |
+| `ask` | bool | optional | where no pin is given, pair all the same and wait for `bluetooth.pin` once the board shows its PIN, as a phone does. For a firmware that draws a new PIN for every pairing, which nobody can know before it starts |
 
-**Answers** `node`, `state`, `why`, `address`, `paired`. It answers as soon as the connection is started, with `state` connecting: waiting for an advert, pairing and opening the serial service take seconds of the board's time, and `bluetooth.state` follows them. Once `state` is open, the board's companion is the node's companion, so `bench.serve` over TCP, a serial port or USB, and the companion tab, all reach it over Bluetooth. A wrong PIN ends in `state` failed with the board's own reason.
+**Answers** `node`, `state`, `why`, `address`, `paired`. It answers as soon as the connection is started, with `state` connecting: waiting for an advert, pairing and opening the serial service take seconds of the board's time, and `bluetooth.state` follows them. Once `state` is open, the board's companion is the node's companion, so `bench.serve` over TCP, a serial port or USB, and the companion tab, all reach it over Bluetooth. With `ask`, `state` is pin while the board shows its PIN and waits for `bluetooth.pin`; a board gives up after about thirty seconds of its own time, which ends it in failed. A wrong PIN ends in `state` failed with the board's own reason.
 
 **Example** - pair with a board's companion and open it
 
@@ -1661,7 +1662,7 @@ Connect the workbench to a running board's Bluetooth the way a phone would, pair
 
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
-**Client** `node.device.connect_bluetooth(pin=None)`
+**Client** `node.device.connect_bluetooth(pin=None)  /  .pair_bluetooth()`
 
 ### `bluetooth.disconnect`
 
@@ -1685,6 +1686,29 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 **Client** `node.device.disconnect_bluetooth()`
 
+### `bluetooth.pin`
+
+Type the PIN a board shows while it is pairing, for a connection started with ask.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the board that is waiting; refused when absent, when it has no Bluetooth connection, or when it is not waiting for a PIN |
+| `pin` | string | required | the six digits on the board's screen; anything else is refused |
+
+**Answers** `node`, `state`, `why`, `address`, `paired`. It answers as soon as the PIN is handed over, with `state` pairing or still pin for an instant; `bluetooth.state` follows it to open, or to failed for a wrong one.
+
+**Example** - finish pairing with a board that shows a new PIN each time
+
+```json
+{"id":1,"method":"bluetooth.pin","params":{"node":"Deck","pin":"482910"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.device.type_bluetooth_pin(pin)`
+
 ### `bluetooth.state`
 
 List the running boards with Bluetooth to connect to, and the workbench's link to each.
@@ -1695,7 +1719,7 @@ List the running boards with Bluetooth to connect to, and the workbench's link t
 |---|---|---|---|
 | `node` | string | optional, primary | only this board; absent lists every one |
 
-**Answers** `count`, `connections`, `paused`. Each board has `node`, `state` (none until the workbench connects, then connecting, pairing, open, failed or closed; updating then updated or failed for an update), `why` when it failed, the board's `address` once it advertised, whether it is `paired`, its `board`, whether it has a `companion` on Bluetooth to connect to, by its build's name or by the serial service it advertises, and `update`: ready where it booted through its bootloader and takes `bluetooth.update`, bootloader where Resources can fetch the bootloader it booted without, unknown where MeshBench has none for the board, and empty for a board that updates some other way. During an update `sent` and `total` say how far it has got, in bytes. Every running nRF52 board is listed, and an ESP32 board whose build has Bluetooth. A board that stops, or restarts, ends its connection as failed with the link lost. `paused` is whether the run is paused: every board stands still in one, so a connection waits until it plays. Nothing is refused: no such board answers a count of zero. While an update is going, `left_s` is how many seconds the rest should take at the pace so far, absent until enough has been sent to judge by. After one, `needs_firmware` is true where the package replaced the bootloader or SoftDevice and carried no application, which leaves the board with nothing to run until a build is chosen or sent.
+**Answers** `count`, `connections`, `paused`. Each board has `node`, `state` (none until the workbench connects, then connecting, pairing, pin while the board shows a PIN and waits for `bluetooth.pin`, open, failed or closed; unknown for a build whose Bluetooth controller MeshBench does not know, with `why`; updating then updated or failed for an update), `why` when it failed, the board's `address` once it advertised, whether it is `paired`, its `board`, whether it has a `companion` on Bluetooth to connect to, by its build's name or by the serial service it advertises, and `update`: ready where it booted through its bootloader and takes `bluetooth.update`, bootloader where Resources can fetch the bootloader it booted without, unknown where MeshBench has none for the board, and empty for a board that updates some other way. During an update `sent` and `total` say how far it has got, in bytes. Every running nRF52 board is listed, and an ESP32 board whose build has Bluetooth. A board that stops, or restarts, ends its connection as failed with the link lost. `paused` is whether the run is paused: every board stands still in one, so a connection waits until it plays. Nothing is refused: no such board answers a count of zero. While an update is going, `left_s` is how many seconds the rest should take at the pace so far, absent until enough has been sent to judge by. After one, `needs_firmware` is true where the package replaced the bootloader or SoftDevice and carried no application, which leaves the board with nothing to run until a build is chosen or sent.
 
 **Example** - see which boards can be connected over Bluetooth, and how each is
 

@@ -143,9 +143,10 @@ own site.
   **Came from** (`node.bootloader`). A build that runs behind the maker's
   bootloader gets the maker's.
 - **Its ESP32 repeaters and room servers** carry their bootloader in the image.
-- **Its ESP32 companions**, the T-Deck's among them, say *Real hardware only*:
-  *it starts the ESP32's own Bluetooth in a way MeshBench does not emulate yet,
-  and waits for it for ever*.
+- **Its ESP32 companions**, for the T-Deck and the XIAO ESP32-S3, run as they
+  are. They draw a new Bluetooth PIN for each pairing: press **Connect** on the
+  node's Bluetooth card first, then [type the PIN the board
+  shows](app-development.html#a-board-x27-s-own-bluetooth).
 
 ## Getting a build in from outside
 

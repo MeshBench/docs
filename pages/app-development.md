@@ -198,10 +198,12 @@ Zephyr rather than Arduino, are published as one `companion_radio`.
    `companion_radio_ble`, and press Play.
 2. Open **Connect > Network**, or the node's **Connect** controls. Each running
    board with Bluetooth has a card.
-3. Type the six-digit PIN the board shows on its screen and press **Connect**.
-   The screen goes dark after a while; the board's button wakes it. The card
-   says **Connecting…**, then **Pairing…**, then **Connected over Bluetooth**.
-4. Connect an app to the node from its **Connect** controls, over Wi-Fi (TCP), USB
+3. Press **Connect**. The card says **Connecting…**, then **Type the PIN it
+   shows**.
+4. Type the six-digit PIN on the board's screen and press **Pair**. The screen
+   goes dark after a while; the board's button wakes it, and the PIN is there. The card says
+   **Pairing…**, then **Connected over Bluetooth**.
+5. Connect an app to the node from its **Connect** controls, over Wi-Fi (TCP), USB
    or a serial port. Its frames now travel over the Bluetooth link, so the app
    talks to the board's Bluetooth companion as a phone app does.
 
@@ -219,25 +221,38 @@ The card says the run is paused, with **Play** beside it.
 MeshCore's builds use. A board that accepts only LE Secure Connections refuses
 or hangs up; the workbench then connects again and pairs that way, with the same
 PIN. The card stays on **Pairing…** throughout. ZephCore's companions are of the
-second kind. With no PIN given, the workbench connects without pairing, and a
-board that requires a pairing refuses its serial service.
+second kind.
+
+**Which PIN.** MeshCore draws one PIN each time the board starts and keeps it on
+the screen, so it can be typed before pressing **Connect** as well as after.
+Other firmware, mesh-rs among it, draws a new PIN for every pairing and shows it
+only while it waits, about half a minute. **Connect** with the PIN field empty
+works for both.
+
+![A T-Deck running mesh-rs, showing its PIN, and the card waiting for it](images/bluetooth-pin-shown.png)
 
 **A build with Bluetooth and no MeshCore companion** has a card with no PIN
 field, which says there is nothing to connect to. The workbench knows a
 companion by the serial service the board advertises. A Meshtastic build is one
 of these: its Bluetooth runs, and carries a protocol of its own.
 
+**A build whose Bluetooth MeshBench does not know** has a card that says
+**Bluetooth out of reach**. Use the board's USB connection. If the board stops
+soon after starting, this can be why: try a build without Bluetooth.
+
 An ESP32 board has a Wi-Fi card under its Bluetooth one. The two are separate
 radios, and a board can use both at once.
 
 :::ways
 ::gui
-**Connect > Network**: type the PIN, press **Connect**.
+**Connect > Network**: press **Connect**, type the PIN, press **Pair**.
 ::socket
 ```json
 {"id":1,"method":"bluetooth.connect","params":{"node":"BLE Test","pin":"123456"}}
 {"id":2,"method":"bluetooth.state","params":{}}
-{"id":3,"method":"bluetooth.disconnect","params":{"node":"BLE Test"}}
+{"id":3,"method":"bluetooth.connect","params":{"node":"Deck","ask":true}}
+{"id":4,"method":"bluetooth.pin","params":{"node":"Deck","pin":"482910"}}
+{"id":5,"method":"bluetooth.disconnect","params":{"node":"BLE Test"}}
 ```
 ::python
 ```python
@@ -251,7 +266,11 @@ _, err := wb.Call(ctx, "bluetooth.connect", map[string]any{"node": "BLE Test", "
 
 `bluetooth.state` lists every running board with Bluetooth, and for each its
 `state`: `none` until the workbench connects, then `connecting`, `pairing`,
-`open`, `failed` or `closed`, with the reason in `why` when it failed.
+`pin` while the board shows its PIN and waits for it, `open`, `failed` or
+`closed`, with the reason in `why` when it failed. `unknown` is a build whose
+Bluetooth MeshBench does not know. `bluetooth.connect` with a `pin` pairs with
+it; with `ask`, it waits for `bluetooth.pin`; with neither, it connects without
+pairing, and a board that requires a pairing refuses its serial service.
 
 **What it refuses, and why:**
 
@@ -263,13 +282,17 @@ _, err := wb.Call(ctx, "bluetooth.connect", map[string]any{"node": "BLE Test", "
   instead, and finds where the build calls it by signature. The signatures cover
   arduino-esp32 2.0.17, which MeshCore's ESP32 builds use, arduino-esp32 3.3 on
   ESP-IDF 5.5.5, which Meshtastic 2.8's use, and the Zephyr that ZephCore
-  1.19.1 is built on, on both the ESP32-S3 and the ESP32.
+  1.19.1 is built on, on both the ESP32-S3 and the ESP32, and the esp-radio that
+  mesh-rs 0.9.5 is built on, on the ESP32-S3.
 - `has no Bluetooth to connect to: it runs a build without it` for a node whose
-  build has none, or an ESP32 build of any other name whose controller is not
-  recognised.
+  build has none.
 - `is already connected, or connecting; bluetooth.disconnect it first` for a
   second connection to the same board.
 - `the PIN is six digits` for anything else in the PIN field.
+- `the board stopped waiting for its PIN - connect again` when the PIN was not
+  typed in time.
+- `is not waiting for a PIN; bluetooth.connect it with ask first` for a
+  `bluetooth.pin` at any other moment.
 - `wrong PIN - it does not match the one on the board's screen` when the board
   rejects the PIN during pairing. The card shows the reason and offers the PIN
   field again.
