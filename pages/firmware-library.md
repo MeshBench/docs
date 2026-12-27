@@ -143,10 +143,12 @@ own site.
   **Came from** (`node.bootloader`). A build that runs behind the maker's
   bootloader gets the maker's.
 - **Its ESP32 repeaters and room servers** carry their bootloader in the image.
-- **Its ESP32 companions**, for the T-Deck and the XIAO ESP32-S3, run as they
-  are. They draw a new Bluetooth PIN for each pairing: press **Connect** on the
-  node's Bluetooth card first, then [type the PIN the board
-  shows](app-development.html#a-board-x27-s-own-bluetooth).
+- **Its T-Deck companion** runs as it is. It draws a new Bluetooth PIN for each
+  pairing: press **Connect** on the node's Bluetooth card first, then [type the
+  PIN the board shows](app-development.html#a-board-x27-s-own-bluetooth).
+- **Its XIAO ESP32-S3 companion** starts and advertises over Bluetooth, and
+  nothing can connect to it here: it asks for a PIN and has no screen to show
+  one on. Its USB port carries its log and refuses companion commands.
 
 ## Getting a build in from outside
 
@@ -263,6 +265,55 @@ change**, **Reload now**.
 ```
 :::
 
+## A build that needs its own bootloader
+
+An nRF52 firmware may be made to run behind a bootloader other than the one the
+board's maker ships. The bootloader is part of what the build needs, so it is
+kept with the build, and every node given the build starts behind it.
+
+1. In **Settings > Firmware**, press **Details** on the build.
+2. Under **Needs**, press **Choose bootloader…** and pick the file: the `.zip`
+   update package or the `.hex` your bootloader's build makes, with the
+   SoftDevice in it.
+
+![A build's details: under Needs, its own bootloader, with Use the maker's and Choose bootloader beside it](images/build-needs-bootloader.png)
+
+**Use the maker's** takes it away again. A running node has the same button in
+its **Device** controls, under **Beneath the application**: it restarts the node
+behind the bootloader, and keeps what the firmware stored.
+
+:::ways
+::gui
+The build's details in **Settings > Firmware**, or the node's **Device**
+controls.
+::socket
+```json
+{"id":1,"method":"firmware.update","params":{"version":"my-fix","board":"RAK_4631","bootloader":"/home/me/boot.zip"}}
+{"id":2,"method":"node.bootloader_use","params":{"node":"Hill","path":"/home/me/boot.zip"}}
+```
+:::
+
+There are two other ways a build comes to have one. A mesh-rs build is
+downloaded with the bootloader it needs. A build
+[flashed over USB](#flashing-a-bootloader-over-usb) and kept brings the
+bootloader that was flashed before it.
+
+With **Auto-reload on change** on, the bootloader's file is watched beside the
+build's. When either is built again, the nodes running the build restart with
+both.
+
+An ESP32's bootloader is part of its image, so there is nothing to choose: a
+merged image carries it, and an application-only `.bin` takes the one PlatformIO
+leaves beside it.
+
+| message | why |
+|---|---|
+| *file* is not a bootloader file: choose the .zip update package or the .hex its maker publishes | another kind of file was chosen |
+| *file* holds no nRF52 bootloader | a `.hex` with nothing where a bootloader goes |
+| *file* holds a bootloader without its SoftDevice: choose the file that has both, often named with s140 in it | the two are installed together |
+| the package does not carry a SoftDevice and a bootloader | a `.zip` of a bootloader alone, or of an application |
+| this bootloader comes with SoftDevice *version*, and the build is made for another, so the board would not start | an application is linked to start where one SoftDevice ends |
+
 ## Checking a board
 
 **Board checks** is what each board was last seen to do under one build, booted
@@ -351,6 +402,28 @@ the port next reads it as the reply to its own first packet and fails with
 A RAK4631 application of about 450 kB takes about 30 seconds to write. The board
 keeps its flash across resets, as a real board does: after a reset (`board.reset`) it
 starts the application the bootloader last committed, with the same identity.
+
+### Flashing a bootloader over USB
+
+A blank nRF52 board takes a bootloader over its USB port as it takes an
+application, from the same tool:
+
+```
+adafruit-nrfutil dfu serial --package my_bootloader.zip -p /dev/ttyACM0 -b 115200
+adafruit-nrfutil dfu serial --package my_firmware.zip -p /dev/ttyACM0 -b 115200
+```
+
+The board's own bootloader installs the new one and restarts into it, and the
+second command then goes to the new one. **Device > Beneath the application**
+says which the board holds. **Keep it in the library** stores the application with that
+bootloader, so any node given the build starts behind the same one.
+
+The maker's bootloader checks what it is sent. A package made without
+`--dev-type 0x0052 --dev-revision 52840` is discarded, and `adafruit-nrfutil`
+still ends with *Device programmed*: the board holds the bootloader it had.
+
+An ESP32 board takes its bootloader with everything else a flasher writes from
+0x0.
 
 ### Plugging in, by operating system
 

@@ -501,6 +501,13 @@ Restart this node with the maker's bootloader and SoftDevice back,
 as reflashing the factory image does. What the firmware stored is
 kept.
 
+### `Node.use_bootloader(path: str = '') -> None`
+
+Restart this node with its build behind the bootloader in the file
+at path, a .zip update package or a .hex with the SoftDevice in it,
+for a firmware that does not run behind the maker's. An empty path
+takes a chosen one away. The choice belongs to the build.
+
 ### `Node.linux(launch=None) -> dict`
 
 Read, or with `launch` set, this node's own command line and
@@ -1165,10 +1172,20 @@ PIN on its screen when one is given. Answers once the connection is
 started; bluetooth_state follows it to "open", after which the
 board's companion is reachable wherever the bench serves it.
 
+### `Device.pair_bluetooth() -> dict`
+
+Connect as connect_bluetooth does, for a board that draws a new PIN
+for each pairing: bluetooth_state's "state" becomes "pin" once the
+board shows it, and type_bluetooth_pin hands it over.
+
+### `Device.type_bluetooth_pin(pin: str) -> None`
+
+Give a board that is waiting the PIN it shows.
+
 ### `Device.bluetooth_state() -> dict`
 
 What the board's Bluetooth connection is doing: its "state" is
-connecting, pairing, open, failed or closed, with "why" if it
+connecting, pairing, pin, open, failed or closed, with "why" if it
 failed. Empty when it has none.
 
 ### `Device.disconnect_bluetooth() -> None`

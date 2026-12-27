@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 362 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 363 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -74,7 +74,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Project** - [`project.copy`](#project-copy) · [`project.list`](#project-list) · [`project.new`](#project-new) · [`project.open`](#project-open) · [`project.save`](#project-save)
 
-**Nodes** - [`edit.redo`](#edit-redo) · [`edit.undo`](#edit-undo) · [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_save`](#node-output-save) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.start_done`](#node-start-done) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.duplicate`](#nodes-duplicate) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.scores`](#nodes-scores) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
+**Nodes** - [`edit.redo`](#edit-redo) · [`edit.undo`](#edit-undo) · [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.bootloader_use`](#node-bootloader-use) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_save`](#node-output-save) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.start_done`](#node-start-done) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.duplicate`](#nodes-duplicate) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.scores`](#nodes-scores) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
 
 **Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.pin`](#bluetooth-pin) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`connect.list`](#connect-list) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
@@ -648,6 +648,29 @@ Put the maker's bootloader and SoftDevice back on the board.
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.restore_bootloader()`
+
+### `node.bootloader_use`
+
+Run the build a node is on behind a bootloader of your own, for a firmware that does not run behind the maker's.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the emulated nRF52 node |
+| `path` | string | optional | the bootloader: the .zip update package or the .hex its maker publishes, with the SoftDevice in it. Absent or empty takes a chosen one away. Refused where it holds no bootloader or no SoftDevice, and where its SoftDevice is not the one the build is made for |
+
+**Answers** `node`, `chosen`. Restarts the node around it, as programming a board with a debugger does: the board starts behind the new bootloader, and what the firmware stored is kept. The choice belongs to the build, so every node running it starts behind that bootloader from its next start. A refused file leaves the board running as it was. Refused where the node is not running or is not an emulated nRF52 board.
+
+**Example**
+
+```json
+{"id":1,"method":"node.bootloader_use","params":{"node":"West Lomond","path":"/home/me/fleet_bootloader_signed.zip"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.use_bootloader(path)`
 
 ### `node.card`
 
@@ -3312,6 +3335,7 @@ Rename a build, move it to another board or role, or change how it is run.
 | `linux` | object | optional | run this build for this machine as an unmodified program for a Linux board with an SX1262, under virtual-sx1262's preload library: {args, env, spidev, gpiochip, dio1, busy, nss, reset}. args is its command line, with {data}, {freq_mhz}, {sf}, {bw_khz}, {cr}, {spidev}, {gpiochip}, {dio1}, {busy}, {nss} and {reset} filled in per node; env is extra KEY=value lines. null or false makes it a MeshBench native build again; refused on a board image, and where the four lines are not distinct or a path is missing. Linux computers only for now |
 | `notes` | string | optional | what the next person should know about this build |
 | `symbols` | string | optional | the ELF the image was built from, whose defmt format strings let the node's console show its binary log as the lines its author wrote; empty clears it. Refused for a file that is not an ELF |
+| `bootloader` | string | optional | the bootloader an nRF52 build is installed behind on a real board, where that is not the board maker's: a .zip update package or a .hex, with the SoftDevice in it. Empty goes back to the maker's. Refused where the file holds no bootloader or no SoftDevice, where its SoftDevice is not the one the build is made for, and for an ESP32 build, whose bootloader is part of its image |
 
 **Answers** `role`, `version`, `board`, `path`, `renamed`, `repinned`, `settings`. The build's identity after the change comes back, with `renamed` saying whether the file actually moved and `repinned` how many nodes were pointed at the new name, which happens on their behalf so none is left naming a build nothing answers to. `settings` holds `card_required`, `dialect`, `notes` and `linux` as they now stand. Refused for a build not on this machine, and refused while a node is running it.
 
@@ -3338,7 +3362,7 @@ Take a build again whenever the file it was imported from changes, and restart t
 | `board` | string | optional | its board, where two builds share the label; empty for a build for this machine |
 | `on` | bool | optional | false stops watching; absent or true starts |
 
-**Answers** `version`, `board`, `source`, `watching`. The file is looked at every two seconds. A change is taken once the file has stayed the same for one look, so a build being written is not taken half way, and only when its contents differ, so a build that touched its output without changing it restarts nothing. A change made while the workbench was closed is taken when it next opens. Refused for a build not imported from a file on this computer, and for one whose file has gone.
+**Answers** `version`, `board`, `source`, `watching`. The file is looked at every two seconds, and so is the file its bootloader was chosen from, where it has one. A change is taken once the file has stayed the same for one look, so a build being written is not taken half way, and only when its contents differ, so a build that touched its output without changing it restarts nothing. A change made while the workbench was closed is taken when it next opens. Refused for a build not imported from a file on this computer, and for one whose file has gone.
 
 **Example** - keep the bench on the build PlatformIO is writing
 
@@ -4116,7 +4140,7 @@ Keep what was flashed onto the blank board in the firmware library.
 | `role` | string | optional, primary | what was flashed: simple_repeater, companion_radio_usb, companion_radio_ble or simple_room_server; read from the image when left out |
 | `version` | string | optional | the name the build is kept under; flashed- and the date when left out |
 
-**Answers** `kept`, `why`, `board`, `role`, `version`, `bytes`. When the board's flash holds an application image it goes into the library under the board, the role and the version, as a merged image from address 0; the board stays on the mesh running it. When only the application was written - a flasher's update, with no bootloader before it, which a blank board cannot start - or nothing yet, kept is false and why says so. Refused when no blank board has been powered up. On an nRF52 board it is the application the bootloader committed, read from the board's kept flash and stored as a UF2 at the address it was linked for, as MeshCore publishes nRF52 builds.
+**Answers** `kept`, `why`, `board`, `role`, `version`, `bytes`, `bootloader`. When the board's flash holds an application image it goes into the library under the board, the role and the version, as a merged image from address 0; the board stays on the mesh running it. When only the application was written - a flasher's update, with no bootloader before it, which a blank board cannot start - or nothing yet, kept is false and why says so. Refused when no blank board has been powered up. On an nRF52 board it is the application the bootloader committed, read from the board's kept flash and stored as a UF2 at the address it was linked for, as MeshCore publishes nRF52 builds. A bootloader flashed onto the board in place of its maker's is kept with the build, so every node given the build starts behind it: `bootloader` names it, and is empty where the board still holds its maker's.
 
 **Example** - keep the repeater the web flasher wrote
 

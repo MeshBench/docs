@@ -504,6 +504,10 @@ USB is a node served over USB: its bus id, whether a host has it attached, and t
 
 Unserve takes it back.
 
+### `(n Node) UseBootloader(ctx context.Context, path string) error`
+
+UseBootloader restarts the node with its build behind the bootloader in the file at path, a .zip update package or a .hex with the SoftDevice in it, for a firmware that does not run behind the maker's. An empty path takes a chosen one away. The choice belongs to the build.
+
 ### `(n Node) WaitRunning(ctx context.Context, timeout time.Duration) error`
 
 WaitRunning waits for its firmware to come up.
@@ -972,6 +976,10 @@ ConnectBluetooth connects to the board's Bluetooth as a phone would and pairs wi
 
 DisconnectBluetooth ends the board's Bluetooth connection.
 
+### `(b Device) PairBluetooth(ctx context.Context) (BluetoothConnection, error)`
+
+PairBluetooth connects as ConnectBluetooth does, for a board that draws a new PIN for each pairing: State becomes pin once the board shows it, and TypeBluetoothPIN hands it over.
+
 ### `(b Device) Press(ctx context.Context, pin int, down bool) error`
 
 Press holds a button pin down, or releases it. Held rather than clicked because the firmware cares: MeshCore wakes a sleeping display on a press and powers the board off on a long one, so a caller times the release itself.
@@ -1009,6 +1017,10 @@ Touch puts a finger on the panel at a point (down true) or lifts it off (down fa
 ### `(b Device) Type(ctx context.Context, text string) error`
 
 Type enters text at the board's own keyboard, one character at a time - which is what the keyboard sends, and what the firmware polls for.
+
+### `(b Device) TypeBluetoothPIN(ctx context.Context, pin string) error`
+
+TypeBluetoothPIN gives a board that is waiting the PIN it shows.
 
 ### `(b Device) UpdateOverBluetooth(ctx context.Context, path string) (BluetoothConnection, error)`
 
@@ -1309,7 +1321,7 @@ BluetoothConnection is the workbench's Bluetooth link to one board.
 
 ```go
 Node string `json:"node"`
-// State is connecting, pairing, open, failed or closed.
+// State is connecting, pairing, pin, open, failed or closed.
 State string `json:"state"`
 // Why is the reason it failed.
 Why     string `json:"why"`
