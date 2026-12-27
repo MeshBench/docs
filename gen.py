@@ -160,6 +160,12 @@ nav:not(:hover) { scrollbar-color: transparent transparent; }
 body { margin:0; background:var(--bg); color:var(--ink);
   font: 16px/1.65 var(--text); -webkit-font-smoothing:antialiased; }
 .wrap { display:flex; align-items:flex-start; max-width:1180px; margin:0 auto; }
+/* Which MeshBench this manual is for, and the way to the other one. */
+.edition { display:flex; gap:4px; margin:0 0 14px; padding:3px; border:1px solid #3A3554; border-radius:8px; }
+nav .edition a { flex:1; text-align:center; padding:6px 4px; margin:0; border-radius:6px; font-size:.82rem;
+  color:#C9C2E8; text-decoration:none; }
+nav .edition a[aria-current] { background:#5B3BD6; color:#fff; }
+.other { border:1px solid var(--line, #8884); border-radius:9px; padding:11px 15px; margin:0 0 26px; font-size:.95rem; }
 /* The navigation is a permanently dark rail in both themes: the identity
    is set in the white logo, and a rail that follows the page theme would
    wash it out for half the readers. Its colours are its own, not the
@@ -708,15 +714,17 @@ def page(name, body, title):
 <body><a class="skip" href="#content">Skip to content</a><div class="wrap">
 <nav aria-label="Site"><a class="brand" href="index.html" aria-label="MeshBench">%s</a>
 <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+<div class="edition"><a href="index.html" aria-current="true">Version 0.5</a><a href="3/">3 Alpha</a></div>
 <div class="search"><input id="q" type="search" placeholder="Search the docs"
  autocomplete="off" aria-label="Search the documentation"><kbd>/</kbd>
 <div class="hits" id="hits"></div></div>
 <div class="navlinks">%s</div></nav>
-<main id="content">%s
+<main id="content"><p class="other">This manual is for MeshBench 0.5. Using the alpha? Read the <a href="3/">MeshBench 3 manual</a>.</p>
+%s
 %s
 <footer>MeshBench documentation. Built from the running application, not from
 mock-ups. Screenshots are window-only captures; see CLAUDE.md for the rule that
-keeps them current. <a href="https://github.com/MeshBench/docs/blob/main/pages/%s">Edit this page</a>.</footer>
+keeps them current. <a href="https://github.com/MeshBench/docs/blob/0.x/pages/%s">Edit this page</a>.</footer>
 </main>%s</div><script>%s</script></body></html>
 """ % (html.escape(title), html.escape(desc), html.escape(title),
        html.escape(desc), CSS, logo(), navlinks, body, pagenav,
