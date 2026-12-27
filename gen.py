@@ -788,7 +788,7 @@ def page(name, body, title):
 <body><a class="skip" href="#content">Skip to content</a><div class="wrap">
 <nav aria-label="Site"><a class="brand" href="index.html" aria-label="MeshBench">%s</a>
 <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-<div class="edition"><a href="../">Version 0.5</a><a href="index.html" aria-current="true">3 Alpha</a></div>
+<div class="edition"><a href="../">MeshBench 2</a><a href="index.html" aria-current="true">3 Alpha</a></div>
 <div class="search"><input id="q" type="search" placeholder="Search the docs"
  autocomplete="off" aria-label="Search the documentation"><kbd>/</kbd>
 <div class="hits" id="hits"></div></div>

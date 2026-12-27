@@ -3,7 +3,7 @@
 #
 #   tools/site.sh OUT OLD
 #
-# OUT/     the MeshBench 0.5 manual, built in OLD (a checkout of the 0.x branch)
+# OUT/     the MeshBench 2 manual, built in OLD (a checkout of the 0.x branch)
 # OUT/3/   the MeshBench 3 manual, built here
 #
 # Pages only MeshBench 3 has were once served at the root, so each leaves a

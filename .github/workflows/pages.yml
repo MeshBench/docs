@@ -1,6 +1,6 @@
 name: pages
 
-# Builds both manuals and publishes them as one site: MeshBench 0.5 at the
+# Builds both manuals and publishes them as one site: MeshBench 2 at the
 # root, from the 0.x branch, and MeshBench 3 under 3/, from this one.
 #
 # A push to 0.x does not run this: run it by hand after changing that branch.

@@ -6,7 +6,7 @@ thing before you have found the setting.
 
 | | stable | development |
 |---|---|---|
-| the tag it comes from | `v0.0.11` | `v0.0.11-dev.3` |
+| the tag it comes from | `v0.5.0` | `v3.0.0-alpha.1`, or `v0.0.11-dev.3` |
 | what it is | a commit the release pass has been walked on | whatever `main` was when it was cut |
 | where it is published | the release page, the apt repository, the Homebrew tap | the release page only, marked pre-release |
 | who is offered it | every stable build | builds on the development channel |
@@ -18,7 +18,29 @@ like a release, and a screenshot is what reaches an issue.
 
 ![The right end of the status bar on a development build](images/development-build-status.png)
 
+## The MeshBench 3 alphas
+
+MeshBench 3 is on the development channel as `3.0.0-alpha.1` and the alphas
+that follow it. The number after `alpha` counts up, and the last alpha is
+followed by `3.0.0`.
+
+- It installs over MeshBench 2, whose releases are numbered 0.5 and below, and
+  uses the same settings, terrain and firmware.
+- An alpha is offered the next alpha, and then the stable release.
+- MeshBench 2 on the stable channel is not offered an alpha. It is offered
+  MeshBench 3 when `3.0.0` is released.
+- To go back, remove MeshBench 3 and install MeshBench 2 again. A network saved
+  by MeshBench 3 may be refused by MeshBench 2, so keep a copy.
+
+The version is under **Help**, **Updates…**: *This is MeshBench
+3.0.0-alpha.1.*
+
 ## Choosing a channel
+
+In the window, choose **Help**, **Updates…**. **Stable** and **Alphas**
+are the two channels, and the one in use is pressed. The rest of this section
+does the same from a script.
+
 
 The channel is a setting of this machine, remembered in the settings file.
 
@@ -103,12 +125,22 @@ pre-releases, which the package indexes hand out only when asked for. The
 Python client is spelled the way PyPI spells a pre-release, and pip needs the
 exact pin or `--pre`; the Node client keeps the tag's spelling under the `dev`
 dist-tag, so a plain `npm install @meshbench/client` keeps resolving to the
-stable release; Go takes the tag as it is.
+stable release. An alpha is `3.0.0a1` on PyPI, and is under the `alpha`
+dist-tag on npm.
 
 ```
 pip install meshbench==0.0.11.dev1
 npm install @meshbench/client@0.0.11-dev.1
 go get github.com/MeshBench/meshbench/pkg/client-go/meshbench@v0.0.11-dev.1
+```
+
+Go takes the tag as it is up to version 1. It does not accept a version 3 tag
+for this module, so ask for a MeshBench 3 alpha by the commit its tag is on:
+
+```
+pip install meshbench==3.0.0a1
+npm install @meshbench/client@alpha
+go get github.com/MeshBench/meshbench/pkg/client-go/meshbench@COMMIT
 ```
 
 A stable client meeting a development workbench is refused at connect, as any
