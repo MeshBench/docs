@@ -93,6 +93,7 @@ NAV = [
     ("tutorial-crash.html", "When your build crashes"),
     ("tutorial-linux-board.html", "Run a Raspberry Pi build"),
     ("tutorial-wifi-update.html", "Update a repeater over Wi-Fi"),
+    ("tutorial-connect-app.html", "Connect an app over Wi-Fi or serial"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
