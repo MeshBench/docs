@@ -8,7 +8,12 @@ this computer.
 
 ## What the network runs
 
-**On your network** has one line for each build in use: how many nodes run it,
+The page is about one bench at a time, the one it was opened from. With more than
+one open, **Nodes on** picks another: a Breadboard, or a network behind the one in
+front. The lines below, the count beside each build and **Use on…** are all that
+bench's nodes.
+
+**On** and the bench's name has one line for each build in use: how many nodes run it,
 its version, and where it stands (`firmware.fleet`).
 
 | the line says | what the button does |
@@ -79,10 +84,15 @@ for line in wb.firmware.shelf(device="RAK_4631", role="companion", variant="ble"
    publisher gives, where there is one.
 2. Press **Use on…**. The nodes of that role are listed with what each runs
    now.
+   They are the nodes of the bench picked under **Nodes on**.
 3. Tick the nodes and press **Use on … nodes** (`firmware.set` with `nodes`).
    The running ones restart on it.
 
 ![Use on…: the repeaters, what each runs, and the button that sets them](images/firmware-use-on.png)
+
+A Breadboard runs two emulated boards at once, and refuses a third tick with
+*2 emulated boards run at once. Tick 2 or fewer.* A board nobody ticked goes back
+to this computer to make room.
 
 For a build for this computer every node starts ticked. For a board's build
 none does, because **each node becomes its own emulator**, running at about

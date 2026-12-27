@@ -90,11 +90,33 @@ same once.
 ## Flash it over USB
 
 This is the way a real board is flashed, with the same tool, so it tests your
-package and your bootloader's own USB port too.
+package and your bootloader's own USB port too. [Connecting over USB and
+Bluetooth](usb-bluetooth.html) has what each system needs. macOS cannot plug a
+board in.
+
+### A node that is running
+
+1. Select the node and open **Device**.
+2. Under **Beneath the application**, press **Flash over virtual USB**
+   (`bench.serve` with `kind` `usb`), then **Plug it in**.
+3. Send the bootloader to the port it names. `--touch 1200` resets the running
+   board into the bootloader it has, which takes the package:
+
+```
+adafruit-nrfutil dfu serial --package my_bootloader.zip -p /dev/ttyACM0 -b 115200 --touch 1200
+```
+
+**Beneath the application** then names the new one. A bootloader for another
+SoftDevice than the firmware was made for needs a firmware sent after it, the
+same way.
+
+![A node's Device controls: Flash over virtual USB beside Choose bootloader, and the port ready to plug in](images/node-flash-usb.png)
+
+### A blank board, to keep as a build
 
 1. Press **Connect > Plug in a blank board**, choose the board, and press **Power
-   up**. [Connecting over USB and Bluetooth](usb-bluetooth.html) has what each
-   system needs. macOS cannot plug a board in.
+   up**. **Flash over virtual USB** in a build's details opens the same page on
+   that build's board.
 2. Send the bootloader to the board's port:
 
 ```
