@@ -62,7 +62,9 @@ on.
 
 Click Repeater B. Under **When its firmware starts**, type:
 
-    powersaving on
+```
+powersaving on
+```
 
 ![Power saving, set as the firmware starts](images/tut-power-setting.png)
 
