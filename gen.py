@@ -104,6 +104,7 @@ NAV = [
     ("tutorial-script.html", "Drive it from a script"),
     ("tutorial-clicks.html", "Turn clicks into a script"),
     ("tutorial-ci.html", "Test your mesh on every change"),
+    ("tutorial-windows.html", "Arrange the window your way"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),

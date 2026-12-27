@@ -1171,10 +1171,12 @@ the mode in use back, and turning docking off returns the window's own layout.
 
 ### Arrangements
 
-System, **Windows and layout** keeps what is on screen under a name
-(`view.save`) and **Go to** puts it back (`view.load`): what is open, the size
-of each part, the text size, and the windows beside the main one with their size
-and place. Windows the arrangement does not have are closed. One kept on a
+**Window**, **Arrangements**, **Keep this one…** keeps what is on screen under a
+name (`view.save`), and choosing the name puts it back (`view.load`): the mode,
+what is open and where it is docked, the size of each part, the text size, and the windows beside the main one with their size
+and place. System, **Windows and
+layout** lists them too, and forgets one. Windows the arrangement does not have
+are closed. One kept on a
 screen that is no longer connected opens where the desktop puts it, since its
 old place cannot be reached.
 
