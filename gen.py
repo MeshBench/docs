@@ -92,6 +92,7 @@ NAV = [
     ("tutorial-busy-mesh.html", "When does a mesh get too busy?"),
     ("tutorial-crash.html", "When your build crashes"),
     ("tutorial-linux-board.html", "Run a Raspberry Pi build"),
+    ("tutorial-wifi-update.html", "Update a repeater over Wi-Fi"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),

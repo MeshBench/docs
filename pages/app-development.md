@@ -490,7 +490,8 @@ To open a repeater's update page:
 3. Open **Connect > Network**, or the node's **Connect** controls. The board's card
    says **Running its own network, MeshCore-OTA**.
 4. Press **Open web page**. The page opens in the browser on this computer, as
-   it would on a phone joined to the board's network.
+   it would on a phone joined to the board's network. It is the page whose
+   address the board printed, or the board's first page where it printed none.
 
 A Wi-Fi companion build (`companion_radio_wifi`) joins the workbench's network
 by itself when it starts. Its card says **Joining**, then **Joined**, with the
