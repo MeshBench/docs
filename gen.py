@@ -714,12 +714,12 @@ def page(name, body, title):
 <body><a class="skip" href="#content">Skip to content</a><div class="wrap">
 <nav aria-label="Site"><a class="brand" href="index.html" aria-label="MeshBench">%s</a>
 <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-<div class="edition"><a href="index.html" aria-current="true">Version 0.5</a><a href="3/">3 Alpha</a></div>
+<div class="edition"><a href="index.html" aria-current="true">MeshBench 2</a><a href="3/">3 Alpha</a></div>
 <div class="search"><input id="q" type="search" placeholder="Search the docs"
  autocomplete="off" aria-label="Search the documentation"><kbd>/</kbd>
 <div class="hits" id="hits"></div></div>
 <div class="navlinks">%s</div></nav>
-<main id="content"><p class="other">This manual is for MeshBench 0.5. Using the alpha? Read the <a href="3/">MeshBench 3 manual</a>.</p>
+<main id="content"><p class="other">This manual is for MeshBench 2 (version 0.5). MeshBench 3 has <a href="3/">a manual of its own</a>.</p>
 %s
 %s
 <footer>MeshBench documentation. Built from the running application, not from
