@@ -1087,8 +1087,9 @@ verb is `plan.weak_points`, and
 
 Compare, Experiment opens on **Set up** until an experiment has run. Tick the
 repeater builds to compare and press **Compare these**: each build is one arm.
-**Try a setting at several values** adds a setting, such as the coding rate,
-crossed with the arms already there. Choose the companions that send, the
+**Try a setting at several values** adds a setting, such as how long repeaters
+wait before repeating, crossed with the arms already there. **Another
+setting…** takes any the repeater's console has, by the name it has there. Choose the companions that send, the
 seeds, and how long each run lasts; **The message itself** sets when it is
 sent, how far apart, how big and in which region. **Run** runs every arm under
 every seed, each in its own engine, and the results open beside it with the
