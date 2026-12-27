@@ -89,6 +89,7 @@ NAV = [
     ("tutorial-auto-reload.html", "Auto-reload when you build"),
     ("tutorial-custom-firmware.html", "Run somebody else's firmware"),
     ("tutorial-experiments.html", "Is it better, or was it luck?"),
+    ("tutorial-busy-mesh.html", "When does a mesh get too busy?"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
