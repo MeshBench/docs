@@ -38,8 +38,8 @@ Choose **Guided**, then **Is my firmware change better?** Pick the release as
 
 ![Picking the two builds](images/tut-branch-pick.png)
 
-Press **Next** twice. Both builds run on the same network with the same
-message, three times each with different random numbers.
+Press **Next**, then **Run both**. Both builds run on the same network with the
+same message, three times each with different random numbers.
 
 ## 5. Read the verdict
 

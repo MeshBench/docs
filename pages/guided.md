@@ -58,7 +58,7 @@ another, through the firmware of every node between them.
 1. **Pick who sends and who receives.** Both lists hold the network's
    companions and room servers. A network with none says *This network has no
    companions to send from. Place one first.*
-2. **Type a message and send.** **Next** starts the firmware if it is not
+2. **Type a message and send.** **Send** starts the firmware if it is not
    running, plays the clock, connects to both companions and sends. While it
    does, the button reads *Starting the firmware…*. If a build is missing, the
    [download notice](meshbench-3.html#when-something-has-not-been-downloaded)
@@ -119,7 +119,7 @@ through.
    builds in your library yet*, and with the same build chosen twice, *Pick
    two different builds: one build against itself has no difference to find.*
    A second build comes from System, Firmware library.
-2. **See what will be run.** **Next** starts it: one flood from the first companion, 90 seconds a
+2. **See what will be run.** **Run both** starts it: one flood from the first companion, 90 seconds a
    run, three seeds for each build. Each run is its own engine, so nothing on
    the map changes.
 3. **Read the verdict.** A row for each build, with its runs, the share

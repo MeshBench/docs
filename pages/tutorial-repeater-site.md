@@ -24,7 +24,7 @@ A marker called *New site* appears. Click again to move it, then press **Next**.
 | **Big** | RAK4631, 12 m mast, 30 dBm |
 
 **Something else** opens the full form for any board, height and power. Press
-**Next**.
+**Place it**.
 
 ## 4. Read the answer
 

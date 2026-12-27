@@ -23,7 +23,7 @@ The driver steps are done once per computer.
 ### 1. Power up a blank board
 
 Open a network, then **Full > Connect > Plug in a blank board**. Choose the board
-and press **Power it up blank**.
+and press **Power up**.
 
 A board that needs something not yet on this computer offers it first. **Download
 and power up** fetches everything listed, then powers the board up by itself.

@@ -10,7 +10,7 @@ Debian 12, Fedora, Arch and later.
 [download page](https://meshbench.github.io/download/), then:
 
 ```console
-sudo apt install ./meshbench_*_amd64.deb
+sudo apt install ./meshbench*_amd64.deb
 ```
 
 It installs WebKitGTK, which draws the window, along with it.
@@ -70,7 +70,7 @@ A phone over Bluetooth needs neither: see
 Nothing has to be installed: the driver is part of the Linux kernel.
 
 1. Open a network, then **Full > Connect > Plug in a blank board**. Choose the
-   board and press **Power it up blank**. A board that needs something first
+   board and press **Power up**. A board that needs something first
    offers it, and **Download and power up** fetches it.
 2. Press **Plug it in**. The desktop asks for your password, because attaching a
    USB device is an administrator's job.
