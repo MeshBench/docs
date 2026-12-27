@@ -1,6 +1,9 @@
 name: pages
 
-# Builds the site from pages/*.md and publishes it.
+# Builds both manuals and publishes them as one site: MeshBench 0.5 at the
+# root, from the 0.x branch, and MeshBench 3 under 3/, from this one.
+#
+# A push to 0.x does not run this: run it by hand after changing that branch.
 #
 # GitHub Pages for a private repository needs a paid plan. Until this
 # repository has one, or until it is made public at release, this workflow
@@ -29,41 +32,27 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
 
+      - uses: actions/checkout@v4
+        with: { ref: '0.x', path: old }
+
       - name: Build
-        run: python3 gen.py
-
-      - name: Every page in the navigation exists
         run: |
-          missing=0
-          for f in $(grep -oE '\("[a-z0-9-]+\.html"' gen.py | tr -d '("'); do
-            [ -f "$f" ] || { echo "missing: $f"; missing=1; }
-          done
-          exit $missing
+          python3 gen.py
+          (cd old && python3 gen.py)
+          mkdir site && tools/site.sh site old
 
-      - name: No page links to a file that is not there
-        run: |
-          fail=0
-          for href in $(grep -ohE 'href="[a-z0-9-]+\.html"' *.html | sed 's/href="//;s/"//' | sort -u); do
-            [ -f "$href" ] || { echo "broken link: $href"; fail=1; }
-          done
-          for src in $(grep -ohE 'src="images/[^"]+"' *.html | sed 's/src="//;s/"//' | sort -u); do
-            [ -f "$src" ] || { echo "missing image: $src"; fail=1; }
-          done
-          exit $fail
+      - name: Every link and picture is there
+        run: tools/check-site.py site
 
       - uses: actions/upload-artifact@v4
-        with:
-          name: site
-          path: |
-            *.html
-            images/
+        with: { name: site, path: site }
 
       - uses: actions/configure-pages@v5
         id: pages
         continue-on-error: true
       - uses: actions/upload-pages-artifact@v3
         if: steps.pages.outcome == 'success'
-        with: { path: . }
+        with: { path: site }
 
   deploy:
     needs: build

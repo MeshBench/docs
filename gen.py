@@ -207,6 +207,12 @@ nav:not(:hover) { scrollbar-color: transparent transparent; }
 body { margin:0; background:var(--bg); color:var(--ink);
   font: 16px/1.65 var(--text); -webkit-font-smoothing:antialiased; }
 .wrap { display:flex; align-items:flex-start; max-width:1180px; margin:0 auto; }
+/* Which MeshBench this manual is for, and the way to the other one. */
+.edition { display:flex; gap:4px; margin:0 0 14px; padding:3px; border:1px solid #3A3554; border-radius:8px; }
+nav .edition a { flex:1; text-align:center; padding:6px 4px; margin:0; border-radius:6px; font-size:.82rem;
+  color:#C9C2E8; text-decoration:none; }
+nav .edition a[aria-current] { background:#5B3BD6; color:#fff; }
+.other { border:1px solid var(--line, #8884); border-radius:9px; padding:11px 15px; margin:0 0 26px; font-size:.95rem; }
 /* The navigation is a permanently dark rail in both themes: the identity
    is set in the white logo, and a rail that follows the page theme would
    wash it out for half the readers. Its colours are its own, not the
@@ -782,6 +788,7 @@ def page(name, body, title):
 <body><a class="skip" href="#content">Skip to content</a><div class="wrap">
 <nav aria-label="Site"><a class="brand" href="index.html" aria-label="MeshBench">%s</a>
 <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+<div class="edition"><a href="../">Version 0.5</a><a href="index.html" aria-current="true">3 Alpha</a></div>
 <div class="search"><input id="q" type="search" placeholder="Search the docs"
  autocomplete="off" aria-label="Search the documentation"><kbd>/</kbd>
 <div class="hits" id="hits"></div></div>

@@ -7,9 +7,9 @@ false premise, which reply is a refusal wearing the shape of a success, which
 step of an import decides whether the mesh relays anything at all. That is the
 knowledge MeshBench ships as agent skills.
 
-Three skills are maintained beside the code, in `.claude/skills/` in the
-MeshBench repository, and mirrored into two standalone repositories so they can
-be installed by an agent working somewhere else.
+Three skills for using MeshBench are published in one repository,
+[`agent-skills`](https://github.com/MeshBench/agent-skills), and installed with
+two commands in Claude Code or by copying a folder into any other agent.
 
 ## What a skill is
 
@@ -25,17 +25,33 @@ version control, with no runtime and nothing to install.
 
 ## The three skills
 
-| Skill | Loads when | Repository |
-|---|---|---|
-| `meshcoresim` | driving the simulator to answer an RF or mesh question: link viability, coverage, why a packet missed, a firmware A/B | [`meshbench-scripting-skills`](https://github.com/MeshBench/meshbench-scripting-skills) |
-| `meshbench-scripting` | writing or debugging a script that opens a session, brings a mesh up and waits for it | [`meshbench-scripting-skills`](https://github.com/MeshBench/meshbench-scripting-skills) |
-| `wb2-design-language` | building or changing a Gio panel, control, menu or map drawing | [`meshbench-dev-skills`](https://github.com/MeshBench/meshbench-dev-skills) |
+| Skill | Loads when |
+|---|---|
+| `meshbench-breadboard` | setting up a small bench: nodes, links, a battery or panel, firmware on an emulated board, a message from a phone |
+| `meshbench-driving` | answering an RF or mesh question: whether a link works, coverage, why a packet missed, two firmware builds compared |
+| `meshbench-scripting` | writing or debugging a script that opens a session, brings a mesh up and waits for it |
 
-The split is by audience. The first two are for using MeshBench from outside,
-and are useful to anyone driving a workbench. The third is for changing
-MeshBench itself, and is only useful inside a checkout.
+## The window, and the question asked first
 
-**`meshcoresim`** carries the order in which a scenario has to be built, the
+The agent asks before it opens anything: **do you want to watch this in the
+MeshBench window, or have it run with no window?** The window is the answer it
+suggests, and what it uses when nobody has said. In the window every node it
+places and every message it sends is on screen, and the bench is still there
+when it has finished.
+
+It runs without a window only when somebody asks for that, such as for a
+nightly job or a machine with no screen. If a window is open already, it asks
+whether to use that one or to open another.
+
+The Breadboard is in the window only, so `meshbench-breadboard` has no
+version that runs without one.
+
+**`meshbench-breadboard`** carries the order a bench is built in, how to reach
+the Breadboard rather than the map behind it, and the two things that make a
+first message go missing: each end needs to have heard the other's advert, and
+the first advert is often lost.
+
+**`meshbench-driving`** carries the order in which a scenario has to be built, the
 region inference step that decides whether scoped traffic relays, the two spellings a
 region has and which one goes on the wire, and the honesty rules a result is
 held to: both directions, no verdict on an uncertain position, one run is not
@@ -49,11 +65,6 @@ starts a run, which of the two consoles a node kind actually reads, and how a
 refusal reaches a caller. It is written from faults found by running the
 shipped examples end to end rather than from the API surface.
 
-**`wb2-design-language`** carries the interface decisions: that colour and size
-come from one theme package, that panels fire verbs rather than mutating state,
-that a long operation announces itself, and that nothing counts as done until
-it has been seen running.
-
 The register differs from this site's. A skill states a rule with the reason
 attached, in the voice of something learned rather than something specified,
 because an agent that knows why a rule exists applies it to the case the rule
@@ -64,9 +75,17 @@ did not anticipate.
 Every agent below reads the same `SKILL.md`. What differs is only the directory
 it looks in.
 
+In Claude Code, the repository is a plugin:
+
+```
+/plugin marketplace add MeshBench/agent-skills
+/plugin install meshbench@meshbench-skills
+```
+
+For any other agent, clone it:
+
 ```console
-git clone https://github.com/MeshBench/meshbench-scripting-skills
-git clone https://github.com/MeshBench/meshbench-dev-skills
+git clone https://github.com/MeshBench/agent-skills
 ```
 
 Then copy the skill directories from `skills/` into whichever of these the
@@ -94,7 +113,7 @@ update with `git pull` rather than by copying again.
 
 ```console
 mkdir -p ~/.agents/skills
-ln -s "$PWD/meshbench-scripting-skills/skills/meshbench-scripting" ~/.agents/skills/
+ln -s "$PWD/agent-skills/skills/meshbench-scripting" ~/.agents/skills/
 ```
 
 Claude Code, Cursor, Gemini CLI and Codex all resolve a symbolic link and read
@@ -122,8 +141,9 @@ that need it, which is the trade the skills format exists to avoid.
 A skill loads on its own when a task matches its description, so nothing has to
 be typed to get the benefit. Asking an agent to write a script that brings a
 mesh up should pull in `meshbench-scripting`; asking why a packet did not
-arrive should pull in `meshcoresim`. Claude Code also invokes one directly by
-name, as `/meshbench-scripting`.
+arrive should pull in `meshbench-driving`, and asking for two repeaters and a
+phone on a bench should pull in `meshbench-breadboard`. Claude Code also invokes
+one directly by name, as `/meshbench:meshbench-breadboard`.
 
 A skill is not a substitute for the references on this site. It says what an
 agent would otherwise get wrong; the [control socket
@@ -135,11 +155,10 @@ nothing.
 
 ## Keeping them true
 
-The copies in the MeshBench repository under `.claude/skills/` are canonical.
-The two standalone repositories are mirrors, updated by copying, and a skill
-that changes in one place is expected to change in both in the same piece of
-work. Nothing enforces that, so a mirror can be behind: when the two disagree,
-the copy beside the code is the one that is right.
+The copies in the MeshBench repository under `.claude/skills/` are the
+originals. The published repository is written from them by `tools/skillmirror`
+whenever they change, so a correction belongs in the MeshBench repository and
+an edit made to the published one is replaced.
 
 A skill that states something no longer true is worse than a skill that says
 nothing, because it is acted on with confidence. That is why the skills name
