@@ -150,13 +150,17 @@ real firmware, and counts how many nodes each message reached.
 2. Pick the companion that sends.
 3. Press **Run** (`sweep.run`, with `node`). **Stop** ends it early.
 
-![The load sweep: messages received when one is sent every 4 s, 2 s, 1 s and 500 ms, each bar shorter than twice the one above](images/load-sweep.png)
+![The load sweep: each message reached 5.5 nodes when one was sent every 4 s, and 1.9 when one was sent every 500 ms](images/load-sweep.png)
 
 The companion sends every 4 s, 2 s, 1 s and 500 ms, for 30 seconds each, over
-three seeds: twelve runs. A bar is the average of its three runs, and the line
-under it reaches from the lowest to the highest. Each rate sends twice as many
-messages as the one above, so a bar less than twice as long means some did not
-get through. `sweep.results` gives the same figures, with every run's own count.
+three seeds: twelve runs. A bar is how many nodes each message reached, as the
+average of its three runs, and the line under it reaches from the lowest to the
+highest. Bars of one length are a mesh that keeps up. The sentence above them
+names the first rate at which a message reaches over 15% fewer nodes than at the
+gentlest. Point at a bar for the messages sent and the deliveries behind it.
+`sweep.results` gives the same figures, with every run's own count.
+
+[When does a mesh get too busy?](tutorial-busy-mesh.html) walks through one.
 
 It refuses where no companion is on the network, for a node that is not a
 companion, and while an experiment is using the network. With an emulated board

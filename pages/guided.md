@@ -34,7 +34,10 @@ nodes it would hear, over the real ground between them.
    strongly and how many with little to spare. A link counts only when both
    directions close, because a repeater that hears a node it cannot reach
    relays nothing for it. **Show the ground it covers** draws its coverage on
-   the map, and **Open it as a node** leaves the goal with the node selected.
+   the map, with **Get the hills** beside it where some of that ground is not
+   downloaded yet, and **Open it as a node** leaves the goal with the node selected.
+   **Count the buildings** fetches the houses around the nodes and works both
+   the answer and the coverage out again with what they cost.
 4. **Keep it or try another spot.** **Done** keeps the node in the network.
    **Remove it and try another spot** deletes it and returns to step 1.
 
@@ -55,7 +58,7 @@ another, through the firmware of every node between them.
 1. **Pick who sends and who receives.** Both lists hold the network's
    companions and room servers. A network with none says *This network has no
    companions to send from. Place one first.*
-2. **Type a message and send.** **Next** starts the firmware if it is not
+2. **Type a message and send.** **Send** starts the firmware if it is not
    running, plays the clock, connects to both companions and sends. While it
    does, the button reads *Starting the firmware…*. If a build is missing, the
    [download notice](meshbench-3.html#when-something-has-not-been-downloaded)
@@ -116,11 +119,13 @@ through.
    builds in your library yet*, and with the same build chosen twice, *Pick
    two different builds: one build against itself has no difference to find.*
    A second build comes from System, Firmware library.
-2. **See what will be run.** **Next** starts it: one flood from the first companion, 90 seconds a
+2. **See what will be run.** **Run both** starts it: one flood from the first companion, 90 seconds a
    run, three seeds for each build. Each run is its own engine, so nothing on
    the map changes.
 3. **Read the verdict.** A row for each build, with its runs, the share
-   delivered, packets sent and airtime, then the verdict in a sentence. **Open the full
+   delivered, packets sent and airtime, then the verdict in a sentence. The
+   second build is measured against the first, and a change counts when every
+   run of one build is past every run of the other. **Open the full
    results** switches to Full at Compare, Experiment.
 
 ![Step 1 with one build in the library: both lists hold the same build](images/v3-goal-compare.png)

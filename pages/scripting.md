@@ -27,6 +27,10 @@ own doc comments so it cannot drift from the code: the
 session at all - a link budget, a coverage raster, downloading terrain - the
 [CLI](reference-cli.html) is quicker than a script.
 
+New to it? [Drive it from a script](tutorial-script.html) is the five-minute
+version, and [Turn clicks into a script](tutorial-clicks.html) writes one from
+what was done by hand.
+
 ## Installing a client
 
 All three drive the `meshbench` binary rather than containing it, so it needs to

@@ -13,8 +13,8 @@ real ones hold. Then switch to **Full**.
 
 :::ways
 ::gui
-Right-click the map where the site is and choose **Place a node here**, name it
-and leave its kind as a repeater. Click it, and its properties open at the right, with its name, antenna, gain and height.
+Right-click the map where the site is and choose **Add a repeater here**. Its
+properties open at the right, with its name, antenna, gain and height.
 Height above ground matters more than power on almost every link.
 
 A position, height or power that cannot be is refused, and the message says
@@ -188,9 +188,11 @@ firmware or its chip does not read that kind.
 
 :::ways
 ::gui
-**Connect**, **Fault injection**, **A radio receives a bad packet**. Pick the
+**Connect**, **Fault injection**, **Bad packet to a radio**. Pick the
 node, pick a packet from the run or **Paste bytes instead**, choose **Fine**,
 **Bad checksum**, **Bad header** or **No checksum**, and press **Deliver**.
+**Ask its counts** then asks a repeater for `stats-packets`, where
+`recv_errors` counts what it could not read.
 The two timing kinds are for scripts.
 
 ![Connect, Fault injection: a packet handed to one node's radio with a bad checksum](images/v3-faults.png)

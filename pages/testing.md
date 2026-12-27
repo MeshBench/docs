@@ -56,11 +56,10 @@ meshbench test -fixture fife-strict -for 60000
 ```
 
 ```
-    25.2 s  sco-Goyle Hill-r73: advert
     ...
-ok    at least 10 unique deliveries
-        166 unique deliveries, wanted at least 10
-PASS: 1 assertions, 7s
+ok    at least 10 nodes hear something
+        55, wanted at least 10
+PASS: 1 assertion, 7s
 ```
 
 A network with no schedule of its own gets one advert per transmitting node,
@@ -69,7 +68,8 @@ adverting on the same millisecond put the loudest of them over 29% duty cycle,
 which is a property of the test rather than of the network.
 
 For a pipeline, `-junit report.xml` writes a report most CI systems display
-natively, and `-offline` refuses to download anything and says what is missing
+natively, and [Test your mesh on every change](tutorial-ci.html) sets one up from
+the start. `-offline` refuses to download anything and says what is missing
 instead - which is what a runner with a warm cache and no egress should do.
 
 ## A test in Go or Python

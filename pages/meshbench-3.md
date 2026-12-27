@@ -115,10 +115,28 @@ are drawn. **Change…** goes back to the form with what was typed, and **Run
 again** repeats it. A command that only acts, such as Play, closes its form and
 says what it did.
 
+## Adding nodes to the map
+
+Right-click the map and choose **Add a repeater here**, or a companion, a room
+server or an observer. It is added where the pointer is, with the next free
+name, and selected so its name, height and antenna can be changed. **Network ›
+Add a node** puts one in the middle of the map, and **With exact settings…**
+there asks for the position, board, height and power first. The verb is
+`nodes.place`.
+
+A new node takes the regions of its neighbours and the build most of its kind
+run. The first of its kind gets the newest build on this computer.
+
+**New bench**, **Start empty over a place** opens an empty map over a town, a
+hill or a region. A place with an outline becomes the study area; a hill, or a
+village with none, gives the 12 km square round it.
+
 ## Saving, undoing and getting work back
 
 **Save** is in the File menu, and a dot on the tab marks a network
-with unsaved changes. A save that fails says why and offers **Save it somewhere
+with unsaved changes. **Save a copy…** (`project.copy`) writes the network to a
+file anywhere on the computer, to send to somebody or keep with your code, and
+leaves the open one as it was. A save that fails says why and offers **Save it somewhere
 else**.
 
 A saved network holds the whole study: the nodes and their settings, the study
@@ -131,10 +149,41 @@ Buildings are a setting of the computer, so have them loaded on both or on
 neither (`rf.environment`). A network with an emulated board does not repeat exactly on
 any computer.
 
-Deleting nodes, keeping only some of them, moving one on the map, clearing the
-bench and putting a template on it can be undone: the message that says it happened has **Undo**
-(`nodes.undelete` for a deletion; `nodes.move` puts a node back). Starting a
-run again, saving over another network, and **Wipe** on a node, ask first.
+### Undo, redo and duplicate
+
+![The Edit menu, naming the change that Undo takes back](images/v3-undo.png)
+
+**Edit › Undo** takes back the last change to the network or the bench, and
+names it: *Undo move*, *Undo duplicate*. **Redo** puts it back.
+
+| keys | what they do |
+|---|---|
+| Ctrl Z | undo (`edit.undo`) |
+| Ctrl Shift Z, or Ctrl Y | redo (`edit.redo`) |
+| Ctrl D | duplicate what is selected (`nodes.duplicate`) |
+| Delete | remove what is selected |
+
+On a Mac they use Command. Fifty changes are kept, and opening another network
+starts afresh. In a text box the same keys undo the typing.
+
+What undo covers is what the bench is: its nodes and their settings, measured
+losses, scheduled messages and checks, and a script's changes to them. It does
+not cover what the run did. The clock is not turned back, and a node brought
+back starts its firmware again. Going back to an earlier moment of the run is
+what Run, **Checkpoints** is for: **Keep** holds the network and its clock as
+they stand, and **Go back** replays the run to that moment (`session.checkpoint`,
+`session.restore`).
+
+Moving a node, or changing its antenna, radio or board, measures its links again.
+A coverage drawn from that node is drawn again with it.
+
+**Duplicate** puts another node beside the first, with the same board, build,
+antenna and settings. It has the next free name and an identity of its own.
+On the Breadboard it has the same links too, and an instrument can be
+duplicated from its right-click menu.
+
+Starting a run again, saving over another network, and **Wipe** on a node, ask
+first.
 
 ![The question at the start: bring back your last work?](images/v3-recover.png)
 
@@ -245,7 +294,7 @@ rest of the bench keeps running.
 |---|---|
 | Along the top | a list to change device, the board and build, whether it is running, its USB port, and **Reset**, **Stop** or **Start** |
 | Screen | the display, with the board's buttons, touch and keyboard |
-| **Console** and **Output** | commands to the firmware, and what it prints |
+| **Console** and **Output** | commands to the firmware, and what it prints. **Save…** writes all of it to a file (`node.output_save`) |
 | **USB port** | **Give it a USB port**, then **Plug it in**, for [uploads and a serial monitor](usb-bluetooth.html#a-board-on-the-breadboard) |
 | **Debugger** | [letting a debugger attach](firmware-development.html#attaching-a-debugger), and the settings an editor needs |
 | Readings | everything the device reports, as `node.channels` gives it |
@@ -254,6 +303,9 @@ rest of the bench keeps running.
 screen and no port to upload to, and the USB section says so: "Choose a board
 under Runs on to have both". An observer runs no firmware and cannot be put in
 focus.
+
+A node on the map has the same view: **Focus** in its properties, or **Focus on
+it** in its right-click menu. **Whole map**, or Escape, goes back.
 
 ## Boot settings
 
@@ -390,11 +442,16 @@ first". The verb is `power.year`, which answers `draw_ma` and `measured_by`.
 ![A year at one node on the map: lowest charge, days flat, and the weather used](images/v3-year-at-node.png)
 
 A node on the map has the same study for itself. Select it, open **Power** and
-press **Run the year** under **A year at this node**. It uses the share of time
-the run measured the node transmitting, and says so when it has sent nothing.
-The first time, it fetches the measured sunshine for the node's place, which
-needs a connection. The verb is `node.energy`; `node.power` is what fetches the
-weather.
+press **Run the year** under **A year at this node**. The first line says
+whether it lasts the year, or on how many days it goes flat. It runs at the
+current the run measured for the node, and **Drawing** says whether that came
+from an emulated board's own hardware or from its airtime. Changing the battery
+or the panel runs the year again. A node that has run less than a minute is
+refused in the same words as above, and **Run at that** beside the message uses
+a share of the time spent sending instead. The first time, it fetches the
+measured sunshine for the node's place, which needs a connection. The verb is
+`power.year`; `node.power` is what fetches the weather.
+[Will my solar repeater last the winter?](tutorial-solar.html) goes through it.
 
 The line under the chart names the weather used:
 
@@ -426,6 +483,9 @@ The recorder charts any reading a node publishes, over the run's time.
    recording, and **Clear** starts again.
 5. **Save PNG** writes the chart with its title and key. **Save CSV** writes
    every reading.
+
+Every channel is recorded from the start, ticked or not: a tick decides what is
+drawn and saved, so a channel ticked later shows its past too.
 
 Channels of the same unit share a chart. With **Stack** ticked, a node's
 current is drawn as the parts it is made of: transmitting, receiving, the radio
@@ -507,6 +567,8 @@ If a download fails, its row says why in plain words and the notice offers
 |---|---|
 | the connection dropped part-way through; trying again usually works | the file stopped arriving |
 | this computer could not reach GitHub; is it offline? | no network, or a slow or broken one |
+| this network's proxy will not connect to GitHub | an office or school network does not allow it; whoever runs the network can |
+| this computer could not reach this network's proxy; is it offline? | the proxy this computer is set to use is not answering |
 | something other than GitHub answered; does this network have a sign-in page? | a hotel or office network is waiting for somebody to sign in |
 | GitHub is limiting how often this computer may ask | too many requests from this address; what is already downloaded keeps working, and it lets more through within the hour |
 | this computer's disk is full; make some room and try again | the file did not fit |
@@ -662,6 +724,7 @@ directly; Windows and macOS run it in a small Linux virtual machine (see
 1. In Settings › Firmware, import the program as a build for this computer
    (no board).
 2. Click it in the library to open its details, and tick **Linux program**.
+   On Windows and macOS a program built for Linux arrives with it ticked.
    The fields fill in from the first preset; **Start from** offers the others.
 3. Check **Arguments**, the program's command line. Names in braces are filled
    in for each node: `{data}` is the node's own directory, `{freq_mhz}`,
@@ -741,9 +804,6 @@ Untick it to go back to the build's. The verb is `node.linux`, which also
 answers which of the two the node starts with. It refuses *… is not a Linux
 program: tick Linux program in that build's details first* for a node whose
 build is an ordinary one.
-
-MeshCore's Linux port reads a typed line's carriage return and line feed as two
-lines, so its console answers each command and then *Unknown command* once.
 
 ## Changing a node's build
 
@@ -856,6 +916,13 @@ last packet sent by then. The list beside the clock sets how much time the
 ruler covers, and the magnifier keeps only the rows whose name has what is
 typed.
 
+### Under the Breadboard
+
+![A chain of five repeaters on the Breadboard, with the timeline of one advert passing along it](images/v3-bench-timeline.png)
+
+The same tabs are under the Breadboard, for the run on the bench, and picking a
+row there selects the part. **Record** keeps the bench's packets the same way.
+
 ### The other tabs
 
 **Events** lists what happened, newest first. The search box keeps only events
@@ -952,16 +1019,26 @@ companion relays nothing:
 | Repeaters heard | one, two, or three or more. Where there is one, a single failure cuts the place off |
 | Strongest repeater | one colour for each repeater, over the ground it serves best |
 
-**Add up** gives the picture as three numbers: the places nobody reaches, how
-many repeaters a place hears on average, and how many places depend on one
+**Add up** gives the picture as three numbers: how much of the ground nobody
+reaches, how many repeaters a place hears on average, and how much of the
+ground one failure would cut off
 (`coverage.totals`).
 
 A large network takes a while. The panel counts the rows as they are done, and
 **Run**, **Events and jobs** stops it. The size of the picture in cells is
 **Coverage detail** in Settings, Map and ground.
 
+**Count the buildings** fetches the houses around the nodes, once, and draws the
+same question again with what the walls cost (`environ.fetch`). **Leave
+buildings out** takes them away (`rf.environment`). The same button is beside
+the answer in Guided, **Will a repeater here work?** Either way the links are
+measured again. A node placed afterwards has no buildings around it until **Get
+the new buildings** is pressed.
+
 Coverage is a best case: no multipath, and bare earth wherever the terrain is
-not downloaded.
+not downloaded. Where some of it is missing, the line under the map says how
+much, and **Get the hills** beside it gives the size of the download, fetches
+the ground and draws the same coverage again (`coverage.fetch_ground`).
 
 ## Routes
 
@@ -995,14 +1072,26 @@ selected nodes.
 
 ![Explain, Routes: no links join the two, with the nearest pair and the distance between](images/v3-route-gap.png)
 
+## Weak points
+
+![Explain, Weak points: a repeater and the nodes that depend on it, with the rest of the map dimmed](images/tut-weak-row.png)
+
+Explain, Weak points lists the repeaters whose loss would cut other nodes off
+from the largest part of the network, worst first. Pressing one names those
+nodes and dims the rest of the map. It counts links that close in both
+directions, follows the links as they change, and needs no firmware running. The
+verb is `plan.weak_points`, and
+[the tutorial](tutorial-weak-points.html) goes through it.
+
 ## Setting up an experiment
 
 ![Compare, Experiment, Set up: two builds compared, the senders, seeds and run length](images/v3-experiment.png)
 
 Compare, Experiment opens on **Set up** until an experiment has run. Tick the
 repeater builds to compare and press **Compare these**: each build is one arm.
-**Try a setting at several values** adds a setting, such as the coding rate,
-crossed with the arms already there. Choose the companions that send, the
+**Try a setting at several values** adds a setting, such as how long repeaters
+wait before repeating, crossed with the arms already there. **Another
+setting…** takes any the repeater's console has, by the name it has there. Choose the companions that send, the
 seeds, and how long each run lasts; **The message itself** sets when it is
 sent, how far apart, how big and in which region. **Run** runs every arm under
 every seed, each in its own engine, and the results open beside it with the
@@ -1013,12 +1102,29 @@ verbs are `experiment.define`, `experiment.vary`, `experiment.start` and
 
 ## What the real network heard
 
-Compare, Against the real network fetches what a CoreScope deployment's
+**Against the real network**, in Compare and in Run, fetches what a CoreScope deployment's
 observers heard and compares it with what the model predicts for the same
 links. Under the verdict, **What the real network heard** lists the
 receptions: when, which observer heard it, the last hop, the hops and the SNR,
 sortable by any column. Hovering a row gives the full time, the node it came
 from and the packet. The verb is `validate.fetch`.
+
+**Correct to** adds the difference to every link as extra loss
+(`validate.calibrate`). The links are measured again and the comparison follows
+them without fetching. **Default** takes it off (`validate.uncalibrate`).
+
+## Opening a file by dropping it
+
+Drop a file anywhere on the window and it goes where that kind of file is used:
+
+| file | what happens |
+|---|---|
+| `.json` | the network opens, beside any already open |
+| `.uf2` `.bin` `.hex` `.elf` `.zip` | the build is read and listed in Firmware, ready to import |
+| `.csv` `.tsv` `.kml` `.kmz` `.gpx` | the places are read, ready to import as nodes |
+| `.geojson` | the area is added to the study area |
+
+Anything else is refused by name, with the list of what is taken.
 
 ## Panels and windows
 
@@ -1031,7 +1137,7 @@ at, and none takes the last of the map. The sizes are kept between sessions.
 
 | what | where it is |
 |---|---|
-| a panel, a node, or a tab under the map | its **≡** menu |
+| a panel, a node, or a tab under the map or the bench | its **≡** menu |
 | a node | also its right-click menu on the map |
 | the map | the right end of the strip under it, or the Window menu |
 
@@ -1067,10 +1173,12 @@ the mode in use back, and turning docking off returns the window's own layout.
 
 ### Arrangements
 
-System, **Windows and layout** keeps what is on screen under a name
-(`view.save`) and **Go to** puts it back (`view.load`): what is open, the size
-of each part, the text size, and the windows beside the main one with their size
-and place. Windows the arrangement does not have are closed. One kept on a
+**Window**, **Arrangements**, **Keep this one…** keeps what is on screen under a
+name (`view.save`), and choosing the name puts it back (`view.load`): the mode,
+what is open and where it is docked, the size of each part, the text size, and the windows beside the main one with their size
+and place. System, **Windows and
+layout** lists them too, and forgets one. Windows the arrangement does not have
+are closed. One kept on a
 screen that is no longer connected opens where the desktop puts it, since its
 old place cannot be reached.
 

@@ -14,8 +14,10 @@ scenario, only your change differs.
 1. Pause the run.
 2. Open **Full**, **Explain**, **Packet**. The list holds the latest
    transmissions, newest first; pick the one that went missing.
-3. Read the four rows under it: **Sent by**, **Relayed by**, **Heard, did not
-   relay** and **Never heard it**.
+3. Read the five rows under it: **Sent by**, **Relayed by**, **Heard, did not
+   relay** and **Never heard it**, which is a node a copy got
+   near and that did not decode it, and **No copy reached**, which is every node
+   too far or too shaded for that.
 
 ![Explain, Packet: one flooded message, who relayed it, and who never heard it](images/v3-packet.png)
 
@@ -118,9 +120,10 @@ that gives one number for "the link" is hiding half the answer.
 :::ways
 ::gui
 **Explain**, **Capture**, then **Record to a file**, or **Watch live in
-Wireshark**, which opens Wireshark with MeshBench's dissector. **Record
-packets** at the right of the strip under the map does the same. Only what is
-sent while recording is kept.
+Wireshark**, which opens Wireshark with MeshBench's dissector. **Open a
+recording** opens a file kept earlier the same way. **Record** at the right of
+the panel under the map does all three. Only what is sent while recording is
+kept. [Capture to Wireshark](tutorial-wireshark.html) goes through it.
 ::socket
 ```json
 {"id":1,"method":"capture.file","params":{"path":"/tmp/run.pcapng"}}
@@ -137,7 +140,7 @@ _, err := wb.Call(ctx, "capture.file", map[string]any{"path": "/tmp/run.pcapng"}
 
 The file is pcapng, which Wireshark reads with the MeshCore dissector in
 `tools/dissector/`; `capture.wireshark` is the live stream the button
-uses.
+uses, and `capture.open` opens a file with the dissector loaded.
 
 **Each node has the same number in every capture of a bench:** its place on
 the bench, counting from one. The file says which number is which node in its

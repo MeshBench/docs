@@ -71,6 +71,47 @@ NAV = [
     ("guided.html", "Guided: start from a question"),
     ("results.html", "Reading a result"),
 
+    ("SECTION", "Tutorials"),
+    ("tutorial-first-network.html", "Your first network"),
+    ("tutorial-repeater-site.html", "Will a repeater here work?"),
+    ("tutorial-lost-message.html", "Why did my message not arrive?"),
+    ("tutorial-real-network.html", "Your real network, compared"),
+    ("tutorial-firmware-branch.html", "Test a firmware branch"),
+    ("tutorial-coverage.html", "Coverage maps and gaps"),
+    ("tutorial-antennas.html", "Antennas: height, type and direction"),
+    ("tutorial-ground.html", "Terrain, buildings and study area"),
+    ("tutorial-weak-points.html", "The repeater everything depends on"),
+    ("tutorial-regions.html", "Regions and flood scope"),
+    ("tutorial-solar.html", "Will my solar repeater last the winter?"),
+    ("tutorial-power.html", "Which build is easier on the battery?"),
+    ("tutorial-breadboard.html", "A small mesh on the Breadboard"),
+    ("tutorial-recorder.html", "See what your repeater is doing"),
+    ("tutorial-virtual-usb.html", "Flash from a web flasher"),
+    ("tutorial-tdeck.html", "Develop on a T-Deck without one"),
+    ("tutorial-debugging.html", "Stop firmware on a breakpoint"),
+    ("tutorial-auto-reload.html", "Auto-reload when you build"),
+    ("tutorial-custom-firmware.html", "Run somebody else's firmware"),
+    ("tutorial-experiments.html", "Is it better, or was it luck?"),
+    ("tutorial-busy-mesh.html", "When does a mesh get too busy?"),
+    ("tutorial-crash.html", "When your build crashes"),
+    ("tutorial-linux-board.html", "Run a Raspberry Pi build"),
+    ("tutorial-wifi-update.html", "Update a repeater over Wi-Fi"),
+    ("tutorial-phone-bluetooth.html", "Connect your phone over Bluetooth"),
+    ("tutorial-connect-app.html", "Connect an app over Wi-Fi or serial"),
+    ("tutorial-virtual-bluetooth.html", "Pair over virtual Bluetooth"),
+    ("tutorial-bluetooth-update.html", "Update a board over Bluetooth"),
+    ("tutorial-bootloader.html", "Change a board's bootloader"),
+    ("tutorial-read-packet.html", "Read a packet"),
+    ("tutorial-timeline.html", "Timeline and Scoreboard"),
+    ("tutorial-wireshark.html", "Capture to Wireshark"),
+    ("tutorial-replay.html", "Replay real traffic"),
+    ("tutorial-break.html", "Break it, then go back"),
+    ("tutorial-script.html", "Drive it from a script"),
+    ("tutorial-clicks.html", "Turn clicks into a script"),
+    ("tutorial-ci.html", "Test your mesh on every change"),
+    ("tutorial-windows.html", "Arrange the window your way"),
+    ("tutorial-fix.html", "When something is missing or blocked"),
+
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
     ("fixtures.html", "Shipped networks"),
@@ -408,6 +449,7 @@ def inline(t):
     t = html.escape(t)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*(?=\S)([^*]+?)(?<=\S)\*(?![\w*])", r"<em>\1</em>", t)
     t = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1">', t)
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
     return t

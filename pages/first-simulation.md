@@ -19,7 +19,7 @@ every node, send a message and watch it cross the mesh.
    regions. The chip in the top bar counts them: *Real firmware · 56* when
    all are up. Two of the 58 are not MeshCore nodes and run no firmware.
 3. **Send a message.** Press **Start screen**, then **Watch a message
-   travel**. Pick a sender and a receiver, type a message, and press **Next**.
+   travel**. Pick a sender and a receiver, type a message, and press **Send**.
    Each relay lights the link it crossed, and the panel says when the message
    arrives and over how many hops. [Guided](guided.html#watch-a-message-travel)
    has the detail.

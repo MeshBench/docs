@@ -23,7 +23,7 @@ The driver steps are done once per computer.
 ### 1. Power up a blank board
 
 Open a network, then **Full > Connect > Plug in a blank board**. Choose the board
-and press **Power it up blank**.
+and press **Power up**.
 
 A board that needs something not yet on this computer offers it first. **Download
 and power up** fetches everything listed, then powers the board up by itself.
@@ -123,6 +123,16 @@ out and leaves the board running. The verbs are `bench.serve` with `kind` set to
 | The panel stays on **Plug it in** after the driver installs | open the page again. If it still does, restart Windows once |
 | **Only the application was written** when keeping it | flash again with **Erase device** ticked |
 | No driver can be installed on this computer | serve the node over Wi-Fi (TCP) from its **Connect** controls: a MeshCore app connects to it there, though a web flasher cannot |
+
+## What is connected
+
+![What is connected: a node with an app's port open, and the button that ends it](images/v3-connected.png)
+
+**Connect**, **What is connected** lists everything on the other end of a node,
+on the map and on the Breadboard: an app over TCP, a serial or USB port, a
+phone, the workbench's own Bluetooth, and the bench's Wi-Fi. A filled dot is
+connected, and an open one is waiting. **End** closes that one. Clicking the
+node's name shows it. The verb is `connect.list`.
 
 ## Bluetooth
 

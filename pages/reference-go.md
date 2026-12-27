@@ -1251,6 +1251,8 @@ DowntiltDeg float64 `json:"downtilt_deg"`
 Polarisation string `json:"polarisation"`
 // FeedlineDB is cable and connector loss, as a positive number.
 FeedlineDB float64 `json:"feedline_db"`
+// HeightM is how high the antenna stands above the ground.
+HeightM float64 `json:"height_m"`
 // PeakDBi is what the pattern manages on its own boresight, before the
 // feedline.
 PeakDBi float64 `json:"peak_dbi"`
@@ -1269,6 +1271,7 @@ BearingDeg    *float64
 DowntiltDeg   *float64
 Polarisation  *string
 FeedlineDB    *float64
+HeightM       *float64
 ```
 
 ### Assertion
@@ -1707,7 +1710,7 @@ Entries   []JournalEntry `json:"entries"`
 
 ### JournalEntry
 
-JournalEntry is one command the workbench was driven with: its sequence, the wall-clock time it ran, the verb, and a compact rendering of its argument.
+JournalEntry is one command the workbench was driven with: its sequence, the wall-clock time it ran, the verb, and a compact rendering of its argument. NowMs is the run's own clock when it was given, and Playing whether that clock was moving.
 
 ```go
 Seq   uint64 `json:"seq"`
@@ -1716,6 +1719,8 @@ Verb  string `json:"verb"`
 Nodes int    `json:"nodes"`
 Err   string `json:"err,omitempty"`
 Arg   string `json:"arg,omitempty"`
+NowMs   uint32 `json:"now_ms"`
+Playing bool   `json:"playing,omitempty"`
 ```
 
 ### Match

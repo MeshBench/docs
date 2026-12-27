@@ -331,7 +331,8 @@ Both of the protocols nRF52 bootloaders speak are spoken:
    updates**. A package that replaces the bootloader or SoftDevice is taken
    too: the bootloader copies it into place after a reset, which takes the
    emulated board a few minutes, and a package carrying an application as
-   well sends it once the copy is done.
+   well sends it once the copy is done. One that carries none leaves the
+   board with no firmware, and the card says to choose a build or send one.
 4. On the node's **Connect** controls, press **Update over Bluetooth…** and choose
    the package. The card shows how much of the image the bootloader has
    confirmed, then **Updated over Bluetooth**.
@@ -490,7 +491,8 @@ To open a repeater's update page:
 3. Open **Connect > Network**, or the node's **Connect** controls. The board's card
    says **Running its own network, MeshCore-OTA**.
 4. Press **Open web page**. The page opens in the browser on this computer, as
-   it would on a phone joined to the board's network.
+   it would on a phone joined to the board's network. It is the page whose
+   address the board printed, or the board's first page where it printed none.
 
 A Wi-Fi companion build (`companion_radio_wifi`) joins the workbench's network
 by itself when it starts. Its card says **Joining**, then **Joined**, with the
@@ -656,8 +658,10 @@ switch restarts a running board.
 ### Faults
 
 **Connect**, **Fault injection** puts traffic into a companion's stream that
-the application did not ask for: bytes of your choosing, or rubbish. Each
-reports what the firmware did in that node's console.
+the application did not ask for: bytes of your choosing, or rubbish. The bytes
+are a command and what follows it; the framing round them is added. The
+firmware's answer appears under them.
+[Break it, then go back](tutorial-break.html) goes through it.
 
 ![Connect, Fault injection](images/v3-faults.png)
 
