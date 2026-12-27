@@ -4210,7 +4210,9 @@ Open a recording in Wireshark with both dissectors loaded and the columns set, w
 
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
-**Client** none: opens a program on the desktop for a person to read a recording in; a script reads the file itself
+**Client** `wb.capture.open(path)`
+
+Planned, not written: no client defines `wb.capture` yet - frame capture to a pcapng, and the Wireshark launch beside it. Call the verb itself in the meantime.
 
 ### `capture.stop`
 
