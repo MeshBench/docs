@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 356 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 357 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -88,7 +88,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Serving to real clients** - [`bench.drop`](#bench-drop) · [`bench.refresh`](#bench-refresh) · [`bench.serve`](#bench-serve) · [`bench.stray`](#bench-stray) · [`radio.deliver`](#radio-deliver) · [`radio.preset`](#radio-preset) · [`sdr.serve`](#sdr-serve) · [`sdr.stop`](#sdr-stop) · [`usb.blank`](#usb-blank) · [`usb.blank.boards`](#usb-blank-boards) · [`usb.blank.finish`](#usb-blank-finish) · [`usb.blank.reset`](#usb-blank-reset) · [`usb.blank.state`](#usb-blank-state) · [`usb.plug`](#usb-plug) · [`usb.plugged`](#usb-plugged) · [`usb.state`](#usb-state)
 
-**Events, packets and capture** - [`capture.file`](#capture-file) · [`capture.stop`](#capture-stop) · [`capture.wireshark`](#capture-wireshark) · [`events.dump`](#events-dump) · [`events.recent`](#events-recent) · [`packet.close`](#packet-close) · [`packet.journey`](#packet-journey) · [`packet.open`](#packet-open) · [`waterfall.capture`](#waterfall-capture)
+**Events, packets and capture** - [`capture.file`](#capture-file) · [`capture.open`](#capture-open) · [`capture.stop`](#capture-stop) · [`capture.wireshark`](#capture-wireshark) · [`events.dump`](#events-dump) · [`events.recent`](#events-recent) · [`packet.close`](#packet-close) · [`packet.journey`](#packet-journey) · [`packet.open`](#packet-open) · [`waterfall.capture`](#waterfall-capture)
 
 **Links, budgets and profiles** - [`budget.for_selection`](#budget-for-selection) · [`link.pair`](#link-pair) · [`link.pair_set`](#link-pair-set) · [`link.pin`](#link-pin) · [`link.profile`](#link-profile) · [`link.profile_set`](#link-profile-set) · [`link.result`](#link-result) · [`link.unpin`](#link-unpin) · [`links.recompute`](#links-recompute) · [`links.set`](#links-set) · [`study.margin`](#study-margin)
 
@@ -4189,6 +4189,28 @@ Not made by the test suite: this call needs more than the two-node headless sess
 **Client** `wb.capture.start(path)`
 
 Planned, not written: no client defines `wb.capture` yet - frame capture to a pcapng, and the Wireshark launch beside it. Call the verb itself in the meantime.
+
+### `capture.open`
+
+Open a recording in Wireshark with both dissectors loaded and the columns set, which opening the file from the desktop does not do.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `path` | string | required, primary | the .pcapng file that capture.file wrote |
+
+**Answers** `path`, `launched`, `launch_error`. `launched` false with `launch_error` saying why where Wireshark is not installed or would not start. Needs no network open. Refused where there is no file at the path.
+
+**Example** - read a recording kept earlier
+
+```json
+{"id":1,"method":"capture.open","params":{"path":"/tmp/lomond.pcapng"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** none: opens a program on the desktop for a person to read a recording in; a script reads the file itself
 
 ### `capture.stop`
 

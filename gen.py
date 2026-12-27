@@ -98,6 +98,7 @@ NAV = [
     ("tutorial-bootloader.html", "Change a board's bootloader"),
     ("tutorial-read-packet.html", "Read a packet"),
     ("tutorial-timeline.html", "Timeline and Scoreboard"),
+    ("tutorial-wireshark.html", "Capture to Wireshark"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
