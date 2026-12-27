@@ -133,7 +133,7 @@ village with none, gives the 12 km square round it.
 
 ## Selecting several nodes
 
-![Three nodes selected, with the ground between the second and the third drawn in the panel and marked on the map](images/v3-selected.png)
+![Three nodes selected: the settings they share, and the ground from the first to the last drawn as one chain and marked on the map](images/v3-selected.png)
 
 Click a node, then **Ctrl-click** others to add them, on the map, in **Select and
 arrange**, in the timeline or in the list of nodes. Ctrl-clicking one that is
@@ -144,29 +144,51 @@ The panel on the right lists the nodes in the order they were picked. **↑** mo
 one up the list and **×** takes it out. **Keep**, **Duplicate** and **Remove** act
 on all of them.
 
+### Changing them together
+
+What is set under the list is set on every node in it. A value they do not share
+reads **Mixed**, and stays as it is on each until another is given.
+
+| Setting | What it does | Verb |
+|---|---|---|
+| **Build** | puts another build on them, downloading it first where it has to; repeaters, companions and room servers each have their own | `firmware.set` |
+| **Regions** | replaces the regions each passes messages on for | `nodes.regions` |
+| **Start**, **Restart**, **Stop** | turns them on or off, leaving the rest of the network alone | `node.start`, `node.stop` |
+| **Command for all** | types one line at the console of each running repeater and room server; each answers in its own **Console** | `fleet.send` |
+| **Preset** | puts them on a community's modem settings | `radio.preset` |
+| **Type**, **Height**, **Gain**, **Cable loss** | changes their antennas, and measures the links again once | `nodes.antenna` |
+
+Edit, Undo takes back a change to all of them in one step.
+
 ### Line of sight
 
-**Line of sight**, between each node in the list and the next, draws the ground
-between the two. With three or more, the list is a chain and each hop has its
-own. **Any two**, at the foot, has the same for two that are not next to each
-other.
+**Line of sight**, under **Between them**, draws the ground from the first node to
+the last as one picture, with a mast at each node and a line from each to the
+next. With two nodes it is the ground between the two; with more it is a chain,
+in the order of the list. It takes up to 24 nodes.
 
-| What it says | What it means |
+Each line is coloured by how it stands, on the drawing and on the map:
+
+| Colour | What it means |
 |---|---|
-| "They can see each other" | the ground stays clear of the line, and where it comes closest |
-| "They can see each other, but only just" | the line is clear, with less than 60% of the space the signal needs around it |
-| "The ground is in the way" | how far the ground stands above the line, and where |
+| Blue | the ground stays clear of the line |
+| Yellow | only just clear: less than 60% of the space the signal needs around it is free |
+| Red | the ground stands in the way |
 
-The line is drawn on the map while it is open, with a dot where the ground is
-worst. Pointing at a place on the drawing marks the same place on the map.
-**What would change it** says whether height or power would help. Where no hills
-are downloaded the drawing is of flat ground and says so, with **Get the hills**
-beside it.
+The sentence above the drawing says what stops the chain, and where. Pointing at
+a place on the drawing gives its heights and marks the same place on the map. The
+rows below are the hops, numbered as the list is, each with its distance and the
+spare signal in its weaker direction. Pressing one shows both directions and what
+would change it.
 
-**Routes**, beside it, lists the paths a message could take between the same two,
+The drawing follows the nodes: raising a mast, moving a node or changing the order
+draws it again. Where no hills are downloaded the drawing is of flat ground and
+says so, with **Get the hills** beside it.
+
+**Routes** lists the paths a message could take from the first node to the last,
 best first. Pointing at one draws it on the map.
 
-The verbs are `link.pair`, `link.result` and `plan.routes`.
+The verbs are `link.chain`, `link.chain_result` and `plan.routes`.
 
 ## Saving, undoing and getting work back
 
@@ -1118,8 +1140,8 @@ Explain, Routes lists the paths a message could take between two nodes, picked
 from two lists, best first, with the hops each passes through and its longest
 hop. **Draw** shows them on the map without changing what is
 selected, so the panel stays open; hovering a route on the map draws it alone.
-With nodes selected on the map, **Routes** between two of them in the panel
-lists the same. A pair with no path says
+With nodes selected on the map, **Routes** in the panel lists the same from the
+first to the last. A pair with no path says
 where the way between them breaks: the nearest two nodes either side of the
 gap, and how far apart they are. It then looks for places new masts would join
 them, and says if there are none.
