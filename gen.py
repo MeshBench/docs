@@ -96,6 +96,8 @@ NAV = [
     ("tutorial-connect-app.html", "Connect an app over Wi-Fi or serial"),
     ("tutorial-bluetooth-update.html", "Update a board over Bluetooth"),
     ("tutorial-bootloader.html", "Change a board's bootloader"),
+    ("tutorial-read-packet.html", "Read a packet"),
+    ("tutorial-timeline.html", "Timeline and Scoreboard"),
 
     ("SECTION", "Use"),
     ("meshbench-3.html", "MeshBench 3"),
