@@ -55,7 +55,8 @@ over USB*.
 
 ## 5. Use it
 
-Click the T-Deck's screen to touch it, then type on your own keyboard. A message
+Click the T-Deck's screen to touch it, then type on your own keyboard. The arrow
+keys roll its trackball, and Shift+Enter clicks it. A message
 sent from it goes through the repeater to the phone, and the phone can answer.
 
 ![A message from the T-Deck on the phone, and the answer](images/tut-tdeck-message.png)

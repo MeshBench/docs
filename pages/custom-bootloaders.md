@@ -14,16 +14,29 @@ page is every way to give it one: your own, or one somebody publishes.
 | test flashing itself, as on a real board | [flash it over USB](#flash-it-over-usb) | that board, and the build you keep from it |
 | test an update in the field | [send it over Bluetooth](#send-it-over-bluetooth) | that board |
 | run mesh-rs | [nothing](#builds-that-bring-their-own) | the build |
-| use a custom bootloader on an ESP32 | [put it in the image](#esp32-boards) | the build |
 
 The first two are the quickest. The bootloader is on the board as though a
 debugger had put it there, and nothing has to be sent.
 
-Everything down to **ESP32 boards** is for the nRF52 boards. MeshBench has the
-maker's bootloader for the RAK4631, the Heltec T114, the Seeed XIAO nRF52840 and
-the SenseCAP Solar P1, fetched in [Resources](resources.html).
+They work the same way on every board MeshBench emulates. What differs is where
+the usual bootloader comes from, and the file:
+
+| boards | the usual bootloader | the file to choose |
+|---|---|---|
+| ESP32 and ESP32-S3 | the one in the build's image | the `bootloader.bin` its build makes |
+| RAK4631, Heltec T114, XIAO nRF52840, SenseCAP Solar P1 | the maker's, fetched in [Resources](resources.html) | a `.zip` or a `.hex` |
+| Heltec T096, Heltec Mesh Solar | none: the firmware starts on its own | a `.zip` or a `.hex` |
 
 ## The file
+
+### For an ESP32
+
+The `bootloader.bin` that PlatformIO or ESP-IDF leaves in the build folder, for
+the same chip as the firmware. MeshBench writes it over the one in the image and
+leaves the rest of the flash alone, so what the firmware stored is kept. The
+flash mode and size stay the board's, as they do when `esptool` writes one.
+
+### For an nRF52
 
 An nRF52 bootloader is installed together with Nordic's Bluetooth software, the
 SoftDevice, so the file needs both in it. Either of these does:
@@ -47,14 +60,16 @@ starts where the SoftDevice ends:
 1. Put the firmware in the library: **Settings > Firmware**, then **Add your
    own**. [Getting a build in from outside](firmware-library.html#getting-a-build-in-from-outside)
    has the steps.
-2. Press **Details** on it.
-3. Under **Needs**, press **Choose bootloader…** and pick the file.
+2. Press **Bootloader** on it.
+3. Press **Choose bootloader…** and pick the file.
 
-![A build's details: under Needs, its own bootloader, with Use the maker's and Choose bootloader beside it](images/build-needs-bootloader.png)
+![A T-Deck build with Bootloader pressed: its own bootloader.bin, with Choose bootloader and Use the image's beside it](images/build-needs-bootloader.png)
 
 Every node given the build starts behind that bootloader. MeshBench keeps a copy,
 so the build still runs if your file moves. A build with nothing chosen says **The
-maker's bootloader**, and **Use the maker's** goes back to it.
+one in its image** on an ESP32 and **The maker's bootloader** on an nRF52, and
+**Use the image's** or **Use the maker's** goes back to it. **Details** has the
+same choice.
 
 Stop the nodes running a build before changing it. To change it under a running
 node, use the next way.
@@ -74,9 +89,10 @@ way it got there.
 
 | **Came from** | what it means |
 |---|---|
+| The image of its build | an ESP32 build's own bootloader |
 | The maker's | the bootloader the board ships with |
 | Comes with its build | chosen for the build, or published with it |
-| Installed by an update | sent over USB or Bluetooth |
+| Flashed or updated since | sent over USB or Bluetooth |
 
 ## While you are building one
 
@@ -163,8 +179,8 @@ these builds takes the place of the one it came with.
 
 ## ESP32 boards
 
-An ESP32's bootloader is part of the flash image, so there is nothing to choose
-beside it. There are three ways to use your own:
+Choosing a `bootloader.bin` is the quickest. An ESP32's bootloader is part of
+the flash image too, so there are three more ways to bring your own:
 
 - **Add a merged image**, from address 0, with your bootloader in it. PlatformIO
   and `esptool merge_bin` make one.
@@ -176,10 +192,11 @@ beside it. There are three ways to use your own:
 
 ## Going back
 
-- **A bootloader chosen for a build:** press **Use the maker's** in the build's
-  details.
-- **A bootloader installed by an update:** press **Put the maker's back…** on the
-  node's **Device** controls, then **Put it back**.
+- **A bootloader chosen for a build:** press **Bootloader** on the build, then
+  **Use the image's** or **Use the maker's**.
+- **A bootloader flashed or installed by an update:** press **Put its build's
+  back…** or **Put the maker's back…** on the node's **Device** controls, then
+  **Put it back**.
 
 Both keep what the firmware stored. A wipe (`node.wipe`) undoes an update as well,
 and clears everything else on the board with it.
@@ -188,7 +205,7 @@ and clears everything else on the board with it.
 
 :::ways
 ::gui
-**Settings > Firmware > Details**, or the node's **Device** controls.
+**Settings > Firmware > Bootloader**, or the node's **Device** controls.
 ::socket
 ```json
 {"id":1,"method":"firmware.update","params":{"version":"my-fix","board":"RAK_4631","bootloader":"/home/me/boot.zip"}}
@@ -219,5 +236,9 @@ update, and `usb.blank.finish` answers `bootloader` when it kept one.
 | *file* holds a bootloader without its SoftDevice: choose the file that has both, often named with s140 in it | the two are installed together |
 | the package does not carry a SoftDevice and a bootloader | a `.zip` of a bootloader alone, or of an application |
 | this bootloader comes with SoftDevice *version*, and the build is made for another, so the board would not start: choose the bootloader the build's maker names | the firmware starts where a different SoftDevice ends |
-| only an nRF52 board's build runs behind a bootloader of its own: an ESP32 board's is part of its image | see [ESP32 boards](#esp32-boards) |
+| *file* is not an ESP32 bootloader: choose the bootloader.bin its build makes | another kind of file was chosen for an ESP32 build |
+| *file* is an application, not a bootloader: choose the bootloader.bin its build makes | `firmware.bin` was chosen, which sits beside it |
+| *file* is a whole flash image, not a bootloader: add it as a firmware instead | a merged image has its bootloader in it already |
+| *file* is a bootloader for ESP32, and this build is for ESP32-S3 | the two chips start differently |
+| *file* is too large to be a bootloader: it would run into the partition table | the partition table is at `0x8000` |
 | *node* is running *build* right now: stop it first | a build is changed while nothing runs it. The node's own **Choose bootloader…** restarts it for you |

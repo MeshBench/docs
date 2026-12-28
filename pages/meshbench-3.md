@@ -933,11 +933,13 @@ says so.
 The screen is read only while the group is open and the window is showing.
 The verb is `board.screenshot`.
 
-![A T-Deck's display, clicked to touch it, with its trackball button underneath](images/v3-touch.png)
+![A T-Deck's display, clicked to touch it, with its trackball click and four arrow buttons underneath](images/v3-touch.png)
 
 A board with a touch screen is touched by clicking the picture, and a drag
 across it is a finger drawn across the panel. Where the board has a keyboard,
-click the picture first and type: Enter and Backspace go too. The line under
+click the picture first and type: Enter and Backspace go too. A T-Deck's
+trackball rolls a step for each press of an arrow key, and Shift+Enter clicks it;
+the arrow buttons under the picture do the same. The line under
 the picture says which of the two the board has. The buttons under it are the
 board's own. Each is held for as long as the
 mouse holds it, because firmware tells a press from a long press: on many

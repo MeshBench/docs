@@ -137,9 +137,49 @@ run here. MeshCore's own releases, the builds for this computer, and five
 projects come with MeshBench: jhuebert, EasySkyMesh, wadamesh, ZephCore,
 which is MeshCore on Zephyr instead of Arduino, and mesh-rs, which is MeshCore
 written in Rust. **Add a source…** takes a
-GitHub owner and name, or a folder; [where firmware comes
+GitHub owner and name, a publisher's web page, or a folder; [where firmware comes
 from](meshbench-3.html#where-firmware-comes-from) has the steps and what it
 refuses.
+
+### Change a source
+
+Press **Edit** on any source, one that comes with MeshBench included
+(`firmware.source.edit`). Its boxes hold what it is made of, so an existing
+source is also the example to write a new one from.
+
+![A source open for editing: its address, its name, what is different about it, and Include pre-releases](images/v3-source-edit.png)
+
+| box | what goes in it |
+|---|---|
+| GitHub owner/name, a web page, or a folder | `jhuebert/MeshCore`, a page's `https://` address, or a folder of builds |
+| Call it | the name shown on its builds |
+| What is different about it | a few words, shown here |
+| Include pre-releases | offers a GitHub repository's pre-releases as well |
+
+A new address is checked as soon as it is saved. Builds already downloaded stay.
+**Put back as it came** undoes every change to a source that comes with
+MeshBench. The addresses of MeshCore and **For this computer** stay as they are,
+because their builds are filed as MeshCore's own.
+
+### What a source has to publish
+
+Files are read by their names, as MeshCore names them: the board, the program,
+then the version.
+
+```
+Heltec_v3_repeater-v1.19.0-merged.bin
+RAK_4631_companion_radio_ble-v1.19.0.uf2
+```
+
+| part | what it can be |
+|---|---|
+| board | the PlatformIO environment's board name, as in MeshCore's own releases |
+| program | `repeater`, `companion_radio`, `room_server` or `sensor`, then `_ble`, `_usb` or anything else that tells two builds apart |
+| file | for an ESP32 the merged `.bin`, for an nRF52 the `.uf2` |
+
+The names ZephCore gives its Zephyr builds are read too. A file named another way is
+left off the shelf, and can still be [added by hand](#getting-a-build-in-from-outside). A web page is read when it lists
+its files the way mesh-rs's does, each with its size and SHA-256.
 
 ### mesh-rs
 
@@ -278,7 +318,8 @@ change**, **Reload now**.
 ## A build that needs its own bootloader
 
 A build runs behind the bootloader its board's maker ships, or behind one of its
-own that is kept with it. **Details** on a build has the choice, under **Needs**.
+own that is kept with it. **Bootloader** on a build has the choice, for every
+emulated board.
 [Custom bootloaders](custom-bootloaders.html) has that and every other way to put
 one on a board.
 

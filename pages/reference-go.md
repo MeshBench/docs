@@ -606,7 +606,7 @@ Firmware is the library. Live.
 
 ### `(f Firmware) AddSource(ctx context.Context, where, name string) (string, error)`
 
-AddSource adds a GitHub owner/name or a folder, and returns its id.
+AddSource adds a GitHub owner/name, a web page or a folder, and returns its id.
 
 ### `(f Firmware) Blank(ctx context.Context, board string) (string, error)`
 
@@ -665,6 +665,10 @@ Devices is every device a build exists for, this computer first.
 ### `(f Firmware) Download(ctx context.Context, role, version string, board Board) error`
 
 Download fetches one. It returns once the download has been asked for, not once it has landed: wait on the job. role is a plain string here and a Role everywhere else, deliberately: this one may be spelt as a published release asset spells it ("repeater"), which the workbench turns into the application name, as it does at every verb.
+
+### `(f Firmware) EditSource(ctx context.Context, id string, changes map[string]any) error`
+
+EditSource changes a source: where, name, note or pre (its pre-releases). What is left out stays, and reset puts a listed one back as it came.
 
 ### `(f Firmware) Fetch(ctx context.Context, source, file, version string) error`
 
