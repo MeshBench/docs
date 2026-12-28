@@ -73,6 +73,7 @@ At firmware start each node is given, in order:
 
 ```
 set name <the node's name on the map>
+set radio <MHz>,<kHz>,<sf>,<cr> / tempradio <the same>,1440
 time <the scenario's epoch, not the wall clock>
 set lat <lat> / set lon <lon>
 region put <r> / region allowf <r>   (for each region it holds)
@@ -80,6 +81,10 @@ region save
 region default <its default scope>
 set flood.max.advert <cap>
 ```
+
+`set radio` is stored and used from the next boot, so `tempradio` follows it to
+change the radio at once. A companion has no console and is sent the same settings
+as a companion frame.
 
 The clock comes from the scenario rather than the host so that runs stay
 reproducible. Regions come from the node itself, because they were observed from
@@ -110,7 +115,7 @@ real traffic and are a fact about that node.
   <text x="48" y="220" font-size="11.5" font-weight="600" fill="var(--ink)" font-family="var(--mono)">set flood.max.advert</text>
   <text x="280" y="220" font-size="11" fill="var(--dim)">a hop ceiling on adverts</text>
 </svg>
-<figcaption>Seven console lines, issued in this order at every firmware start.
+<figcaption>The main console lines, issued in this order at every firmware start.
 Before them a node is not broken - and not useful either.</figcaption>
 </figure>
 

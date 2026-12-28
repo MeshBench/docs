@@ -380,11 +380,18 @@ it** in its right-click menu. **Whole map**, or Escape, goes back.
 
 A node is told a few things each time it starts, as somebody setting one up by
 hand would type them. Settings, **Boot settings** says what (`provisioning.set`):
-its name, position and clock; a region named after the study area, and whether to
+its name, position and clock; the network's radio settings; a region named after the study area, and whether to
 send under it; how far its adverts are passed on and how often it sends one; the
 size of the path hash; loop detection;
 listening before sending; and any commands of your own, one a line. What one
 node will be told is in its Device group (`node.provisioning`).
+
+**Tell it the network's radio settings** puts each node on the network's
+frequency, bandwidth, spreading factor and coding rate. With it off, a node
+starts on whatever its build or its saved settings say. A published companion
+image on a board is not told: the app that connects to it sets its radio. The
+run always follows what each radio is set to, and the Radio group says where a
+node differs from the network.
 
 A change is for the next start. **Send to them now** gives the same list to the
 nodes already running (`provisioning.apply`). Builds that are not MeshCore are
