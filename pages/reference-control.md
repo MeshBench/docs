@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 364 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 366 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -80,7 +80,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.clock`](#sim-clock) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
 
-**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.build_ref`](#firmware-build-ref) · [`firmware.build_result`](#firmware-build-result) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.built_record`](#firmware-built-record) · [`firmware.choices`](#firmware-choices) · [`firmware.comeback`](#firmware-comeback) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.devices`](#firmware-devices) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.fleet`](#firmware-fleet) · [`firmware.import`](#firmware-import) · [`firmware.import_many`](#firmware-import-many) · [`firmware.inspect`](#firmware-inspect) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.reload`](#firmware-reload) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.shelf`](#firmware-shelf) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.edit`](#firmware-source-edit) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.watch`](#firmware-watch) · [`firmware.watching`](#firmware-watching) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
+**Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.build_ref`](#firmware-build-ref) · [`firmware.build_result`](#firmware-build-result) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.built_record`](#firmware-built-record) · [`firmware.choices`](#firmware-choices) · [`firmware.comeback`](#firmware-comeback) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.devices`](#firmware-devices) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.fleet`](#firmware-fleet) · [`firmware.import`](#firmware-import) · [`firmware.import_many`](#firmware-import-many) · [`firmware.inspect`](#firmware-inspect) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.reload`](#firmware-reload) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.shelf`](#firmware-shelf) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.edit`](#firmware-source-edit) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.names`](#firmware-source-names) · [`firmware.source.needs`](#firmware-source-needs) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.watch`](#firmware-watch) · [`firmware.watching`](#firmware-watching) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
 
 **Console and fleet** - [`console.cli`](#console-cli) · [`console.read`](#console-read) · [`console.type`](#console-type) · [`fleet.replies`](#fleet-replies) · [`fleet.send`](#fleet-send)
 
@@ -3172,10 +3172,11 @@ Change a firmware source, one that comes with MeshBench included, or put one of 
 | `where` | string | optional | its new address: a GitHub owner/name, a web page or a folder; refused when another source has it, and for MeshCore's own two, whose builds are filed as MeshCore's |
 | `name` | string | optional | what to call it; empty, the repository, the page's site or the folder's name |
 | `note` | string | optional | a few words on what is different about it |
+| `matches` | object | optional | which board each name the source publishes is, taking the place of the whole list: [{name, device, role, variant}]. device is a board's profile name, or none for a name that is no board MeshBench has; role and variant are for a file whose name does not say what program it is. [] goes back to what MeshBench takes the names for; refused for a board there is none of and for one name given twice |
 | `pre` | bool | optional | include its pre-releases |
 | `reset` | bool | optional | put a source that comes with MeshBench back as it came, and ignore the rest; refused for an added one |
 
-**Answers** `id`, `name`, `kind`, `changed`. What is left out stays as it is. The id stays too, because the builds fetched from the source are filed under it. A new address is checked at once and what was read from the old one is forgotten; builds already fetched stay in the library. `changed` is whether a source that comes with MeshBench now differs from how it came.
+**Answers** `id`, `name`, `kind`, `changed`. What is left out stays as it is. The id stays too, because the builds fetched from the source are filed under it. A new address is checked at once and what was read from the old one is forgotten; builds already fetched stay in the library. `changed` is whether a source that comes with MeshBench now differs from how it came. firmware.source.names lists the names there are to match.
 
 **Example** - offer jhuebert's pre-releases as well
 
@@ -3222,6 +3223,56 @@ Put a fetched build into the library once its download has landed.
 **Answers** Handed the build and the file by the fetch itself, and anything else is refused. It answers nothing; where the build went, or why it did not, goes to the status line.
 
 **Client** none: a source fetch reporting back to the store
+
+### `firmware.source.names`
+
+List every name a source publishes its builds under, and the board each is taken for.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `source` | string | required, primary | the source's id |
+
+**Answers** `source`, `names`, `count`. Each name has `device`, the board it is now, `usual`, the one MeshBench takes it for by itself, both empty where there is none, and `set`, whether somebody chose it. `unread` marks a file whose name does not say what program it is: it is offered as a build once firmware.source.edit gives it a device and a role. `files` is how many builds carry the name and `example` one of them. Those somebody chose come first, then those that are no board yet. Read from what the source last answered, so it costs no network.
+
+**Example** - see which of mesh-rs's boards MeshBench knows
+
+```json
+{"id":1,"method":"firmware.source.names","params":"mesh-rs"}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.source_names(source)`
+
+### `firmware.source.needs`
+
+Say what one of a source's programs needs on a board, for every build of it fetched from now on.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `source` | string | required, primary | the source's id |
+| `name` | string | required | the board as the source publishes it, `board` in firmware.builds |
+| `role` | string | optional | the program, such as simple_repeater |
+| `variant` | string | optional | what its name adds, such as ble |
+| `device` | string | optional | the board that name is, for every program published under it, or none; absent leaves it |
+| `bootloader` | string | optional | the file its builds start behind: a .zip or .hex for an nRF52, a bootloader.bin for an ESP32. Empty goes back to the usual one; absent leaves it. Refused where there is no such file or it is the wrong kind for the board |
+| `card_required` | bool | optional | whether a node running it is always given a memory card; absent leaves it |
+
+**Answers** `source`, `name`, `bootloader`, `card_required`. Builds already in the library stay as they are: change one of those with firmware.update. The bootloader is checked against each build as it is fetched, and one that does not go with it is left off and said so on the status line.
+
+**Example** - start every jhuebert repeater for a Heltec V3 behind a bootloader of your own
+
+```json
+{"id":1,"method":"firmware.source.needs","params":{"bootloader":"~/esp/bootloader.bin","name":"Heltec_v3","role":"simple_repeater","source":"jhuebert"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.firmware.source_needs(source, name, **needs)`
 
 ### `firmware.source.remove`
 

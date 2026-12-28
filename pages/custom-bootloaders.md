@@ -60,16 +60,19 @@ starts where the SoftDevice ends:
 1. Put the firmware in the library: **Settings > Firmware**, then **Add your
    own**. [Getting a build in from outside](firmware-library.html#getting-a-build-in-from-outside)
    has the steps.
-2. Press **Bootloader** on it.
-3. Press **Choose bootloader…** and pick the file.
+2. Press **Edit** on it.
+3. Beside **Bootloader**, press **Choose bootloader…** and pick the file.
 
-![A T-Deck build with Bootloader pressed: its own bootloader.bin, with Choose bootloader and Use the image's beside it](images/build-needs-bootloader.png)
+![A T-Deck build with Edit pressed: its board, its type, and its bootloader with Choose bootloader beside it](images/build-needs-bootloader.png)
 
 Every node given the build starts behind that bootloader. MeshBench keeps a copy,
 so the build still runs if your file moves. A build with nothing chosen says **The
 one in its image** on an ESP32 and **The maker's bootloader** on an nRF52, and
-**Use the image's** or **Use the maker's** goes back to it. **Details** has the
-same choice.
+**Use the image's** or **Use the maker's** goes back to it.
+
+A build from a source can be given one before it is downloaded, the same way. It
+goes with every later release of that program for that board. One that does not
+fit a build is left off when it is downloaded, and MeshBench says so.
 
 Stop the nodes running a build before changing it. To change it under a running
 node, use the next way.
@@ -192,7 +195,7 @@ the flash image too, so there are three more ways to bring your own:
 
 ## Going back
 
-- **A bootloader chosen for a build:** press **Bootloader** on the build, then
+- **A bootloader chosen for a build:** press **Edit** on the build, then
   **Use the image's** or **Use the maker's**.
 - **A bootloader flashed or installed by an update:** press **Put its build's
   back…** or **Put the maker's back…** on the node's **Device** controls, then
@@ -205,7 +208,7 @@ and clears everything else on the board with it.
 
 :::ways
 ::gui
-**Settings > Firmware > Bootloader**, or the node's **Device** controls.
+**Edit** on a build under **Settings > Firmware**, or the node's **Device** controls.
 ::socket
 ```json
 {"id":1,"method":"firmware.update","params":{"version":"my-fix","board":"RAK_4631","bootloader":"/home/me/boot.zip"}}

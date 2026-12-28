@@ -732,6 +732,14 @@ Shelf is the builds for a device ("" for all, "this computer" for builds that ru
 
 SourceBuilds is every build the sources offer for a device ("" for all, "this computer" for builds that run here), and role ("" for any). Builds only real hardware can run are left out unless flashOnly.
 
+### `(f Firmware) SourceNames(ctx context.Context, id string) ([]map[string]any, error)`
+
+SourceNames is every name a source publishes under, and the board each is.
+
+### `(f Firmware) SourceNeeds(ctx context.Context, id, name string, needs map[string]any) error`
+
+SourceNeeds says what a source's builds for a board need: role and variant pick the program, then device, bootloader or card_required.
+
 ### `(f Firmware) Sources(ctx context.Context) ([]map[string]any, error)`
 
 Sources lists every source and what was last read from each.

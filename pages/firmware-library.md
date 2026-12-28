@@ -103,8 +103,26 @@ falls behind the clock on the wall, which reads as a mesh gone quiet.
 A build never changes what a node is. A companion is not offered a repeater's
 build, and the panel says when no node of that role is on the network.
 
-**Details** on a downloaded build shows its file, removes it from this
-computer, and holds what MeshBench has been told about it.
+### What a build needs
+
+**Edit** on a build holds what MeshBench has been told about it. It is there
+before the build is downloaded too, and on a build only real hardware can run,
+where giving it a board can be all it needs.
+
+| setting | what it does |
+|---|---|
+| Board | the board the build is for |
+| Type | the program it is. On a downloaded build only |
+| Bootloader | what the board starts it behind: the usual one, or [a file of your own](custom-bootloaders.html) |
+| A card to start | gives every node running it a memory card |
+
+What is set before a download is kept for every build of that program for that
+board from the same source, later releases too (`firmware.source.needs`). On a
+downloaded build, **Same board, bootloader and card for later releases** does
+that as well as changing the build (`firmware.update`).
+
+On a downloaded build, **Edit** also has its name, notes and file, and
+**Delete**, which removes it from this computer.
 
 ### Finding a build for one node
 
@@ -156,6 +174,29 @@ source is also the example to write a new one from.
 | What is different about it | a few words, shown here |
 | Include pre-releases | offers a GitHub repository's pre-releases as well |
 
+### Match names to boards
+
+**Boards**, under **Edit**, lists every name the source gives its builds and the
+board each one is (`firmware.source.names`). MeshBench matches the names it
+knows. Those it does not know say **Choose a board…**, and their builds cannot
+run until they have one.
+
+- **To change one,** pick another board beside it. **Not a board here** keeps its
+  builds from being offered for any. **Undo** goes back to what MeshBench made
+  of the name.
+- **To add your own,** press **Add a match**, type the name as the source writes
+  it, and pick the board. It counts for builds the source has yet to publish.
+- **A file whose name does not say what it is** has a second box. Pick its board,
+  then what it is, such as **Repeater**.
+
+Press **Save**. Builds matched by hand carry the source's name for them, so two
+names matched to one board stay two builds.
+
+A build made for another board starts only where the two have the same chip and
+wiring. Matching it does not change what is in it.
+
+### After a change
+
 A new address is checked as soon as it is saved. Builds already downloaded stay.
 **Put back as it came** undoes every change to a source that comes with
 MeshBench. The addresses of MeshCore and **For this computer** stay as they are,
@@ -178,8 +219,12 @@ RAK_4631_companion_radio_ble-v1.19.0.uf2
 | file | for an ESP32 the merged `.bin`, for an nRF52 the `.uf2` |
 
 The names ZephCore gives its Zephyr builds are read too. A file named another way is
-left off the shelf, and can still be [added by hand](#getting-a-build-in-from-outside). A web page is read when it lists
-its files the way mesh-rs's does, each with its size and SHA-256.
+listed under **Boards** in the source's **Edit**, to be [given a board and a
+type](#match-names-to-boards).
+
+A web page is read for its links to `.bin`, `.uf2` and `.zip` files kept on the
+same site. A download is checked against its SHA-256 only where the page gives
+one, as mesh-rs's does.
 
 ### mesh-rs
 
@@ -318,8 +363,8 @@ change**, **Reload now**.
 ## A build that needs its own bootloader
 
 A build runs behind the bootloader its board's maker ships, or behind one of its
-own that is kept with it. **Bootloader** on a build has the choice, for every
-emulated board.
+own that is kept with it. **Edit** on a build has the choice, for every emulated
+board.
 [Custom bootloaders](custom-bootloaders.html) has that and every other way to put
 one on a board.
 

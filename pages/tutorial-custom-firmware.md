@@ -47,12 +47,16 @@ From here it is a node like any other: read its **Console**, measure its
 ## 4. Add a source of your own
 
 **Sources**, at the top of the firmware library, lists where builds come from.
-Press **Add a source…** and give it one of two things:
+Press **Add a source…** and give it one of three things:
 
 - a GitHub repository that publishes releases, as `owner/name`
+- a web page that links to firmware files
 - a folder on this computer. A PlatformIO checkout works as it is
 
 ![A checkout added beside the published sources](images/tut-own-sources.png)
+
+Where a build names a board MeshBench does not know, press **Edit** on the source
+and [pick the board](firmware-library.html#match-names-to-boards).
 
 Press **See builds**, then **Download** or, for a folder, **Add**. GitHub is asked
 only when you press **Check**. A folder is read every time, so a build made a
