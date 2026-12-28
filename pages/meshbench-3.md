@@ -74,7 +74,8 @@ to paste into Python. **Help › Script commands** lists every command by mode.
 ### The strip under the map
 
 From the left: zoom, and **Fit the network**; a scale bar; a button for each
-layer drawn; the map style; which nodes are drawn at full strength, the rest
+layer drawn, with **Study area** for the dashed outline of the area being
+studied, which starts off; the map style; which nodes are drawn at full strength, the rest
 being dimmed; coverage and routes while there are any; **Fast physics** or
 **Full chain** (`rf.toggle`); a picture of the map; and the map in its own
 window.
@@ -1094,7 +1095,8 @@ to ask, then press **Draw**:
 - **What one node reaches** draws one node's reach over its own 60 km square
   (`coverage.compute`).
 - **Where anything is heard** draws the best answer from any repeater or room
-  server, over the whole network (`coverage.map`).
+  server, over the whole network and 60 km round every station, or over **What
+  is on screen** (`coverage.map`).
 - **A planning question** draws where a new repeater would help and where one
   failure would hurt (`coverage.start`).
 
@@ -1119,8 +1121,18 @@ ground one failure would cut off
 (`coverage.totals`).
 
 A large network takes a while. The panel counts the rows as they are done, and
-**Run**, **Events and jobs** stops it. The size of the picture in cells is
-**Coverage detail** in Settings, Map and ground.
+**Stop** ends it, leaving the map as it was.
+
+**Detail** is how many squares the picture has along its long side, from 240 to
+3840 (`coverage.resolution`). Twice as many take about four times as long. Once
+drawn, the panel says how wide one square is on the ground. For the smallest
+squares, zoom in and set **Area** to **What is on screen**: the same number of
+squares then covers less ground. One node's own coverage is never drawn with
+fewer than 800, and 3840 needs about 3 GB of free memory.
+
+**Hide** takes the picture off the map and keeps it, and **Show** puts it back.
+The **Coverage** button in the strip under the map does the same (`map.layer`).
+**Clear** removes it (`coverage.clear`).
 
 **Count the buildings** fetches the houses around the nodes, once, and draws the
 same question again with what the walls cost (`environ.fetch`). **Leave

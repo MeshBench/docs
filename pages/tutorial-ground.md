@@ -59,7 +59,8 @@ and press **Find**.
 ![Two places with the same name](images/tut-ground-find.png)
 
 Where two places share a name, each says what it is. Press **Add** beside the
-right one. Its outline is drawn on the map as a dashed line, and pressing its
+right one. Its outline appears on the map as a dashed line, which the **Study area** button
+under the map hides and shows. Pressing its
 name brings all of it into view. Several areas can be added together, and
 **From file** takes an outline from a GeoJSON file.
 
