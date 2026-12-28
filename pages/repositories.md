@@ -12,8 +12,7 @@ it is.
 | `MeshBench/meshcore-native` | host builds of MeshCore, the virtual SX1262, the bridge and `radioserver` |
 | `MeshBench/docs` | this site |
 | `MeshBench/meshbench-reports` | published studies |
-| `MeshBench/meshbench-scripting-skills` | [agent skills](agent-skills.html) for driving and scripting a workbench |
-| `MeshBench/meshbench-dev-skills` | [agent skills](agent-skills.html) for developing MeshBench |
+| `MeshBench/agent-skills` | [agent skills](agent-skills.html) for driving and scripting a workbench |
 | `MeshBench/qemu` | QEMU with an SX1262 device |
 | `MeshBench/tlib` | the CPU library, with the SEVONPEND fix |
 | `MeshBench/renode-infrastructure` | the C# half of that fix |

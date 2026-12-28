@@ -8,8 +8,8 @@ step of an import decides whether the mesh relays anything at all. That is the
 knowledge MeshBench ships as agent skills.
 
 Three skills are maintained beside the code, in `.claude/skills/` in the
-MeshBench repository, and mirrored into two standalone repositories so they can
-be installed by an agent working somewhere else.
+MeshBench repository. The two for using MeshBench are also published in their
+own repository, so they can be installed by an agent working somewhere else.
 
 ## What a skill is
 
@@ -27,9 +27,9 @@ version control, with no runtime and nothing to install.
 
 | Skill | Loads when | Repository |
 |---|---|---|
-| `meshcoresim` | driving the simulator to answer an RF or mesh question: link viability, coverage, why a packet missed, a firmware A/B | [`meshbench-scripting-skills`](https://github.com/MeshBench/meshbench-scripting-skills) |
-| `meshbench-scripting` | writing or debugging a script that opens a session, brings a mesh up and waits for it | [`meshbench-scripting-skills`](https://github.com/MeshBench/meshbench-scripting-skills) |
-| `wb2-design-language` | building or changing a Gio panel, control, menu or map drawing | [`meshbench-dev-skills`](https://github.com/MeshBench/meshbench-dev-skills) |
+| `meshcoresim` (`meshbench-driving` in `agent-skills`) | driving the simulator to answer an RF or mesh question: link viability, coverage, why a packet missed, a firmware A/B | [`agent-skills`](https://github.com/MeshBench/agent-skills) |
+| `meshbench-scripting` | writing or debugging a script that opens a session, brings a mesh up and waits for it | [`agent-skills`](https://github.com/MeshBench/agent-skills) |
+| `wb2-design-language` | building or changing a Gio panel, control, menu or map drawing | [`meshbench`](https://github.com/MeshBench/meshbench/tree/main/.claude/skills) |
 
 The split is by audience. The first two are for using MeshBench from outside,
 and are useful to anyone driving a workbench. The third is for changing
@@ -65,8 +65,7 @@ Every agent below reads the same `SKILL.md`. What differs is only the directory
 it looks in.
 
 ```console
-git clone https://github.com/MeshBench/meshbench-scripting-skills
-git clone https://github.com/MeshBench/meshbench-dev-skills
+git clone https://github.com/MeshBench/agent-skills
 ```
 
 Then copy the skill directories from `skills/` into whichever of these the
@@ -94,7 +93,7 @@ update with `git pull` rather than by copying again.
 
 ```console
 mkdir -p ~/.agents/skills
-ln -s "$PWD/meshbench-scripting-skills/skills/meshbench-scripting" ~/.agents/skills/
+ln -s "$PWD/agent-skills/skills/meshbench-scripting" ~/.agents/skills/
 ```
 
 Claude Code, Cursor, Gemini CLI and Codex all resolve a symbolic link and read
