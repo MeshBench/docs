@@ -272,6 +272,12 @@ where there is a way on, has the button for it. The ones met most often:
 | *no town or area called … was found* | check the spelling, or try a bigger place nearby |
 | *The background map cannot be reached* | nothing, unless the map is wanted: nodes, links and results do not need it. **Try again** fetches it |
 | *Map squares missing* | nothing, unless those squares are wanted: each was asked for five times, and shows a coarser picture or none. **Try again** asks for them once more |
+
+Topographic and satellite tiles, and the heights the hills are drawn from, are kept
+on the computer once fetched, so ground already looked at draws with no network. A
+kept tile is asked for again after a month. **Settings > Resources** has their
+size, under **map tiles**, and removes them. The Dark map needs the network for
+ground it has not shown lately.
 | *MeshBench is not allowed to write in …*, or *there is no folder … to save it in* | save it somewhere else |
 | *the disk … is on is full* | make some room, or save it somewhere else |
 | *… did not start within 90 seconds* | **Start them again**, or **Show me why** |
