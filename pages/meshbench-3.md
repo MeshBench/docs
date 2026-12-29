@@ -961,6 +961,58 @@ on the port, and `companion.raw_reply` gives the firmware's answer to them as
 carries `unsaved` and `lost`, the region lines as the node's panel shows them,
 and `running_firmware` while a node runs a build other than the one pinned.
 
+## Is the board behaving
+
+![The board check on a Heltec V3 whose radio was moved to 868.000 MHz at its console: the frequency is marked wrong and the receive gain worth a look, with the radio, wiring and parts listed underneath](images/v3-board-check.png)
+
+**Board check**, at the top of a node's **Device** group, compares what the node
+should be with what its firmware has done. What a node should be comes from two
+places: the network's radio settings, and the profile of the board it runs on.
+What it is comes from the radio chip's own registers and from the emulator, not
+from what the firmware says about itself. A board's screen can show one
+frequency while its radio is on another, and the check reads the radio.
+
+1. Start the node. A node that is off is listed with what it should have and
+   nothing to compare it with.
+2. Select it and open **Device**. The first line is the answer.
+3. Anything wrong is under it, the worst first, with what it should be, what it
+   is and why that matters. **Compare its radio settings** opens **Radio**, where
+   each setting is beside the network's.
+4. Open **Radio**, **Wiring** or **Parts** for every row. Rest the pointer on a
+   row for its reason.
+
+| Mark | Meaning |
+|---|---|
+| OK | as it should be |
+| Wrong | it cannot work like this: another frequency, no interrupts, an amplifier left out |
+| Worth a look | allowed, and likely to change a result: receive gain on power saving, or a transmit power that is not the network's |
+| Nothing yet | the node is off, still starting, or has not done it, such as an amplifier before the first transmission |
+| Not watched | the part is there and nothing reads it back |
+| Not emulated | the emulator has no model of the part, so nothing the firmware does with it shows |
+
+A node that has just started is not judged for its first 15 seconds of run time.
+Its firmware sets the radio up in steps and is then given the network's settings,
+and passes through several states that would each be a fault if they lasted.
+
+The check says what the radio was told, not how well the node is heard. **Wiring**
+is proven only as far as the radio taking its settings: the lines themselves are
+not measured. A node built for this computer has a radio and no board, so it has
+the **Radio** rows alone. An observer runs no firmware, and `board.check` refuses
+one, saying that it has no board to check.
+
+The same check is in **Focus on**, beside the USB port and the debugger. The verb
+is `board.check`, which answers `summary`, `counts` and `rows`; reading it asks
+the firmware nothing, so it does not disturb a run. The clients have it as
+`device.check()`:
+
+```python
+report = wb.node("Hill").device.check()
+print(report["summary"])
+for row in report["rows"]:
+    if row["verdict"] == "fault":
+        print(row["name"], row["expected"], row["found"])
+```
+
 ## The board's own screen
 
 ![An emulated Heltec V3 on a Breadboard, its display live in its Device controls](images/v3-device.png)
