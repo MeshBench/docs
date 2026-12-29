@@ -226,7 +226,7 @@ read, write and erase completes immediately.
 
 ### Displays
 
-A board's display is drawn in the [board view](board-view.html) when its
+A board's display is drawn on the node's [Device tab](meshbench-3.html) when its
 controller is modelled. Under Renode there are two kinds.
 
 **SPI panels**, an ST7789 and an ST7735, are attached by their clock pin, as
