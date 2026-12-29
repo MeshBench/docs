@@ -481,6 +481,8 @@ observer heard nothing on says so rather than playing silence.
 
 ### Low battery and switching off
 
+![Two repeaters on batteries: the one at 4% is dimmed and labelled switched off by its firmware](images/v3-low-battery.png)
+
 Firmware can protect a battery by refusing to start on a low one: it switches
 the board off until the battery recovers. Two settings on a battery let you
 see that happen on an emulated nRF52 board:
