@@ -826,6 +826,10 @@ Events is what the engine has done. Live.
 
 Dump writes every event held to a file, one JSON object per line.
 
+### `(e Events) Keep(ctx context.Context, count int) error`
+
+Keep sets how many of a run's newest events are kept; 0 keeps them all.
+
 ### `(e Events) Recent(ctx context.Context, limit int) ([]Event, error)`
 
 Recent is the tail.
@@ -1292,6 +1296,9 @@ HeightM float64 `json:"height_m"`
 // PeakDBi is what the pattern manages on its own boresight, before the
 // feedline.
 PeakDBi float64 `json:"peak_dbi"`
+// Measured names a pattern read from its maker's file; Pattern is then
+// "measured".
+Measured string `json:"measured"`
 ```
 
 ### AntennaChange
@@ -1308,6 +1315,8 @@ DowntiltDeg   *float64
 Polarisation  *string
 FeedlineDB    *float64
 HeightM       *float64
+// File is a maker's .msi or .pln file to take the pattern and gain from.
+File string
 ```
 
 ### Assertion

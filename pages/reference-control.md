@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 368 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 375 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -78,7 +78,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.pin`](#bluetooth-pin) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`connect.list`](#connect-list) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
-**Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.clock`](#sim-clock) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring)
+**Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.clock`](#sim-clock) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring) · [`traffic.fetch`](#traffic-fetch) · [`traffic.fetched`](#traffic-fetched) · [`traffic.reading`](#traffic-reading) · [`traffic.status`](#traffic-status) · [`traffic.stop`](#traffic-stop)
 
 **Firmware** - [`firmware.build`](#firmware-build) · [`firmware.build_failed`](#firmware-build-failed) · [`firmware.build_ref`](#firmware-build-ref) · [`firmware.build_result`](#firmware-build-result) · [`firmware.builds`](#firmware-builds) · [`firmware.built`](#firmware-built) · [`firmware.built_record`](#firmware-built-record) · [`firmware.choices`](#firmware-choices) · [`firmware.comeback`](#firmware-comeback) · [`firmware.delete`](#firmware-delete) · [`firmware.details`](#firmware-details) · [`firmware.devices`](#firmware-devices) · [`firmware.download`](#firmware-download) · [`firmware.failed`](#firmware-failed) · [`firmware.fleet`](#firmware-fleet) · [`firmware.import`](#firmware-import) · [`firmware.import_many`](#firmware-import-many) · [`firmware.inspect`](#firmware-inspect) · [`firmware.installed`](#firmware-installed) · [`firmware.library`](#firmware-library) · [`firmware.needed`](#firmware-needed) · [`firmware.pick`](#firmware-pick) · [`firmware.published`](#firmware-published) · [`firmware.reload`](#firmware-reload) · [`firmware.rescan`](#firmware-rescan) · [`firmware.set`](#firmware-set) · [`firmware.shelf`](#firmware-shelf) · [`firmware.source.add`](#firmware-source-add) · [`firmware.source.edit`](#firmware-source-edit) · [`firmware.source.fetch`](#firmware-source-fetch) · [`firmware.source.fetched`](#firmware-source-fetched) · [`firmware.source.names`](#firmware-source-names) · [`firmware.source.needs`](#firmware-source-needs) · [`firmware.source.remove`](#firmware-source-remove) · [`firmware.sources`](#firmware-sources) · [`firmware.sources.check`](#firmware-sources-check) · [`firmware.sources.read`](#firmware-sources-read) · [`firmware.start`](#firmware-start) · [`firmware.started`](#firmware-started) · [`firmware.state`](#firmware-state) · [`firmware.update`](#firmware-update) · [`firmware.watch`](#firmware-watch) · [`firmware.watching`](#firmware-watching) · [`firmware.window`](#firmware-window) · [`firmware.wipe`](#firmware-wipe)
 
@@ -88,7 +88,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Serving to real clients** - [`bench.drop`](#bench-drop) · [`bench.refresh`](#bench-refresh) · [`bench.serve`](#bench-serve) · [`bench.stray`](#bench-stray) · [`radio.deliver`](#radio-deliver) · [`radio.preset`](#radio-preset) · [`sdr.serve`](#sdr-serve) · [`sdr.stop`](#sdr-stop) · [`usb.blank`](#usb-blank) · [`usb.blank.boards`](#usb-blank-boards) · [`usb.blank.finish`](#usb-blank-finish) · [`usb.blank.reset`](#usb-blank-reset) · [`usb.blank.state`](#usb-blank-state) · [`usb.plug`](#usb-plug) · [`usb.plugged`](#usb-plugged) · [`usb.state`](#usb-state)
 
-**Events, packets and capture** - [`capture.file`](#capture-file) · [`capture.open`](#capture-open) · [`capture.stop`](#capture-stop) · [`capture.wireshark`](#capture-wireshark) · [`events.dump`](#events-dump) · [`events.recent`](#events-recent) · [`packet.close`](#packet-close) · [`packet.journey`](#packet-journey) · [`packet.open`](#packet-open) · [`waterfall.capture`](#waterfall-capture)
+**Events, packets and capture** - [`capture.file`](#capture-file) · [`capture.open`](#capture-open) · [`capture.stop`](#capture-stop) · [`capture.wireshark`](#capture-wireshark) · [`events.dump`](#events-dump) · [`events.keep`](#events-keep) · [`events.recent`](#events-recent) · [`packet.close`](#packet-close) · [`packet.journey`](#packet-journey) · [`packet.open`](#packet-open) · [`waterfall.capture`](#waterfall-capture)
 
 **Links, budgets and profiles** - [`budget.for_selection`](#budget-for-selection) · [`link.chain`](#link-chain) · [`link.chain_result`](#link-chain-result) · [`link.chain_set`](#link-chain-set) · [`link.pair`](#link-pair) · [`link.pair_set`](#link-pair-set) · [`link.pin`](#link-pin) · [`link.profile`](#link-profile) · [`link.profile_set`](#link-profile-set) · [`link.result`](#link-result) · [`link.unpin`](#link-unpin) · [`links.recompute`](#links-recompute) · [`links.set`](#links-set) · [`study.margin`](#study-margin)
 
@@ -98,7 +98,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Experiments and sweeps** - [`experiment.base`](#experiment-base) · [`experiment.compare`](#experiment-compare) · [`experiment.define`](#experiment-define) · [`experiment.export`](#experiment-export) · [`experiment.finished`](#experiment-finished) · [`experiment.results`](#experiment-results) · [`experiment.seeds`](#experiment-seeds) · [`experiment.senders`](#experiment-senders) · [`experiment.start`](#experiment-start) · [`experiment.state`](#experiment-state) · [`experiment.stop`](#experiment-stop) · [`experiment.vary`](#experiment-vary) · [`sweep.results`](#sweep-results) · [`sweep.run`](#sweep-run) · [`sweep.set`](#sweep-set)
 
-**Validation** - [`validate.calibrate`](#validate-calibrate) · [`validate.compare`](#validate-compare) · [`validate.failed`](#validate-failed) · [`validate.fetch`](#validate-fetch) · [`validate.uncalibrate`](#validate-uncalibrate)
+**Validation** - [`validate.calibrate`](#validate-calibrate) · [`validate.compare`](#validate-compare) · [`validate.failed`](#validate-failed) · [`validate.fetch`](#validate-fetch) · [`validate.listened`](#validate-listened) · [`validate.uncalibrate`](#validate-uncalibrate)
 
 **The radio model** - [`environ.failed`](#environ-failed) · [`environ.fetch`](#environ-fetch) · [`environ.fetched`](#environ-fetched) · [`environ.list`](#environ-list) · [`rf.environment`](#rf-environment) · [`rf.excess_loss`](#rf-excess-loss) · [`rf.mode`](#rf-mode) · [`rf.realism`](#rf-realism) · [`rf.toggle`](#rf-toggle)
 
@@ -570,7 +570,7 @@ Report what one node's antenna is and which way it points.
 |---|---|---|---|
 | `node` | string | required, primary | the node to ask about |
 
-**Answers** `node`, `pattern`, `gain_dbi_peak`, `beamwidth_deg`, `front_to_back_db`, `bearing_deg`, `downtilt_deg`, `polarisation`, `feedline_db`, `height_m`, `peak_dbi`. The same words the verb that sets an antenna takes, so what comes back can be handed straight back in. A node carrying no antenna answers with an empty `pattern` and `peak_dbi` zero rather than as an omni at 0 dBi, which in a table of numbers those two would otherwise share. Both gain figures are the peak along boresight; what a given link is actually worth is the pattern read along the bearing to the far end, and differs in each direction.
+**Answers** `node`, `pattern`, `gain_dbi_peak`, `beamwidth_deg`, `front_to_back_db`, `bearing_deg`, `downtilt_deg`, `polarisation`, `feedline_db`, `height_m`, `peak_dbi`, `measured`. The same words the verb that sets an antenna takes, so what comes back can be handed straight back in. A node carrying no antenna answers with an empty `pattern` and `peak_dbi` zero rather than as an omni at 0 dBi, which in a table of numbers those two would otherwise share. Both gain figures are the peak along boresight; what a given link is actually worth is the pattern read along the bearing to the far end, and differs in each direction. `measured` is the name of the pattern read from a file, and empty for any other sort.
 
 **Example** - ask what a node stands under and where it faces
 
@@ -1387,8 +1387,9 @@ Choose and aim the antenna on one node, on a kind, or on every node.
 | `polarisation` | string | optional | vertical, horizontal or circular |
 | `feedline_db` | number | optional | cable and connector loss, as a positive number |
 | `height_m` | number | optional | how high the antenna stands above the ground, in metres, up to 1000 |
+| `file` | string | optional | a maker's .msi or .pln antenna file, whose measured pattern and gain it takes |
 
-**Answers** `nodes`, `pattern`, `gain_dbi_peak`, `beamwidth_deg`, `front_to_back_db`, `bearing_deg`, `downtilt_deg`, `polarisation`, `feedline_db`, `height_m`. What the last matched node now carries, with `nodes` for how many were changed and no node name, because the answer is about a selection rather than one node. Each field named replaces one part of the antenna already there, so a collinear switched to a yagi keeps the gain figure somebody chose. Setting one rebuilds the engine over the changed nodes and re-measures every link: the cached look angles belong to the antenna that used to be there. Refused where a named node is unknown, where a pattern or a polarisation is not one the model prices, and where the filters leave no node at all.
+**Answers** `nodes`, `pattern`, `gain_dbi_peak`, `beamwidth_deg`, `front_to_back_db`, `bearing_deg`, `downtilt_deg`, `polarisation`, `feedline_db`, `height_m`, `measured`. What the last matched node now carries, with `nodes` for how many were changed and no node name, because the answer is about a selection rather than one node. Each field named replaces one part of the antenna already there, so a collinear switched to a yagi keeps the gain figure somebody chose. Setting one rebuilds the engine over the changed nodes and re-measures every link: the cached look angles belong to the antenna that used to be there. Refused where a named node is unknown, where a pattern or a polarisation is not one the model prices, and where the filters leave no node at all. A `file` gives the antenna its maker measured: the pattern becomes `measured` and is kept in the project, so the file is not needed again. `gain_dbi_peak` beside it replaces the gain in the file.
 
 **Example** - stand a yagi on the hill, facing down the Forth
 
@@ -2634,6 +2635,95 @@ Allow boards whose wiring nobody has watched boot to run anyway, which is the on
 ```
 
 **Client** `wb.sim.unverified_wiring = bool`
+
+### `traffic.fetch`
+
+Read the last hours of a real network's packets from CoreScope, and carry them here from this moment of the run.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `url` | string | optional, primary | the CoreScope site; absent means the one last looked at for an import |
+| `hours` | number | optional | how far back to read, up to 24; 6 when absent. It plays for as long in the run |
+
+**Answers** `url`, `hours`, `reading`. Answers at once; traffic.status says when it has been read. Each flood is handed to the first repeater here that carried it, whose firmware forwards it by its own rules, so read the regions first. A directed packet is sent once by each repeater here on its route. Traces, and adverts from nodes that are here, are left out. Refused with no imported nodes, and while another read is going.
+
+**Example** - make an import as busy as the real network
+
+```json
+{"id":1,"method":"traffic.fetch","params":{"hours":6,"url":"https://corescope.scotmesh.net"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.traffic.fetch(url, hours=)`
+
+Planned, not written: no client defines `wb.traffic` yet - carrying the real network's own packets. Call the verb itself in the meantime.
+
+### `traffic.fetched`
+
+**The workbench's own callback. The socket refuses it.**
+
+Take the traffic a worker read.
+
+**Takes** nothing.
+
+**Answers** Internal: the socket cannot reach it.
+
+**Client** none: the network's traffic arriving from CoreScope
+
+### `traffic.reading`
+
+**The workbench's own callback. The socket refuses it.**
+
+Show how far a traffic read has got.
+
+**Takes** nothing.
+
+**Answers** Internal: only the read itself reports this.
+
+**Client** none: a traffic read reporting how far it has got
+
+### `traffic.status`
+
+How much real traffic there is to carry, and how much of it has been.
+
+**Takes** nothing.
+
+**Answers** `url`, `hours`, `total`, `sent`, `nodes`, `per_hour`, `reading`, `failed`. total is zero when nothing is loaded. nodes is how many repeaters here are given any, and failed is why the last read did not work.
+
+**Example** - see how far the traffic has got
+
+```json
+{"id":1,"method":"traffic.status","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.traffic.status()`
+
+Planned, not written: no client defines `wb.traffic` yet - carrying the real network's own packets. Call the verb itself in the meantime.
+
+### `traffic.stop`
+
+Stop carrying the real network's traffic and forget it.
+
+**Takes** nothing.
+
+**Answers** `url`, `hours`, `total`, `sent`, `nodes`, `per_hour`, `reading`, `failed`. Packets already carried stay carried.
+
+**Example** - go back to a quiet network
+
+```json
+{"id":1,"method":"traffic.stop","params":{}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.traffic.stop()`
+
+Planned, not written: no client defines `wb.traffic` yet - carrying the real network's own packets. Call the verb itself in the meantime.
 
 ## Firmware
 
@@ -4477,6 +4567,26 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 **Client** `wb.events.dump(path)`
 
+### `events.keep`
+
+Say how many of a run's newest events to keep, and report it either way.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `count` | number | optional | how many, 10000 or more; 0 keeps every one; omit to read it without changing it |
+
+**Answers** `count`, `kept`, `dropped`. `count` is 2,000,000 until it is set, about 1 GB of memory and a day of a busy network of 56. Once a run has a quarter more than that, the oldest go, and with them what each receiver made of their packets. Counts, scores, checks and the event log on disk still cover the whole run. `kept` and `dropped` are of the run so far. It is a preference, so it holds for later runs.
+
+**Example** - use less memory on a long run
+
+```json
+{"id":1,"method":"events.keep","params":{"count":500000}}
+```
+
+**Client** `wb.events.keep()`
+
 ### `events.recent`
 
 Read the end of the event log, which is what a caller polls a run with rather than asking for the whole thing every second.
@@ -5964,7 +6074,7 @@ Pull what a real deployment actually heard and hand it to the comparison, which 
 | `url` | string | optional, primary | the CoreScope base URL to ask; absent falls back to the source set with import.set_source, and is refused when there is no source either way |
 | `hours` | number | optional | how far back to ask for, from a minute to a year; absent is a day, and a value outside that range or not a number is refused rather than quietly made a day |
 
-**Answers** `fetching`, `hours`. It answers the moment the fetch starts, not with anything fetched. The comparison lands later through the internal `validate.compare`, and every way it can come to nothing - neither endpoint answering, observations carrying keys from another network, no SNR in the window - through `validate.failed` on the status line. This is the one verb here that goes to the network.
+**Answers** `fetching`, `hours`. It answers the moment the fetch starts, not with anything fetched. The comparison lands later through the internal `validate.compare`, and every way it can come to nothing - neither endpoint answering, observations carrying keys from another network, no SNR in the window - through `validate.failed` on the status line. Where the source lists every copy each observer heard, it also checks which links work: `ui.state` then carries `link_check`, and validate.calibrate with its `even_loss_db` gets as many links wrong each way. This is the one verb here that goes to the network.
 
 **Example** - fetch a day of real receptions to compare against
 
@@ -5977,6 +6087,18 @@ Not made by the test suite: this call needs more than the two-node headless sess
 **Client** `wb.validate.fetch(url, hours=)`
 
 Planned, not written: no client defines `wb.validate` yet - predicted against actually heard. Call the verb itself in the meantime.
+
+### `validate.listened`
+
+**The workbench's own callback. The socket refuses it.**
+
+Keep how much of what each node sent each observer heard, for the comparison that follows it.
+
+**Takes** nothing.
+
+**Answers** Answers nothing.
+
+**Client** none: the observation fetch handing over what each observer missed
 
 ### `validate.uncalibrate`
 
@@ -6278,7 +6400,7 @@ Read the switches every node is told at boot, which is what decides whether a me
 
 **Takes** nothing.
 
-**Answers** `set_name`, `set_position`, `set_clock`, `set_radio`, `region_from_area`, `default_scope`, `advert_hops`, `advert_minutes`, `stagger_ms`, `flood_max_advert`, `path_hash_mode`, `comp_path_hash_mode`, `loop_detect`, `cad`, `extra`. The settings themselves, unwrapped. A zero or an empty string is not a value sent to the firmware but a firmware default left alone, and `path_hash_mode` and `comp_path_hash_mode` say the same thing with -1.
+**Answers** `set_name`, `set_position`, `set_clock`, `set_radio`, `region_from_area`, `default_scope`, `advert_minutes`, `stagger_ms`, `flood_max_advert`, `path_hash_mode`, `comp_path_hash_mode`, `loop_detect`, `cad`, `extra`. The settings themselves, unwrapped. A zero or an empty string is not a value sent to the firmware but a firmware default left alone, and `path_hash_mode` and `comp_path_hash_mode` say the same thing with -1.
 
 **Example** - read what the next start will send
 
@@ -6304,9 +6426,8 @@ Change what a future run tells its nodes, a switch at a time, leaving every sett
 | `set_radio` | bool | optional | put each node on the network's radio settings; absent leaves it alone, and off leaves whatever its firmware has |
 | `region_from_area` | bool | optional | define a transport region named after the first study area, in one lower-case word, on every node that transmits; absent leaves it alone, and with no study area nothing is sent |
 | `default_scope` | bool | optional | with region_from_area, make that region the one nodes originate under, over the scenario's own; absent leaves it alone |
-| `advert_hops` | number | optional | kept and read back, and sent as `set advert.hops`, which no MeshCore release takes; flood_max_advert is the limit the firmware has |
 | `advert_minutes` | number | optional | how often a node says it is there; absent leaves it alone, zero means never, and anything outside 60 to 240 is clamped into that range because the firmware refuses the rest |
-| `stagger_ms` | number | optional | kept and read back; nodes start together whatever it says, because nothing staggers a start yet |
+| `stagger_ms` | number | optional | the milliseconds node starts are spread over, 0 to 120000, each node's place in it drawn from the seed; absent leaves it alone and zero starts every node together |
 | `flood_max_advert` | number | optional | how far an advert is relayed; absent leaves it alone and zero leaves the firmware's own limit |
 | `path_hash_mode` | number | optional | the repeaters' path-hash mode; absent leaves it alone and negative says nothing to the firmware |
 | `comp_path_hash_mode` | number | optional | the companions' own, which is a different question from the repeaters'; absent leaves it alone and negative falls back to path_hash_mode |
@@ -6314,7 +6435,7 @@ Change what a future run tells its nodes, a switch at a time, leaving every sett
 | `cad` | string | optional | the firmware's CAD mode, `on` or `off`, sent only to nodes that transmit; absent leaves it alone and empty goes back to the firmware's own |
 | `extra` | string | optional | further console lines, one per line, sent after the rest and unchecked; absent leaves it alone and empty sends none |
 
-**Answers** `set_name`, `set_position`, `set_clock`, `set_radio`, `region_from_area`, `default_scope`, `advert_hops`, `advert_minutes`, `stagger_ms`, `flood_max_advert`, `path_hash_mode`, `comp_path_hash_mode`, `loop_detect`, `cad`, `extra`. Every setting comes back, the same shape as `provisioning.get`, so one call both changes and reads. Nothing reaches a node that is already running: this is what the next start sends, and `provisioning.apply` is what changes a mesh that is up.
+**Answers** `set_name`, `set_position`, `set_clock`, `set_radio`, `region_from_area`, `default_scope`, `advert_minutes`, `stagger_ms`, `flood_max_advert`, `path_hash_mode`, `comp_path_hash_mode`, `loop_detect`, `cad`, `extra`. Every setting comes back, the same shape as `provisioning.get`, so one call both changes and reads. Nothing reaches a node that is already running: this is what the next start sends, and `provisioning.apply` is what changes a mesh that is up.
 
 **Example** - make the mesh advertise, and let adverts cross a country
 

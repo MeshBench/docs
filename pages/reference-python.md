@@ -465,6 +465,8 @@ it faces decides which links close.
 
 Choose and aim this node's antenna.
 
+`file` is a maker's .msi or .pln file to take the pattern and gain from.
+
 What is not named is left alone, so turning a beam does not restate the
 beam. The named parameters are `pattern` (isotropic, dipole,
 collinear or yagi), `gain_dbi_peak`, `beamwidth_deg`,
@@ -954,6 +956,12 @@ was broken. This gives the mesh its own time first.
 ## Events
 
 What the engine has done. Live.
+
+### `Events.keep(count: int | None = None) -> int`
+
+How many of a run's newest events are kept; 0 is all of them.
+
+Reads it when called with nothing, and sets it when given a value.
 
 ### `Events.recent(limit: int = 50) -> list[Event]`
 
@@ -1480,6 +1488,7 @@ difference between a link and no link.
 - `feedline_db: float`
 - `height_m: float`
 - `peak_dbi: float`
+- `measured: str`
 
 ### Build
 
