@@ -161,6 +161,36 @@ reads **Mixed**, and stays as it is on each until another is given.
 
 Edit, Undo takes back a change to all of them in one step.
 
+### Interference
+
+An emitter's panel has **Interference**, for a source that comes and goes:
+
+| Setting | What it does | Verb |
+|---|---|---|
+| **On for** | how much of the time it is on. At 100% it never stops, and raises the noise around it | `node.emitter` |
+| **Each burst** | how long it stays on each time. In homes most last under 60 ms | `node.emitter` |
+
+A burst spoils only the packets it lands on. For the same share of the time,
+bursts of about 10 ms spoil the most packets: longer ones are fewer, and much
+shorter ones are often repaired.
+
+### Noise floor
+
+**Noise floor**, on a node's radio, is how noisy the place it stands in is. Every
+node starts somewhere quiet. Put in the figure the real node reports, which a
+MeshCore repeater gives to `stats-radio` on its console. A noisy site hears less
+and is heard as well as before, so this is where to look when a real network
+works one way and not back. The verb is `node.noise`.
+
+An import from CoreScope fills this in for the site's observers, which report
+their own noise floor. With five or more, the other nodes are given the middle
+one. The import says how many it knew.
+
+Not every CoreScope site lists its regions. Where one does not, put the names
+the network uses in **Region names**, in Import, before reading its traffic. A
+region can only be checked against a name, so Import says how many messages
+carry one that nobody has named.
+
 ### Line of sight
 
 **Line of sight**, under **Between them**, draws the ground from the first node to

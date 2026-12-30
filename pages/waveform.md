@@ -51,7 +51,8 @@ The frame is rendered as an SX126x would send it. The coding chain
 whitening, a CRC16, Hamming forward error correction at the frame's coding
 rate, the diagonal interleaver, and Gray mapping. The result is wrapped
 (`internal/rf/dsp/sync.go`) in MeshCore's own preamble length - 32 upchirps at
-spreading factor 8 and below, 16 above - the `0x12` sync word, and the
+spreading factor 8 and below, 16 above - the sync word its
+radio is set to (`0x12` for MeshCore), and the
 2.25-symbol downchirp that marks the start of frame.
 
 That 2.25 is not a rounding. It is RadioLib's `sfCoeff1 = 4.25` expressed as
@@ -59,9 +60,9 @@ samples, and a test holds the sample stream and the airtime formula to
 describing the same frame. If they disagreed, the channel and the firmware's
 CSMA would drift apart silently.
 
-The coding chain accepts spreading factors 7 to 12. SF5 and SF6 use a different
-frame arrangement on the SX126x - a 6.25-symbol delimiter rather than 2.25 - 
-and are rejected rather than approximated.
+The coding chain accepts spreading factors 5 to 12. SF5 and SF6 use a different
+frame arrangement on the SX126x: a 6.25-symbol delimiter, which is two blank
+symbols before the data, and a header sent at the full rate.
 
 Samples are synthesised once per packet per delivery batch and shared across
 receivers, because unit-amplitude baseband does not depend on who is listening.
