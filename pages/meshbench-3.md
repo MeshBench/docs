@@ -161,6 +161,15 @@ reads **Mixed**, and stays as it is on each until another is given.
 
 Edit, Undo takes back a change to all of them in one step.
 
+### A measured antenna pattern
+
+The four antenna types are smooth shapes. Many makers publish what they measured
+for an antenna as a `.msi` or `.pln` file, often under "antenna pattern" on its
+page. To use one, choose **From a file** under **Type** in a node's **Antenna**
+settings (`file` in `nodes.antenna`). The node takes the maker's gain and
+pattern, and **Points to** and **Tilt down** still turn it. The pattern is kept
+in the project, so the file is not needed again.
+
 ### Interference
 
 An emitter's panel has **Interference**, for a source that comes and goes:
@@ -427,6 +436,10 @@ A change is for the next start. **Send to them now** gives the same list to the
 nodes already running (`provisioning.apply`). Builds that are not MeshCore are
 left out, since the commands are MeshCore's.
 
+**Spread of starts** (`stagger_ms`) is the time node starts are spread over, 8
+seconds unless changed and up to 120. At 0 they all start at once, and their
+first adverts collide more often than they would in real life.
+
 Other settings of the same kind are in Simulation and in Map and ground:
 
 - **Boards nobody has seen start** (`sim.unverified_wiring`) lets a board run
@@ -468,6 +481,15 @@ What half speed changes is the firmware's own work. Signing a packet, or
 anything else the processor computes, takes twice as long as on the real
 chip, so a timing that depends on it is not the real board's. Boards on
 Renode and boards running free are not affected.
+
+## How much of a run is kept
+
+A run keeps its newest 2 million events in memory, about 1 GB, or a day of a busy
+network of 56 nodes. After that the oldest go. Counts, scores and checks still
+cover the whole run, but a packet older than what is kept can no longer be opened.
+**Settings › Simulation › Run history** changes how many are kept, and **All of
+them** never lets any go. The verb is `events.keep`. Experiments always keep every
+event.
 
 ## Instruments on the Breadboard
 
@@ -1288,6 +1310,24 @@ from and the packet. The verb is `validate.fetch`.
 **Correct to** adds the difference to every link as extra loss
 (`validate.calibrate`). The links are measured again and the comparison follows
 them without fetching. **Default** takes it off (`validate.uncalibrate`).
+
+### Links that work
+
+Fitting to what was heard says nothing about the links that were never heard.
+**Links that work** counts both. For each repeater, it takes the packets that some
+other observer proves were sent, and counts how many of them each observer heard:
+
+- Half or more is a link that works. One in twenty or fewer is one that does not.
+  Anything between is left out.
+- It then says how many of the working links the model has right, and how many it
+  says work that were never heard.
+- The extra loss it offers is the one that gets as many wrong each way, so the
+  number of links comes out about right.
+
+It needs a CoreScope that lists every copy each observer heard. Only links into an
+observer can be checked, and only from repeaters whose path hash is two bytes or
+more. A link never heard is not always a weak one: the observer may be somewhere
+noisy.
 
 ## Opening a file by dropping it
 

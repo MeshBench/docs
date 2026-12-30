@@ -177,6 +177,21 @@ guess would answer a reach question with a guess. Some tens of nodes typically
 sit at latitude and longitude zero, and some have no position at all; both are
 dropped, and the counts are reported.
 
+### Traffic from the real network
+
+An imported network is silent apart from its own adverts, so messages cross it
+more easily than they do in real life. **Traffic**, in Import a network, reads up
+to the last 24 hours of packets from the CoreScope site and plays them at the pace
+they were heard (`traffic.fetch`).
+
+A flood is handed to the first repeater here that really carried it, and its
+firmware decides what to do with it. A directed packet is sent by each repeater
+here on its route. Adverts from nodes that are already here are left out, because
+they send their own.
+
+Packets no observer heard are missing, and so are traces. Many paths use one-byte
+hashes, which several repeaters share, so some packets start at the wrong one.
+
 ## 3. Prune
 
 :::ways

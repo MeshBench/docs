@@ -239,27 +239,21 @@ broadband splatter; a burst more than ~33 dB over the floor briefly
 presses the floor down instead, which is the trade a real front end makes
 with its gain.
 
-### 1.7 Antenna patterns are analytic, not measured
+### 1.7 An antenna is a shape unless you have its file
 
-Isotropic, dipole, collinear and Yagi from closed-form expressions. No measured
-patterns (`.msi`, NEC), no mast shadowing, no mutual coupling, no radome or
-feeder loss beyond a scalar, no ground-plane interaction.
+Isotropic, dipole, collinear and Yagi come from closed-form expressions. A beam
+has a smooth main lobe and a flat back: no side lobes, no nulls between them.
+Its gain and beamwidth get the front right, and about the first 20 degrees
+either side. Further off, a real one has structure and this has a smooth curve.
 
-**Consequence.** A real collinear on a real mast has nulls and a distorted
-pattern that our idealised one does not. Nothing models the mast blocking the
-back of its own antenna.
+For an antenna whose maker publishes a `.msi` or `.pln` file, **From a file** in
+a node's Antenna settings uses the pattern they measured (`file` in
+`nodes.antenna`). The file has two cuts, level and upright, and what happens
+between them is worked out from the two.
 
-Any of the four can be chosen per node, aimed and tilted, from **Antenna** in a
-node's properties or from `nodes.antenna` and `node.aim`. A node has one antenna,
-for sending and receiving both: a station that listens on a different one from
-the one it sends on cannot be set up here. What that buys is
-the *shape* of a real directional antenna and not the article: a beam here has
-a Gaussian main lobe in both planes and a flat floor at its front-to-back
-figure, so it has no side lobes, no nulls between them, and no pattern
-asymmetry. Reading a specific antenna's advertised gain and beamwidth into this
-model gets the boresight right and the first 20 degrees or so approximately
-right; it does not tell you what that antenna does 70 degrees off, which is
-where a real one has structure and this has a smooth curve.
+A node has one antenna, for sending and receiving both. Nothing models the mast
+blocking an antenna, two antennas affecting each other, a radome, or the ground
+close by, and cable loss is one figure.
 
 ### 1.8 Polarisation is a flat penalty, not a geometry
 
@@ -319,8 +313,11 @@ north-west Italy, 28 of 28 messages crossed on a silent network, and 14 of 20
 with somebody else's message about every 12 seconds, which is the rate seen
 there.
 
-**Direction of error: optimistic.** Schedule about as much traffic as the real
-network carries before comparing the two.
+**Direction of error: optimistic**, until the network's own packets are played:
+**Traffic** in Import a network, or `traffic.fetch`. That carries what the site
+heard up to 24 hours back, and has limits of its own. Packets no observer heard
+are missing, and so are traces. Many paths use one-byte hashes, which several
+repeaters share, so some packets start at the wrong one.
 
 Nor does it say how noisy each place is, except where the source does. A
 CoreScope's observers report their own noise floor and are given it, and with
@@ -708,14 +705,15 @@ in the way. Reception in a run takes the position as exact.
 - **A busy network of hundreds of nodes, for hours.** The 376-node run was
   minutes long.
 
-**A run's whole record is kept in memory until it is reset.** Every event, and
-what every receiver in reach made of every transmission, stays readable for the
-packet inspector and the timeline. On the 56-node network that is about 40 MB
-an hour of simulated time, so a simulated day is about 1 GB. Resetting the run
-frees it; nothing trims it meanwhile.
+**A long run lets go of its oldest events.** Every event, and what every receiver
+in reach made of every transmission, is kept in memory for the packet inspector
+and the timeline. On the 56-node network that is about 40 MB an hour of
+simulated time. The newest 2 million events are kept, about 1 GB, and **Run
+history** in Settings changes that (`events.keep`). Counts, scores and checks
+still cover the whole run, but a packet older than that can no longer be opened.
 
 The honest headline: **a few hundred native nodes run in real time on a laptop;
-long runs of a busy network are limited by memory first.**
+a day of a busy network needs about 1 GB for its history.**
 
 ---
 
@@ -728,9 +726,6 @@ long runs of a busy network are limited by memory first.**
   belong to the drawing, in the main window.
 - **On a Wayland desktop a window comes back at its size and not its place**,
   because Wayland does not tell an application where its windows are.
-- **Two boot settings a script can give do nothing useful**: `stagger_ms` never
-  changes when a node starts, and no MeshCore source checked here knows the
-  command `advert_hops` sends.
 
 ---
 
@@ -744,14 +739,24 @@ long runs of a busy network are limited by memory first.**
 | Capture and spreading factors against each other | published measurements on Semtech receivers |
 | Reported signal ranges | 1,992 receptions on ScotMesh |
 | Excess loss | receptions on ScotMesh, and 67 links in Italy (§1.11) |
+| Which links work | ScotMesh, 30 December 2026: 33 of 5,471 worked, and the model had 22 of them. It had 36 more that were never heard |
 | Whether messages arrive | one network, and it did not match (§1.11) |
 | Power | one published nRF52 measurement (§3.2a) |
 
-**The gap that matters most to a planner is the last but one**: whether a link the
-model says will work, works. Only packets that were heard can be compared, so a
-link predicted and never heard leaves no trace. A network with observers can be
-compared any time with `validate.fetch`, which gives the bias and the spread for
-that network.
+**The gap that matters most to a planner is which links work.** Against a
+CoreScope that lists every copy each observer heard, `validate.fetch` counts what
+was missed as well as what was heard, and says how many links the model has right
+and wrong. Fitting only to what was heard flatters every link: on the night above
+it asked for 13 dB of excess loss, and counting what was missed asked for 33.6.
+
+A land cover map does not close that gap. On 30 December, charging links for the
+trees and buildings around each end and along the path (ESA WorldCover, 10 m)
+got 31 links wrong where one flat figure got 34, on links it had not been fitted
+to. Trees made no difference at all. So one flat figure is still what is used.
+
+A link never heard is not always a weak one. The receiver may be noisy, or
+sending its own copy each time. Only links into an observer can be checked, and
+only from repeaters whose path hash is two bytes or more.
 
 ---
 
