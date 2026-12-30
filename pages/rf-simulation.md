@@ -39,11 +39,11 @@ part of the answer.
   <rect x="62" y="176" width="236" height="38" rx="6" fill="var(--card)" stroke="var(--rule)"/>
   <text x="180" y="200" font-size="12" fill="var(--ink)" text-anchor="middle">signal, in dBm</text>
   <rect x="62" y="222" width="236" height="38" rx="6" fill="var(--card)" stroke="var(--rule)"/>
-  <text x="180" y="246" font-size="12" fill="var(--ink)" text-anchor="middle">overlaps summed into the noise</text>
+  <text x="180" y="246" font-size="12" fill="var(--ink)" text-anchor="middle">overlaps weighed in dBm</text>
   <rect x="62" y="268" width="236" height="42" rx="6" fill="var(--card)" stroke="var(--accent)" stroke-dasharray="4 3"/>
-  <text x="180" y="288" font-size="12" fill="var(--ink)" text-anchor="middle">SNR vs the demodulator floor</text>
-  <text x="180" y="304" font-size="10.5" fill="var(--dim)" text-anchor="middle">above it decodes, below it does not</text>
-  <text x="180" y="334" font-size="11.5" font-weight="600" fill="var(--ink)" text-anchor="middle">no capture effect</text>
+  <text x="180" y="288" font-size="12" fill="var(--ink)" text-anchor="middle">SNR vs a measured curve</text>
+  <text x="180" y="304" font-size="10.5" fill="var(--dim)" text-anchor="middle">fewer packets decode as it weakens</text>
+  <text x="180" y="334" font-size="11.5" font-weight="600" fill="var(--ink)" text-anchor="middle">capture is a rule: 1 dB stronger wins</text>
 
   <text x="580" y="126" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">Waveform</text>
   <text x="580" y="144" font-size="11.5" fill="var(--dim)" text-anchor="middle">20 to 50 times the cost</text>
@@ -60,7 +60,7 @@ part of the answer.
   <text x="380" y="378" font-size="11.5" fill="var(--dim)" text-anchor="middle">The channel never decides anything in either mode. It produces a signal; what reads it differs.</text>
 </svg>
 <figcaption>Both modes price the same path. They differ only in what happens
-at the receiver: arithmetic against a floor, or a demodulator given samples.</figcaption>
+at the receiver: arithmetic against a curve, or a demodulator given samples.</figcaption>
 </figure>
 
 ## Which to use
@@ -76,28 +76,43 @@ what a receiver would hear if an SDR were attached to it.
 | | Calculated | Waveform |
 |---|---|---|
 | verdict from | link-budget SNR | a decoded frame |
-| concurrent transmissions | summed into the noise, in dBm | summed coherently, as samples |
-| capture effect | none | emerges from the physics |
-| partial overlap | counted as full-length interference | costs what it actually costs |
+| concurrent transmissions | weighed against each other, in dBm | summed coherently, as samples |
+| capture effect | a rule: 1 dB stronger survives | emerges from the physics |
+| partial overlap | counted in symbols lost | costs what it actually costs |
 | cost, 300-node burst | 46 ms | 1.0 to 2.3 s |
 
-## What calculated gets wrong, and in which direction
+## How close the two are
 
-Two known biases, and they pull opposite ways:
+Calculated mode's rules are measured from waveform mode and from published
+measurements of real radios, and tests hold the two together:
 
-- **Any overlap counts as full-length interference**, however briefly it clipped
-  the packet. Pessimistic under partial collisions.
-- **There is no capture.** A strong signal is destroyed by a weak overlap that a
-  real chip would ignore.
+- **Weak links.** At the published limit of a spreading factor, 1 packet in 100
+  is lost. Weaker than that, both modes lose the same share, and CR 4/7 and 4/8
+  reach a little further than 4/5 and 4/6.
+- **Collisions.** A packet survives another when it is 1 dB stronger. With five
+  nodes of thirty sending at almost the same moment, over twelve layouts,
+  waveform mode delivers 175 packets and calculated mode 176.
 
-Measured against waveform mode on a dense 60-node burst with six simultaneous
-senders: roughly **half the collision-affected pairs decode under the waveform
-that calculated calls lost**. In a contended scenario, calculated understates
-delivery.
+They still disagree about individual packets, mostly where a collision only
+partly overlaps. Compare two runs in the same mode. The mode is stamped into
+every saved run for that reason.
 
-That is a reason to compare two runs in the same mode rather than to distrust
-the mode. It is also why the mode is stamped into every saved run - two runs
-under different models are not comparable.
+## Several networks at once
+
+Networks can share a map, and each affects the others as it would on the air:
+
+| The other network | What happens |
+|---|---|
+| Same settings, another sync word | Fills the channel and collides. Neither receives the other's packets |
+| Another spreading factor on the channel | Adds noise. It has to be about 14 to 19 dB louder to stop a weak link |
+| A channel that overlaps | The part inside the receiver's channel adds noise |
+| A channel beside it | Only a much louder signal gets past the receiver's filters |
+
+UK Meshtastic on 869.525 MHz covers all of MeshCore's 869.618 MHz channel, for
+example, so a nearby Meshtastic node can drown out a distant MeshCore one.
+
+The sync word comes from each node's own radio, so there is nothing to set. The
+waterfall shows whatever lands in the node's channel, on any network's settings.
 
 ## Switching
 

@@ -51,7 +51,8 @@ The frame is rendered as an SX126x would send it. The coding chain
 whitening, a CRC16, Hamming forward error correction at the frame's coding
 rate, the diagonal interleaver, and Gray mapping. The result is wrapped
 (`internal/rf/dsp/sync.go`) in MeshCore's own preamble length - 32 upchirps at
-spreading factor 8 and below, 16 above - the `0x12` sync word, and the
+spreading factor 8 and below, 16 above - the sync word its
+radio is set to (`0x12` for MeshCore), and the
 2.25-symbol downchirp that marks the start of frame.
 
 That 2.25 is not a rounding. It is RadioLib's `sfCoeff1 = 4.25` expressed as
