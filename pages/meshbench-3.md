@@ -174,6 +174,14 @@ A burst spoils only the packets it lands on. For the same share of the time,
 bursts of about 10 ms spoil the most packets: longer ones are fewer, and much
 shorter ones are often repaired.
 
+### Noise floor
+
+**Noise floor**, on a node's radio, is how noisy the place it stands in is. Every
+node starts somewhere quiet. Put in the figure the real node reports, which a
+MeshCore repeater gives to `stats-radio` on its console. A noisy site hears less
+and is heard as well as before, so this is where to look when a real network
+works one way and not back. The verb is `node.noise`.
+
 ### Line of sight
 
 **Line of sight**, under **Between them**, draws the ground from the first node to
