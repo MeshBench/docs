@@ -91,11 +91,16 @@ measurements of real radios, and tests hold the two together:
   reach a little further than 4/5 and 4/6.
 - **Collisions.** A packet survives another when it is 1 dB stronger. With five
   nodes of thirty sending at almost the same moment, over twelve layouts,
-  waveform mode delivers 175 packets and calculated mode 176.
+  waveform mode delivers 192 packets and calculated mode 196.
 
 They still disagree about individual packets, mostly where a collision only
 partly overlaps. Compare two runs in the same mode. The mode is stamped into
 every saved run for that reason.
+
+The effects under **Settings › Simulation › Realism** are off by default. An
+echo, fading and receiver loss work in both modes. Crystal error is only in
+waveform mode, where the receiver corrects it as a real one does. Clipping is
+only in waveform mode.
 
 ## Several networks at once
 
