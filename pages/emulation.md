@@ -241,6 +241,8 @@ board's time it also says how long the flash would last at that pace. The count
 carries on when the board restarts, and starts again when the node is wiped.
 `board.wear` gives the figures, and a chart can plot them.
 
+![How worn each flash chip is](images/v3-flash-wear.png)
+
 **Losing power.** **Cut power** on the Device tab takes the board's power away
 with no warning. **Cut mid-save** waits until the board next clears a page of
 its flash, and cuts the power half way through. The page is left part old and
@@ -248,9 +250,13 @@ part blank, as a real chip leaves it. Start the node to see what its firmware
 makes of that. `node.cut_power` does the same, and with `write` it stops a write
 half way instead.
 
+![The buttons, and what they say while waiting for a save](images/v3-cut-power.png)
+
 **Bad addresses.** A board that uses a memory address its chip does not have
 crashes, as a real one does. The node shows a note with the address. An
 nRF52 board then stays stopped until something restarts it.
+
+![The note on a board that crashed](images/v3-bad-address.png)
 
 ### Displays
 
