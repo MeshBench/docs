@@ -182,6 +182,10 @@ MeshCore repeater gives to `stats-radio` on its console. A noisy site hears less
 and is heard as well as before, so this is where to look when a real network
 works one way and not back. The verb is `node.noise`.
 
+An import from CoreScope fills this in for the site's observers, which report
+their own noise floor. With five or more, the other nodes are given the middle
+one. The import says how many it knew.
+
 ### Line of sight
 
 **Line of sight**, under **Between them**, draws the ground from the first node to
