@@ -97,10 +97,9 @@ They still disagree about individual packets, mostly where a collision only
 partly overlaps. Compare two runs in the same mode. The mode is stamped into
 every saved run for that reason.
 
-The effects under **Settings › Simulation › Realism** are off by default. An
-echo, fading and receiver loss work in both modes. Crystal error is only in
-waveform mode, where the receiver corrects it as a real one does. Clipping is
-only in waveform mode.
+The effects under **Settings › Simulation › Realism** are off by default. They work in both modes. Crystal error costs nothing until
+two radios are more than a quarter of the bandwidth apart, 15.6 kHz at 62.5 kHz,
+and then they cannot hear each other.
 
 ## Several networks at once
 
