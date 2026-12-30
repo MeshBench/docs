@@ -986,13 +986,18 @@ frequency while its radio is on another, and the check reads the radio.
 | OK | as it should be |
 | Wrong | it cannot work like this: another frequency, no interrupts, an amplifier left out |
 | Worth a look | allowed, and likely to change a result: receive gain on power saving, or a transmit power that is not the network's |
-| Nothing yet | the node is off, still starting, or has not done it, such as an amplifier before the first transmission |
+| Nothing yet | the node is off, switched off by its own firmware, still starting, or has not done it, such as an amplifier before the first transmission |
 | Not watched | the part is there and nothing reads it back |
 | Not emulated | the emulator has no model of the part, so nothing the firmware does with it shows |
 
 A node that has just started is not judged for its first 15 seconds of run time.
 Its firmware sets the radio up in steps and is then given the network's settings,
 and passes through several states that would each be a fault if they lasted.
+
+A board whose firmware has switched it off, as MeshCore does on a low battery,
+is not judged either: the check says **Switched off by its firmware** and what
+wakes it. The **Battery meter** row is the voltage the board's battery is at, or
+a full battery for a node that was given none.
 
 The check says what the radio was told, not how well the node is heard. **Wiring**
 is proven only as far as the radio taking its settings: the lines themselves are
