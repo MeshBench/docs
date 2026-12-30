@@ -60,7 +60,7 @@ network is cut off. The verb is `plan.weak_points`.
 
 It says nothing about how busy a repeater is. Two routes on paper can still
 share one crowded repeater when the network is busy, and the
-[Scoreboard](meshbench-3.html) shows that from a run. The links are a best case,
+[Scoreboard](meshbench-3.html) shows that from a run. The links are estimates,
 so a second way round with little margin may not be there on a bad day.
 
 ## Next

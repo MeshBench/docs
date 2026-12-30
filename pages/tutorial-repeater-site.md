@@ -79,7 +79,7 @@ firmware at the next Play.
 
 ## What the answer leaves out
 
-The answer is a best case. There are no reflections and no trees, and buildings
+The answer is an estimate. There are no reflections and no trees, and buildings
 are left out until they are counted. A link with a few decibels to spare here
 can fail on a wet day, so look for a site with strong links, or two ways round.
 See [Reading a result](results.html).

@@ -58,7 +58,7 @@ even where the messages get through.
 ## What the answer covers
 
 It is one companion on a quiet network. Real meshes also carry adverts and other
-people's messages, so treat the rate as a best case.
+people's messages, so treat the rate as an upper limit.
 
 | what you see | what to do |
 |---|---|

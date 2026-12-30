@@ -223,6 +223,6 @@ kilometres does not produce a confident answer about a marginal link.
 **Reachability is asymmetric.** A hilltop repeater with a good antenna hears a
 handheld that cannot hear it back. Results state both directions.
 
-**The model is a best case.** No multipath, no body loss, no interference from
-outside the network. A link that fails here fails in reality; a link that works
-here may not.
+**The model is an estimate.** No multipath, no body loss, no interference from
+outside the network, and one figure for trees and buildings. A link that works
+here may fail outdoors, and one that fails here may work.

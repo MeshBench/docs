@@ -308,8 +308,8 @@ else.
 
 Everything on the [limits page](what-it-does-not-do.html) applies. A scripted
 result is a simulated result: no multipath, no body loss, no oscillator error.
-The biases are nearly all in one direction, which is what makes the numbers
-usable - read them as a best case.
+One figure stands in for trees and buildings, so a single link can come out too
+strong or too weak - read the numbers as estimates.
 
 Two further limits belong to scripting itself. A run is only reproducible
 against the same seed and the same scenario, so a comparison that varies the
