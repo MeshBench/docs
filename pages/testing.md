@@ -192,11 +192,10 @@ blank cell means nobody has tried rather than that it does not work.
 
 ## What a result is worth
 
-Every number here is a best case. The simulator does not model multipath,
-oscillator error or body loss, and terrain is bare earth unless buildings are
-loaded. Nearly every known bias points the same way, which is what makes the
-tool usable: **if a test says a link will not work, believe it; if it says a
-link works marginally, go and measure.**
+Every number here is an estimate. The simulator does not model multipath or body
+loss, and one figure, the excess loss, stands in for trees and buildings. A
+single link can come out too strong or too weak. **Trust a comparison more than
+either number in it, and measure a link that matters.**
 
 [What it does not do](what-it-does-not-do.html) is the full account, kept
 current with the code.

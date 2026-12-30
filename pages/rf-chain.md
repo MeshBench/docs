@@ -120,9 +120,10 @@ The simulator is **kinder than the air**:
 | interference from outside the scenario | the band looks quieter than it is |
 | antenna pattern imperfection | siting looks more forgiving than it is |
 
-The biases run almost entirely one way, which is what makes the output usable:
-**treat every absolute number as a best case**. A link that fails here fails in
-reality; a link that works here may not.
+These all flatter a link. The excess loss, one figure charged to every path in
+place of trees and buildings, can be too much for a clear one. So **treat every
+absolute number as an estimate**: a link that works here may fail outdoors, and
+one that fails here may work.
 
 Comparisons are therefore worth more than single runs. Both arms of
 an A/B are equally flattered, so the difference between them survives.

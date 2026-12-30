@@ -720,7 +720,7 @@ expose a companion endpoint to dial.
 The protocol on the wire is identical: this is the firmware's own serial code
 producing the bytes. What differs is the radio underneath it, which is a model.
 Links are cleaner than reality because there is no multipath, no body loss and
-no interference from outside the network, so treat delivery as a best case.
+no interference from outside the network, so treat delivery as an estimate.
 
 Nothing about the timing is scaled down: a message that takes two seconds to
 cross four hops here takes about two seconds on hardware, because airtime is

@@ -118,9 +118,9 @@ feed, and ask.
 
 ## What it does not do
 
-The simulator is **kinder than the air**. There is no multipath, no body loss,
-no oscillator drift. The measured biases nearly all run one way, which is what
-makes a result usable: treat every absolute number as a best case, and trust the
+The simulator is **not the air**. There is no multipath and no body loss, and one
+figure stands in for trees and buildings, so a single link can come out too
+strong or too weak. Treat every absolute number as an estimate, and trust the
 *comparison* between two runs far more than either run alone.
 
 It is a desktop application, not a web service. "On the GPU" always means the

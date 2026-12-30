@@ -1211,7 +1211,7 @@ the answer in Guided, **Will a repeater here work?** Either way the links are
 measured again. A node placed afterwards has no buildings around it until **Get
 the new buildings** is pressed.
 
-Coverage is a best case: no multipath, and bare earth wherever the terrain is
+Coverage is an estimate: no multipath, and bare earth wherever the terrain is
 not downloaded. Where some of it is missing, the line under the map says how
 much, and **Get the hills** beside it gives the size of the download, fetches
 the ground and draws the same coverage again (`coverage.fetch_ground`).

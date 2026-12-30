@@ -104,7 +104,7 @@ decibels go.
 ![Step 2: a weak link, with the budget for one direction open](images/v3-goal-link.png)
 
 Both directions are always given, because they differ: the two ends have
-different antennas, heights and power. A margin is a best case. The model has
+different antennas, heights and power. A margin is an estimate. The model has
 no multipath or body loss, which [Reading a result](results.html) explains.
 
 The verb is `budget.for_selection`, after selecting the pair.

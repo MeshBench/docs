@@ -47,5 +47,5 @@ bad idea.
 
 - A delta smaller than the control's own spread is not a finding.
 - A delta in one metric with no story in the others deserves suspicion.
-- Absolute numbers are a best case, because [the model is kinder than the
+- Absolute numbers are estimates, because [the model is not the
   air](what-it-does-not-do.html). The comparison survives that; the absolute value does not.

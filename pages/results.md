@@ -25,10 +25,11 @@ terrain unless buildings are loaded. Nearly every known bias makes simulated
 links *better* than real ones, and that direction is what makes results
 usable:
 
-- **A link that fails in MeshBench fails in reality.** Believe the failure.
-- **A link that works marginally may not survive the air.** Go and measure.
-- **Absolute numbers are a best case.** Delivery counts, margins and coverage
-  edges are upper bounds, not predictions.
+- **A link that works here may fail outdoors**, through woods or a town.
+- **A link that fails here may work**, between clear hills: the default excess
+  loss charges every path for trees.
+- **Absolute numbers are estimates.** Compare the network with what was really
+  heard (**Against the real network**), and measure a link that matters.
 
 The foot of the window, the coverage map and a node's links each name what is
 left out just now: *bare earth* where no terrain is downloaded, *no buildings*
