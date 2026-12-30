@@ -221,8 +221,43 @@ chip also answers on those pins. Both paths reach one chip, which survives a
 reset and is kept between runs of the same build. A different build starts
 with blank flash, as a reflashed board would.
 
-The SenseCAP Solar P1 carries a 2 MB P25Q16H. Timing is not modelled: every
-read, write and erase completes immediately.
+The SenseCAP Solar P1 carries a 2 MB P25Q16H.
+
+### How flash behaves
+
+Flash takes as long as its data sheet says, so firmware waits for a save here
+as it does on the bench:
+
+| flash | clearing 4 KB | writing |
+|---|---|---|
+| nRF52840, its own | 85 ms, with the processor stopped | 41 µs a word |
+| P25Q16H, on the P1 and the XIAO | 8 ms | 2 ms a 256-byte page |
+| an ESP32 board's flash | 50 ms | 0.6 ms a page |
+
+**Wear.** Each 4 KB of flash can be cleared so many times: 10,000 for the
+nRF52840's own, 100,000 for a separate chip. **Flash wear** on the Device tab
+shows how much of that the busiest part has used. After ten minutes of the
+board's time it also says how long the flash would last at that pace. The count
+carries on when the board restarts, and starts again when the node is wiped.
+`board.wear` gives the figures, and a chart can plot them.
+
+![How worn each flash chip is](images/v3-flash-wear.png)
+
+**Losing power.** **Cut power** on the Device tab takes the board's power away
+with no warning. If the board was clearing a page of its flash, the page is left
+part old and part blank, as a real chip leaves it. Start the node to see what
+its firmware makes of that.
+
+![The Cut power button](images/v3-cut-power.png)
+
+A script can time the cut to a save: `node.cut_power` with `when` set to `erase`
+or `write` waits for the next one and stops it half way.
+
+**Bad addresses.** A board that uses a memory address its chip does not have
+crashes, as a real one does. The node shows a note with the address. An
+nRF52 board then stays stopped until something restarts it.
+
+![The note on a board that crashed](images/v3-bad-address.png)
 
 ### Displays
 

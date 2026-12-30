@@ -673,7 +673,9 @@ filesystem in its flash, a separate flash chip where the board has one, the
 ESP32's settings store, and the card in its slot. Each is read from the copy
 the emulator keeps, in kB and as a share of its size. SPIFFS, on an ESP32, is
 counted by the pages it holds live; the others by the blocks written, so a
-deleted file keeps its blocks until the filesystem reuses them.
+deleted file keeps its blocks until the filesystem reuses them. **Flash wear**
+is how much of its rated life each flash chip has used; see [How flash
+behaves](emulation.html#how-flash-behaves).
 
 The verb is `node.channels`, which answers every channel with its label, unit
 and value now.
