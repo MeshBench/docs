@@ -186,6 +186,11 @@ An import from CoreScope fills this in for the site's observers, which report
 their own noise floor. With five or more, the other nodes are given the middle
 one. The import says how many it knew.
 
+Not every CoreScope site lists its regions. Where one does not, put the names
+the network uses in **Region names**, in Import, before reading its traffic. A
+region can only be checked against a name, so Import says how many messages
+carry one that nobody has named.
+
 ### Line of sight
 
 **Line of sight**, under **Between them**, draws the ground from the first node to
