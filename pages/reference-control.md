@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 366 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 367 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -74,7 +74,7 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Project** - [`project.copy`](#project-copy) · [`project.list`](#project-list) · [`project.new`](#project-new) · [`project.open`](#project-open) · [`project.save`](#project-save)
 
-**Nodes** - [`edit.redo`](#edit-redo) · [`edit.undo`](#edit-undo) · [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.bootloader_use`](#node-bootloader-use) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_save`](#node-output-save) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.start_done`](#node-start-done) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.duplicate`](#nodes-duplicate) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.scores`](#nodes-scores) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
+**Nodes** - [`edit.redo`](#edit-redo) · [`edit.undo`](#edit-undo) · [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.bootloader_use`](#node-bootloader-use) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.emitter`](#node-emitter) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.output`](#node-output) · [`node.output_save`](#node-output-save) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.start_done`](#node-start-done) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.duplicate`](#nodes-duplicate) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.scores`](#nodes-scores) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
 
 **Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.pin`](#bluetooth-pin) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`connect.list`](#connect-list) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
@@ -742,6 +742,30 @@ Make a running node debuggable and say how to attach: a native node is held rath
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.debug(wait=, port=, off=)`
+
+### `node.emitter`
+
+Read or set when an interference source is on.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the interference source |
+| `on_pct` | number | optional | how much of the time it is on, 0.1 to 100; 100 is always |
+| `burst_ms` | number | optional | how long it stays on each time, 1 to 60000 milliseconds |
+
+**Answers** `node`, `on_pct`, `burst_ms`. With only a node it changes nothing and says how the source is set. A source that is on part of the time comes in bursts of one length, at moments the run's seed picks, and each spoils the part of a packet it lands on. One that is always on raises the noise around it instead, and `burst_ms` is then not used. Until it is set a burst is 10 ms: transmissions measured in homes at 868 MHz mostly last 0.5 to 60 ms. Refused for a node that is not an interference source.
+
+**Example** - a meter that sends 47 ms at a time, for 1% of the time
+
+```json
+{"id":1,"method":"node.emitter","params":{"burst_ms":47,"node":"Smart meter","on_pct":1}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `wb.call("node.emitter", {"node": node, "on_pct": 1, "burst_ms": 47})`
 
 ### `node.energy`
 

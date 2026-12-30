@@ -161,6 +161,19 @@ reads **Mixed**, and stays as it is on each until another is given.
 
 Edit, Undo takes back a change to all of them in one step.
 
+### Interference
+
+An emitter's panel has **Interference**, for a source that comes and goes:
+
+| Setting | What it does | Verb |
+|---|---|---|
+| **On for** | how much of the time it is on. At 100% it never stops, and raises the noise around it | `node.emitter` |
+| **Each burst** | how long it stays on each time. In homes most last under 60 ms | `node.emitter` |
+
+A burst spoils only the packets it lands on. For the same share of the time,
+bursts of about 10 ms spoil the most packets: longer ones are fewer, and much
+shorter ones are often repaired.
+
 ### Line of sight
 
 **Line of sight**, under **Between them**, draws the ground from the first node to
