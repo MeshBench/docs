@@ -244,13 +244,14 @@ carries on when the board restarts, and starts again when the node is wiped.
 ![How worn each flash chip is](images/v3-flash-wear.png)
 
 **Losing power.** **Cut power** on the Device tab takes the board's power away
-with no warning. **Cut mid-save** waits until the board next clears a page of
-its flash, and cuts the power half way through. The page is left part old and
-part blank, as a real chip leaves it. Start the node to see what its firmware
-makes of that. `node.cut_power` does the same, and with `write` it stops a write
-half way instead.
+with no warning. If the board was clearing a page of its flash, the page is left
+part old and part blank, as a real chip leaves it. Start the node to see what
+its firmware makes of that.
 
-![The buttons, and what they say while waiting for a save](images/v3-cut-power.png)
+![The Cut power button](images/v3-cut-power.png)
+
+A script can time the cut to a save: `node.cut_power` with `when` set to `erase`
+or `write` waits for the next one and stops it half way.
 
 **Bad addresses.** A board that uses a memory address its chip does not have
 crashes, as a real one does. The node shows a note with the address. An
