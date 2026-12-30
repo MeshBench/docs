@@ -479,6 +479,32 @@ A file with no frames in the chosen window is refused, and so is a day that
 has not happened yet or an observer the deployment does not list. A day the
 observer heard nothing on says so rather than playing silence.
 
+### Low battery and switching off
+
+![Two repeaters on batteries: the one at 4% is dimmed and labelled switched off by its firmware](images/v3-low-battery.png)
+
+Firmware can protect a battery by refusing to start on a low one: it switches
+the board off until the battery recovers. Two settings on a battery let you
+see that happen on an emulated nRF52 board:
+
+- **Set charge, %** puts the battery at that charge, now. The voltage follows
+  from the chemistry, and the board's own meter reads it.
+- **Console cable in** is the USB lead to your computer. Untick it and the
+  board has only its battery, as it would on a mast. The console says nothing
+  while it is out, because it runs over that lead.
+
+A board that has switched itself off is dimmed on the bench and labelled
+*switched off by its firmware*. It starts again when what it is waiting for
+happens: the battery recovers, USB goes in, or its button is pressed. Which of
+those work is up to the firmware.
+
+Most firmware checks the battery only as it starts, so a battery that runs down
+while the board is running changes nothing until the board restarts. Fitting a
+battery to a board with the cable out starts it afresh.
+
+In a script, `node.power` takes `charge_pct` and `console_cable` (`in` or
+`out`), and answers `switched_off`.
+
 ### Going flat
 
 A node on a battery with nothing left goes off the air, as the real board
