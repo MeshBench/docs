@@ -142,7 +142,7 @@ saying why:
 The dialect is what a firmware's command line understands, not how lines
 reach it. A firmware whose port carries binary log records takes its lines as
 frames, which MeshBench recognises and does by itself; see
-[a console of binary records](board-view.html#a-console-of-binary-records).
+[a console of binary records](#a-console-of-binary-records).
 
 An emulated ESP32 is asked before it is told. Its serial port takes bytes
 before the firmware reads them, and a firmware that takes the port over by
@@ -203,6 +203,54 @@ broken node and is a command that does not exist.
 **Console replies come back empty while a sweep is driving the engine.** The
 reply is collected after a 50 ms step and the experiment owns the clock. Stop
 the experiment first.
+
+### A console of binary records
+
+Most firmware prints text and reads text. A firmware that logs with defmt
+sends binary records instead, each opened by the bytes `0xFF 0x00`, and on
+such a port the command line takes only companion frames: a line is a
+`CMD_RUN_CLI_COMMAND` frame, and its answer comes back as
+`RESP_CODE_CLI_REPLY` frames. Text typed at it is not a frame and is dropped.
+
+MeshBench recognises the port from what the node says. Once a record has gone
+past, the console says so in a line of its own:
+
+    (this firmware logs binary records and takes commands as frames: its log is shown as text and what is typed here is sent framed)
+
+From then on the log is shown as text and each line typed in the box is sent
+as a frame. Provisioning, the fleet commands, experiment arms and the board
+probes send their lines the same way, so they reach the node too.
+
+A defmt record sends the index of its format string and the value of each
+argument. The format strings are not on the board at all: they are kept in
+the ELF the image was built from, as symbols. Given that ELF, the console
+shows every record as it was written - its timestamp, its level and the line
+with each value in place, numbers, byte arrays and enums included.
+
+1. Open **Build, Firmware** and the details of the build the node runs.
+2. Beside **Symbols**, choose the ELF the image was built from: for a Rust
+   firmware, the file under `target/thumbv7em-none-eabihf/release/` that the
+   image was made from (`firmware.update` with `symbols`).
+3. Start the node, or restart it if it was running.
+
+The ELF must be the one the image was made from: another build's symbols name
+other strings at the same indexes. **Clear** removes it. Without it the log is
+shown as far as the wire carries it: a string argument is shown whole, and a
+line made of numbers alone has no text on the wire and is not shown.
+
+:::ways
+::gui
+The build's details in **Build, Firmware**: **Symbols**, **Choose
+ELF…**.
+::socket
+```json
+{"id":1,"method":"firmware.update","params":{"version":"my-build","board":"Xiao_nrf52","symbols":"/home/me/fw/target/thumbv7em-none-eabihf/release/repeater"}}
+```
+:::
+
+**What it refuses, and why:** `is not an ELF file, so it carries no symbols`
+for anything else, and the change is refused while a node is running the
+build, as every change to a build is: stop it first.
 
 ## The companion interface
 

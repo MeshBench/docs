@@ -73,8 +73,8 @@ build it is.
 
 **`meshbench`** is the command line: headless runs, the tools, and what the
 Python, Go and Node clients launch. The [CLI reference](reference-cli.html)
-lists what it does. `meshbench workbench` opens the older window, which some
-pages of this manual still describe; each of those pages says so at its top.
+lists what it does. `meshbench workbench` opens the window too, with the same
+flags, which is how a client launches it.
 
 ## The first launch
 

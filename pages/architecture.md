@@ -84,7 +84,7 @@ RNG, never a stateful stream shared across goroutines.
 
   <rect x="96" y="46" width="600" height="38" rx="6" fill="var(--warn)" fill-opacity=".10" stroke="var(--warn)" stroke-opacity=".45"/>
   <text x="120" y="70" font-size="13" font-weight="600" fill="var(--ink)">ui</text>
-  <text x="182" y="70" font-size="11.5" fill="var(--dim)">Gio: panels, the map, the shell</text>
+  <text x="182" y="70" font-size="11.5" fill="var(--dim)">the faces and the licence list the window shows</text>
   <rect x="96" y="90" width="600" height="38" rx="6" fill="var(--warn)" fill-opacity=".10" stroke="var(--warn)" stroke-opacity=".45"/>
   <text x="120" y="114" font-size="13" font-weight="600" fill="var(--ink)">app</text>
   <text x="182" y="114" font-size="11.5" fill="var(--dim)">the store, the headless session, the control socket, MCP</text>
