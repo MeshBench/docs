@@ -66,7 +66,7 @@ of it, and what `Call` takes is below.
 
 <!-- BEGIN GENERATED VERBS -->
 
-There are 375 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
+There are 378 verbs, and every one of them says what it is for, what it takes and what it answers, in the code that registers it.
 
 Every entry below is generated from the MeshBench source, so it cannot drift from the verb it describes. An example that is not marked otherwise is made against a running session by that repository's test suite.
 
@@ -74,9 +74,9 @@ Every entry below is generated from the MeshBench source, so it cannot drift fro
 
 **Project** - [`project.copy`](#project-copy) · [`project.list`](#project-list) · [`project.new`](#project-new) · [`project.open`](#project-open) · [`project.save`](#project-save)
 
-**Nodes** - [`edit.redo`](#edit-redo) · [`edit.undo`](#edit-undo) · [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.bootloader_use`](#node-bootloader-use) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.debug`](#node-debug) · [`node.emitter`](#node-emitter) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.noise`](#node-noise) · [`node.output`](#node-output) · [`node.output_save`](#node-output-save) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.start_done`](#node-start-done) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.duplicate`](#nodes-duplicate) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.scores`](#nodes-scores) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
+**Nodes** - [`edit.redo`](#edit-redo) · [`edit.undo`](#edit-undo) · [`node.aim`](#node-aim) · [`node.antenna`](#node-antenna) · [`node.boardview`](#node-boardview) · [`node.bootloader`](#node-bootloader) · [`node.bootloader_restore`](#node-bootloader-restore) · [`node.bootloader_use`](#node-bootloader-use) · [`node.card`](#node-card) · [`node.channels`](#node-channels) · [`node.cut_power`](#node-cut-power) · [`node.debug`](#node-debug) · [`node.emitter`](#node-emitter) · [`node.energy`](#node-energy) · [`node.heard`](#node-heard) · [`node.linux`](#node-linux) · [`node.noise`](#node-noise) · [`node.output`](#node-output) · [`node.output_save`](#node-output-save) · [`node.output_window`](#node-output-window) · [`node.power`](#node-power) · [`node.power_gone`](#node-power-gone) · [`node.previous_firmware`](#node-previous-firmware) · [`node.provisioning`](#node-provisioning) · [`node.radio`](#node-radio) · [`node.radio_adopt`](#node-radio-adopt) · [`node.reflash_failed`](#node-reflash-failed) · [`node.reflashed`](#node-reflashed) · [`node.regions`](#node-regions) · [`node.rename`](#node-rename) · [`node.set_board`](#node-set-board) · [`node.set_firmware`](#node-set-firmware) · [`node.set_firmware_only`](#node-set-firmware-only) · [`node.start`](#node-start) · [`node.start_done`](#node-start-done) · [`node.stop`](#node-stop) · [`node.truerf`](#node-truerf) · [`node.window`](#node-window) · [`node.wipe`](#node-wipe) · [`nodes.add_to_selection`](#nodes-add-to-selection) · [`nodes.allow_flood`](#nodes-allow-flood) · [`nodes.antenna`](#nodes-antenna) · [`nodes.delete`](#nodes-delete) · [`nodes.delete_many`](#nodes-delete-many) · [`nodes.duplicate`](#nodes-duplicate) · [`nodes.keep`](#nodes-keep) · [`nodes.list`](#nodes-list) · [`nodes.move`](#nodes-move) · [`nodes.near`](#nodes-near) · [`nodes.place`](#nodes-place) · [`nodes.regions`](#nodes-regions) · [`nodes.scores`](#nodes-scores) · [`nodes.search`](#nodes-search) · [`nodes.select`](#nodes-select) · [`nodes.select_many`](#nodes-select-many) · [`nodes.stats`](#nodes-stats) · [`nodes.undelete`](#nodes-undelete)
 
-**Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.pin`](#bluetooth-pin) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`connect.list`](#connect-list) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
+**Boards** - [`bluetooth.connect`](#bluetooth-connect) · [`bluetooth.disconnect`](#bluetooth-disconnect) · [`bluetooth.pin`](#bluetooth-pin) · [`bluetooth.state`](#bluetooth-state) · [`bluetooth.update`](#bluetooth-update) · [`board.key`](#board-key) · [`board.matrix`](#board-matrix) · [`board.press`](#board-press) · [`board.probe`](#board-probe) · [`board.probe_finished`](#board-probe-finished) · [`board.profiles`](#board-profiles) · [`board.reset`](#board-reset) · [`board.screen`](#board-screen) · [`board.screenshot`](#board-screenshot) · [`board.touch`](#board-touch) · [`board.wear`](#board-wear) · [`connect.list`](#connect-list) · [`wifi.set`](#wifi-set) · [`wifi.state`](#wifi-state)
 
 **Simulation** - [`emu.esp32_half_speed`](#emu-esp32-half-speed) · [`emu.lockstep`](#emu-lockstep) · [`replay.fetch`](#replay-fetch) · [`replay.fetched`](#replay-fetched) · [`replay.frames`](#replay-frames) · [`replay.listed`](#replay-listed) · [`replay.observers`](#replay-observers) · [`replay.reading`](#replay-reading) · [`replay.source`](#replay-source) · [`replay.status`](#replay-status) · [`replay.stop`](#replay-stop) · [`sim.clock`](#sim-clock) · [`sim.faster`](#sim-faster) · [`sim.inject`](#sim-inject) · [`sim.kind`](#sim-kind) · [`sim.pause`](#sim-pause) · [`sim.play`](#sim-play) · [`sim.reset`](#sim-reset) · [`sim.run`](#sim-run) · [`sim.seed`](#sim-seed) · [`sim.settle`](#sim-settle) · [`sim.slower`](#sim-slower) · [`sim.speed`](#sim-speed) · [`sim.start`](#sim-start) · [`sim.state`](#sim-state) · [`sim.step`](#sim-step) · [`sim.toggle`](#sim-toggle) · [`sim.unverified_wiring`](#sim-unverified-wiring) · [`traffic.fetch`](#traffic-fetch) · [`traffic.fetched`](#traffic-fetched) · [`traffic.reading`](#traffic-reading) · [`traffic.status`](#traffic-status) · [`traffic.stop`](#traffic-stop)
 
@@ -717,6 +717,29 @@ Not made by the test suite: this call needs more than the two-node headless sess
 
 **Client** `node.channels()`
 
+### `node.cut_power`
+
+Take a board's power away without warning, now or in the middle of its next save, and leave it off.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the emulated board; a node built for this computer is refused |
+| `when` | string | optional | `now`, the default; `erase` or `write`, half way through the next erase or write of its flash; `never` takes back one still waiting |
+
+**Answers** `node`, `during`, `waiting`. With `now`, `during` is the flash operation it landed in the middle of, empty when the board was not saving. With `erase` or `write` the answer comes at once with `waiting`, and the board goes off when it next does one; the log says where. An erase stopped part way leaves its page part old and part blank, bit by bit, and a write stopped part way leaves its second half unwritten, so what the firmware finds next time is what a real board finds. The board stays off until `node.start`. Refused for a node that is not running.
+
+**Example** - see how the firmware copes with losing power as it saves
+
+```json
+{"id":1,"method":"node.cut_power","params":{"node":"West Lomond","when":"erase"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.cut_power(when="now")`
+
 ### `node.debug`
 
 Make a running node debuggable and say how to attach: a native node is held rather than marked down while a breakpoint stops it, and an emulated board is restarted with its emulator's GDB stub.
@@ -965,6 +988,18 @@ Set and read what powers one node - its battery, its solar panel as mounted, a U
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.power(**supply)`
+
+### `node.power_gone`
+
+**The workbench's own callback. The socket refuses it.**
+
+Record that the power cut a board was waiting for has happened.
+
+**Takes** nothing.
+
+**Answers** Handed the node. It stops it and says which save the cut landed in.
+
+**Client** none: a board reporting that the power cut it was waiting for has happened
 
 ### `node.previous_firmware`
 
@@ -2048,6 +2083,28 @@ Put a finger on the board's panel at a point, or take it off, in the panel's own
 Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
 
 **Client** `node.device.touch(x, y, down) / .tap_at(x, y)`
+
+### `board.wear`
+
+Say how worn a board's flash is: erases of its busiest sector against what the maker rates it for.
+
+**Takes**
+
+| parameter | type | | what |
+|---|---|---|---|
+| `node` | string | required, primary | the emulated node |
+
+**Answers** `node`, `chips`, `ran_s`. `chips` has one entry for each flash chip whose erases are counted: the one the firmware runs from, `flash`, and an nRF52 board's external chip, `qspi`. `busiest` is the most erases any one 4 KB sector has had and `at` where that sector starts; `rated` is how many the maker promises, 10,000 for the nRF52840's own flash and 100,000 for a separate chip. `this_run` is how many of them came since the board started, `total` every sector's erases together and `sectors` how many have been erased at all. `days_left` is how long the busiest sector would last at this run's rate, null until the board has run ten minutes of its own time or while that sector has not been erased; `ran_s` is how long it has run. Counts are kept across restarts and start again when the node is wiped. `chips` is empty for a native node and for an emulator that does not count.
+
+**Example**
+
+```json
+{"id":1,"method":"board.wear","params":{"node":"West Lomond"}}
+```
+
+Not made by the test suite: this call needs more than the two-node headless session the runnable examples go to.
+
+**Client** `node.device.wear()`
 
 ### `connect.list`
 

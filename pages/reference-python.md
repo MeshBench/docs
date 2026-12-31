@@ -425,6 +425,12 @@ One node. Live: a handle, not a copy - it holds a name and asks.
 
 ### `Node.stop() -> None`
 
+### `Node.cut_power(when: str = 'now') -> dict`
+
+Take an emulated board's power away without warning. "erase" and
+"write" wait for the middle of its next save, and "never" takes back
+one still waiting. It stays off until start.
+
 ### `Node.delete() -> None`
 
 ### `Node.output(source: str = 'serial', lines: int = 200) -> list[str]`
@@ -1172,6 +1178,12 @@ the framebuffer the controller holds, not the desktop.
 
 Write the display to a PNG and return where it landed. The frame is
 exactly what the controller holds, at the size it holds it.
+
+### `Device.wear() -> dict`
+
+How worn the board's flash is: for each chip in "chips", the erases
+its busiest sector has had, how many it is rated for, and the days
+left at this run's pace once there is enough of a run to say.
 
 ### `Device.connect_bluetooth(pin: str | None = None) -> dict`
 

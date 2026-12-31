@@ -36,7 +36,7 @@ Every exported type in the Go client, its methods, and the shape of each call - 
 
 **Errors** · [ProtocolMismatch](#protocolmismatch) · [Refused](#refused) · [Timeout](#timeout) · [VersionMismatch](#versionmismatch)
 
-**Values** · [Aimed](#aimed) · [Antenna](#antenna) · [AntennaChange](#antennachange) · [Assertion](#assertion) · [BluetoothConnection](#bluetoothconnection) · [Bootloader](#bootloader) · [Build](#build) · [BuildChange](#buildchange) · [BuildDetails](#builddetails) · [BuildFilter](#buildfilter) · [BuildID](#buildid) · [CardChange](#cardchange) · [CardSlot](#cardslot) · [Check](#check) · [Checkpoint](#checkpoint) · [Choice](#choice) · [Clock](#clock) · [Describe](#describe) · [Event](#event) · [FileRow](#filerow) · [FirewallState](#firewallstate) · [FirmwareState](#firmwarestate) · [Ground](#ground) · [Hello](#hello) · [ImportItem](#importitem) · [ImportPreview](#importpreview) · [Imported](#imported) · [JobInfo](#jobinfo) · [Journal](#journal) · [JournalEntry](#journalentry) · [Match](#match) · [NameMatch](#namematch) · [Neighbour](#neighbour) · [NodeInfo](#nodeinfo) · [NodeStat](#nodestat) · [Notification](#notification) · [Placement](#placement) · [Provenance](#provenance) · [Report](#report) · [Restored](#restored) · [RoleNeed](#roleneed) · [Screen](#screen) · [Send](#send) · [Session](#session) · [Shot](#shot) · [SimState](#simstate) · [Subscription](#subscription) · [Watched](#watched) · [WiFi](#wifi)
+**Values** · [Aimed](#aimed) · [Antenna](#antenna) · [AntennaChange](#antennachange) · [Assertion](#assertion) · [BluetoothConnection](#bluetoothconnection) · [Bootloader](#bootloader) · [Build](#build) · [BuildChange](#buildchange) · [BuildDetails](#builddetails) · [BuildFilter](#buildfilter) · [BuildID](#buildid) · [CardChange](#cardchange) · [CardSlot](#cardslot) · [Check](#check) · [Checkpoint](#checkpoint) · [ChipWear](#chipwear) · [Choice](#choice) · [Clock](#clock) · [Describe](#describe) · [Event](#event) · [FileRow](#filerow) · [FirewallState](#firewallstate) · [FirmwareState](#firmwarestate) · [Ground](#ground) · [Hello](#hello) · [ImportItem](#importitem) · [ImportPreview](#importpreview) · [Imported](#imported) · [JobInfo](#jobinfo) · [Journal](#journal) · [JournalEntry](#journalentry) · [Match](#match) · [NameMatch](#namematch) · [Neighbour](#neighbour) · [NodeInfo](#nodeinfo) · [NodeStat](#nodestat) · [Notification](#notification) · [Placement](#placement) · [Provenance](#provenance) · [Report](#report) · [Restored](#restored) · [RoleNeed](#roleneed) · [Screen](#screen) · [Send](#send) · [Session](#session) · [Shot](#shot) · [SimState](#simstate) · [Subscription](#subscription) · [Watched](#watched) · [WiFi](#wifi)
 
 **Options and functions** · [Option](#option) · [CodeOf](#codeof)
 
@@ -399,6 +399,10 @@ A slot is not a fitted card: the board says the slot exists, this says whether i
 ### `(n Node) Console() Console`
 
 Console reaches a node's console.
+
+### `(n Node) CutPower(ctx context.Context, when string) error`
+
+CutPower takes an emulated board's power away without warning, and leaves it off until Start: "now", or half way through its next "erase" or "write" of flash. "never" takes back one still waiting.
 
 ### `(n Node) Delete(ctx context.Context) error`
 
@@ -1046,6 +1050,10 @@ UpdateOverBluetooth updates an nRF52 board's MeshCore from an update package - t
 
 WaitScreen waits until the display changes from what it shows now and returns the new frame, or fails with what it was still showing when the timeout ran out. This is the honest way to check an input: half duplex eats stimuli - a board handed a packet while transmitting never hears it - so a tap followed by an immediate screen read will intermittently read the frame from before the tap landed. Change is by Digest, so a redraw that keeps the same number of lit pixels still counts.
 
+### `(b Device) Wear(ctx context.Context) ([]ChipWear, error)`
+
+Wear reads how many erases this board's flash has had.
+
 ### `(b Device) WiFiState(ctx context.Context) (WiFi, error)`
 
 WiFiState is what the board's Wi-Fi is doing.
@@ -1556,6 +1564,23 @@ Name  string `json:"checkpoint"`
 Path  string `json:"path"`
 NowMs uint32 `json:"now_ms"`
 Nodes int    `json:"nodes"`
+```
+
+### ChipWear
+
+ChipWear is how worn one of a board's flash chips is, judged by its busiest sector.
+
+```go
+Chip    string `json:"chip"`
+Label   string `json:"label"`
+Busiest int    `json:"busiest"`
+At      int64  `json:"at"`
+ThisRun int    `json:"this_run"`
+Total   int64  `json:"total"`
+Sectors int    `json:"sectors"`
+Rated   int    `json:"rated"`
+// DaysLeft is nil until the run is long enough to say.
+DaysLeft *float64 `json:"days_left"`
 ```
 
 ### Choice
